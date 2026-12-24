@@ -1,7 +1,8 @@
 """Check of the filter step on M44: blue-plate templates of RR Lyrae stars, compared with what yellow and red plates measured.
 Predicted amplitude ratio and colour offset come from Gaia's mean and peak-to-peak in BP, G and RP, interpolated in 1/wavelength. Also: how well do catalogue ephemerides hold at plate dates?"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,re,sys,glob,numpy as np
-S=sys.argv[1]; sys.path.insert(0,S+'/code'); import varclock as vc
+S=bdpaths.arg(); import varclock as vc
 f=lambda v:float(v) if v.strip() else np.nan
 def gaia():
     G=[]

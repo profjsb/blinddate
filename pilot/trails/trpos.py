@@ -1,6 +1,7 @@
 """Asteroids identified on one plate: detected position, and the predicted motion over the exposure (tangent plane at the plate centre). usage: trpos.py ROOT plate Vlim"""
-import sys,json; S='/private/tmp/claude-501/s/657388081850/scratchpad'; RT_,PL_,VC_=sys.argv[1:4]; sys.argv=['x',f'{S}/{RT_}',PL_,VC_]
-exec(open(S+'/code/rndmatch.py').read().split("cand=[]; mean=[]")[0])
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
+import sys,json; S=bdpaths.DATA; RT_,PL_,VC_=sys.argv[1:4]; sys.argv=['x',f'{S}/{RT_}',PL_,VC_]
+exec(open(bdpaths.code('rndmatch.py')).read().split("cand=[]; mean=[]")[0])
 B_=json.load(open(f'{S}/{RT_}/show/tb_{PL_}.json'))['both']; t0_=B_['best']; W=Site(*SITES[B_['site']]); NM_={str(n):i for i,n in enumerate(N)}; O_=[]
 def at(i,t):
     k=min(int((t-tg[0])/.125),len(tg)-2); f=(t-tg[k])/.125; a,b=W.st[k],W.st[k+1]; j=[q for q in range(a,b) if W.i[q]==i]; return (W.x[j[0]]*(1-f)+W.X[j[0]]*f,W.y[j[0]]*(1-f)+W.Y[j[0]]*f,W.v[j[0]]) if j else None

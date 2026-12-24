@@ -1,7 +1,8 @@
 """What the 6 mag limit changed on the 60 plates already scored: stars dropped, what they said about the logged time, and how each plate's answer moved."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,collections,numpy as np
 from astropy.time import Time
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'; D=collections.defaultdict(list); K=collections.defaultdict(list); CH=collections.defaultdict(list)
+S=bdpaths.DATA+'/'; D=collections.defaultdict(list); K=collections.defaultdict(list); CH=collections.defaultdict(list)
 def rd(f):
     z=np.load(f); return z['LV'],json.loads(str(z['info'])),float(z['tf0'])
 def ans(R,k,p):

@@ -1,8 +1,9 @@
 """Finish freshgaia.py: same queries and COUNT(*) check, but only for strips that are missing or do not match their count; then join the strips. usage: gaiaretry.py R"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import subprocess,sys,os,json,time
 from concurrent.futures import ThreadPoolExecutor
 from astropy.coordinates import SkyCoord
-R=sys.argv[1]; F=sorted({q['field'] for q in json.load(open(R+'/fresh/sample.json'))}); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'
+R=bdpaths.root(sys.argv[1]); F=sorted({q['field'] for q in json.load(open(R+'/fresh/sample.json'))}); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'
 def rd(o): return open(o).read().strip().split('\n') if os.path.exists(o) else []
 def good(o): r,c=rd(o),rd(o+'.n'); return len(c)==2 and c[1].isdigit() and r and r[0]==H and len(r)-1==int(c[1])
 def tap(q,to): return subprocess.run(['curl','-s','-m',str(to),'https://gea.esac.esa.int/tap-server/tap/sync','--data-urlencode','REQUEST=doQuery','--data-urlencode','LANG=ADQL','--data-urlencode','FORMAT=csv','--data-urlencode','MAXREC=500000','--data-urlencode','QUERY='+q],capture_output=True,text=True).stdout

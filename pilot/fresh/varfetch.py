@@ -1,8 +1,9 @@
 """DASCH light curves (ATLAS refcat) of catalogued large-amplitude variables that fall on the three showcase plates.
 Rule: VSX type M, RRAB, RRC, HADS, EA; amplitude >= 0.5 mag; mean magnitude 1 mag above the plate limit; brightest 12 per class."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,subprocess,csv,os,time,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; P=json.load(open(S+'/show/plates.json')); HALF={'mc35264':(3.0,2.3),'i30090':(4.0,5.0),'rh05820':(5.9,5.9)}; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'
+S=bdpaths.arg(); P=json.load(open(S+'/show/plates.json')); HALF={'mc35264':(3.0,2.3),'i30090':(4.0,5.0),'rh05820':(5.9,5.9)}; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'
 os.makedirs(S+'/show/lc',exist_ok=True); C={}
 for k in('M','RRAB','RRC','HADS','EA'):
     for l in open(f'{S}/dens/v_{k}.tsv',errors='ignore'):

@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,glob,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; R=S+'/rnd'; from astropy.time import Time
+S=bdpaths.DATA; R=S+'/rnd'; from astropy.time import Time
 P=json.load(open(R+'/show/plates.json')); D={}; bad=[]
 for f in sorted(glob.glob(R+'/show/tbv_*.npz')):
     p=f.split('tbv_')[1][:-4]; z=np.load(f); L=z['LV']; I=json.loads(str(z['info'])); t=Time(P[p][2].rstrip('Z')).jd; j=int(round((t-float(z['tf0']))*144))

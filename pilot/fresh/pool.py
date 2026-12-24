@@ -1,10 +1,12 @@
 """POST-HOC variant (written after seeing the frozen result): when stars are sparse, pool the 36 tiles into 9 (3x3 of 40') or 1 (2 deg) before the same fit.
 Rule uses star counts only: finest level at which the median pooled tile holds >= 25 catalogue-matched detections (else the coarsest)."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,os,csv,re,subprocess,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; Q=json.load(open(S+'/fresh/sample.json')); src=open('/Users/jbloom/Projects/blinddate/pilot/epoch_joint.py').read(); os.environ.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1')
+S=bdpaths.root(sys.argv[1]); Q=json.load(open(S+'/fresh/sample.json')); src=open(bdpaths.PILOT+'/epoch_joint.py').read(); os.environ.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1')
+os.makedirs(bdpaths.GENERATED,exist_ok=True)
 for lv,h in((9,.352),(4,.52)): 
-    assert src.count('<.185')==2; t=src.replace('<.185',f'<{h}').replace('ProcessPoolExecutor(6','ProcessPoolExecutor(2'); open(f'{S}/code/epoch_pool{lv}.py','w').write(t)
+    assert src.count('<.185')==2; t=src.replace('<.185',f'<{h}').replace('ProcessPoolExecutor(6','ProcessPoolExecutor(2'); open(f'{bdpaths.GENERATED}/epoch_pool{lv}.py','w').write(t)
 J=[]
 for q in Q:
     f=f"{S}/fresh/{q['field']}"; T=json.load(open(f+'/bar/tiles.json'))
@@ -36,7 +38,7 @@ for q in Q:
         if not os.path.exists(b2): os.symlink(os.path.realpath(a),b2)
     J.append((q['plate'],lv,D))
 def go(a):
-    p,lv,D=a; r=subprocess.run([S+'/env/bin/python','-W','ignore',f'{S}/code/epoch_pool{lv}.py',D,D+'/out.json','-modeC',p],capture_output=True,text=True); return p,lv,(r.stdout+r.stderr).strip().split('\n')[0]
+    p,lv,D=a; r=subprocess.run([sys.executable,'-W','ignore',f'{bdpaths.GENERATED}/epoch_pool{lv}.py',D,D+'/out.json','-modeC',p],capture_output=True,text=True,env=dict(os.environ,PYTHONPATH=bdpaths.PILOT)); return p,lv,(r.stdout+r.stderr).strip().split('\n')[0]
 with ThreadPoolExecutor(6) as ex:
     for r in ex.map(go,J): print(*r)
 json.dump({q['plate']:q.get('level') for q in Q},open(S+'/fresh/pool/levels.json','w'))

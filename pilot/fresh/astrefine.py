@@ -1,9 +1,10 @@
 """For every asteroid that crosses the plate during the blind window, take one JPL Horizons heliocentric state at mid-window and
 integrate locally (sun + 8 planets) over the window; store states every 2 d while the asteroid is near the field.
 usage: astrefine.py S plate R_deg Vmax"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,subprocess,json,re,os,time,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-S,p,Rf,Vm=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]); sys.path.insert(0,S+'/code'); import astprop as A
+S,p,Rf,Vm=bdpaths.root(sys.argv[1]),sys.argv[2],float(sys.argv[3]),float(sys.argv[4]); import astprop as A
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric
 P=json.load(open(S+'/show/plates.json'))[p]; pm=json.load(open(S+'/show/pm.json'))[p]; s=1.7*max(pm['formal'],pm['jack']); mid=round(2451545+(pm['t']-2000)*365.25)+.5; half=3*s*365.25+4
 z=np.load(f'{S}/show/ast_{p}.npz'); N=z['names']; ids=np.unique(z['R'][:,0]).astype(int); E,N2=A.elements(S,15.5); H={n:(E[i,7],E[i,8]) for i,n in enumerate(N2)}

@@ -1,13 +1,14 @@
 """Exact plate match: PLTLABEL against the plate number in the UK Schmidt catalogue. usage: dsslabel.py FIT.json CATALOGUE"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,collections,datetime as dt,numpy as np
 C={}
-for l in open(sys.argv[2],errors='replace'):
+for l in open(bdpaths.root(sys.argv[2]),errors='replace'):
     l=l.rstrip('\n').ljust(64)
     try: d=dt.date(1900+int(l[30:32]) if int(l[30:32])>50 else 2000+int(l[30:32]),int(l[32:34]),int(l[34:36]))
     except ValueError: continue
     C[(l[:2].strip(),l[2:7].strip())]=(d,l[15:20].strip(),l[8:11].strip(),l[52:56].strip(),l[56:61].strip(),l[36:40])
 P=collections.defaultdict(list)
-for r in json.load(open(sys.argv[1])):
+for r in json.load(open(bdpaths.root(sys.argv[1]))):
     if r['SURVEY']!='POSSI-E' and 't' in r: P[(r['SURVEY'],r['REGION'],r['PLATEID'],r['DATE-OBS'],r['PLTLABEL'],r['PLTGRADE'],r['EXPOSURE'])].append(r)
 n=collections.Counter(); G=collections.Counter()
 for k,L in sorted(P.items()):

@@ -1,7 +1,8 @@
 """Three plates with known dates: what each clock leaves. Left: probability by date after each stage. Middle: asteroid score by hour on the chosen night. Right: plate cutouts at the predicted positions."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,io,contextlib,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from astropy.io import fits; from astropy.time import Time
-S,O=sys.argv[1:3]; P=json.load(open(S+'/show/plates.json')); L=json.load(open(S+'/show/cut/list.json'))
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; P=json.load(open(S+'/show/plates.json')); L=json.load(open(S+'/show/cut/list.json'))
 plt.rcParams.update({'font.family':'sans-serif','font.size':7.8,'axes.edgecolor':'#999999','text.color':'#191919','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 C=['#257de0','#8a8a8a','#f47230','#00b894']; N=['Proper motion','+ night comb','+ variables','+ asteroids']
 R=[('i30090','14.0','1903, 8-inch (163″/mm), 13 min'),('rh05820','13.7','1934, 3-inch (390″/mm), 63 min'),('mc35264','15.5','1947, 16-inch (98″/mm), 60 min')]
@@ -17,8 +18,8 @@ for r,(p,vl,ti) in enumerate(R):
         if k<3: x.set_xticks([])
         else: x.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5,integer=True)); x.xaxis.set_major_formatter('{x:.0f}')
         if k==0: x.set_title(f'{p}   {ti}',loc='left',fontsize=8.2,fontweight='bold',pad=9,x=-.27)
-    ns={}; av=sys.argv; sys.argv=['x',S,p,vl]
-    with contextlib.redirect_stdout(io.StringIO()): exec(open(S+'/code/astmatch.py').read().split('# candidate instants')[0],ns)
+    ns={'__file__':__file__}; av=sys.argv; sys.argv=['x',S,p,vl]
+    with contextlib.redirect_stdout(io.StringIO()): exec(open(bdpaths.code('astmatch.py')).read().split('# candidate instants')[0],ns)
     sys.argv=av; x=f.add_subplot(g[1]); h=np.arange(-240,241,2)/1440.; s=np.array([ns['score'](d['logged']+q) for q in h]); x.plot(h*1440,s,color=C[3],lw=1.6); x.axvline(0,color='#191919',lw=.8,ls=(0,(3,2))); x.set_xlim(-240,240); x.set_xticks([-180,0,180]); x.set_xlabel('Minutes from logged time',fontsize=7.2); x.tick_params(labelsize=7); x.set_ylabel('Asteroid score, ln L',fontsize=7.2,labelpad=2)
     b=g[2].subgridspec(1,3,wspace=.06)
     for k,q in enumerate([q for q in L if q[0]==p][:3]):

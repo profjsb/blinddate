@@ -1,6 +1,7 @@
 """What clock shift do RR Lyrae stars prefer for MF plates before, inside and after the suspect run (mf10134-mf11001)? Templates exclude all MF plates of 1925-1928. usage: mfshift.py ROOT..."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,re,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import varclock2 as vc, phasetrack as pt
+S=bdpaths.DATA; import varclock2 as vc, phasetrack as pt
 from concurrent.futures import ProcessPoolExecutor
 GR=[('mf before',lambda s,n,y:s=='mf' and 1924.5<y and n<10134),('mf suspect',lambda s,n,y:s=='mf' and 10134<=n<=11001),('mf after',lambda s,n,y:s=='mf' and n>11001 and y<1929.5),('ax/a 1926',lambda s,n,y:s in('ax','a') and 1926.29<y<1927)]
 H=np.arange(-12,12,.1); keep0=pt.data
@@ -23,7 +24,7 @@ def one(a):
     return o
 if __name__=='__main__':
     J={}
-    for R in sys.argv[1:]:
+    for R in map(bdpaths.root,sys.argv[1:]):
         for v in json.load(open(R+'/show/vars.json')):
             if v['type'] in('RRAB','RRC','HADS'): J[v['name']]=(R,v)
     with ProcessPoolExecutor(8) as ex: O=[x for o in ex.map(one,J.values(),chunksize=3) for x in o]

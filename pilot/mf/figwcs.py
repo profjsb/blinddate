@@ -1,7 +1,8 @@
 """Paper figure: what sets the star-motion error. (a) date error of the WCS refit against plate scale; (b) scatter of star positions against plate scale."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,os
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; O=sys.argv[1]; plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#888','xtick.color':'#444','ytick.color':'#444'})
+S=bdpaths.DATA; O=sys.argv[1]; plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#888','xtick.color':'#444','ytick.color':'#444'})
 B,Or,G='#257de0','#f47230','#777'; L=[]
 for k in('old','new'):
     for p,r in json.load(open(f'{S}/mf/wall_{k}.json')).items():

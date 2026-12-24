@@ -1,9 +1,10 @@
 """Read true date, estimate and error bar for each plate out of the vector Figure 6 of Barron et al. 2008, then list DASCH
 plates near M44 that had been scanned by May 2008 and whose logged date falls in the same plotted pixel."""
+import bdpaths
 import re,json,csv,sys,warnings,numpy as np
 warnings.filterwarnings('ignore')
 from astropy.time import Time
-S=sys.argv[1]
+S=bdpaths.arg()
 yr=lambda y:1900+(4618-y)/423*10      # axis ticks: 1900 at 4618, 2000 at 388
 out=[]
 for f,tag in(('f6a','science'),('f6b','low')):

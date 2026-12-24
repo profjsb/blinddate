@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import csv,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S,O=sys.argv[1:3]; f=lambda v:float(v) if v not in('',None) else np.nan
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; f=lambda v:float(v) if v not in('',None) else np.nan
 R=[[{k:(v if k in('plate','field','group') else f(v)) for k,v in r.items()} for r in csv.DictReader(open(f'{S}/fresh/{n}.csv'))] for n in('res50','res30')]
 plt.rcParams.update({'font.family':'sans-serif','font.size':8,'axes.edgecolor':'#999999','text.color':'#191919','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 B,OR,G='#257de0','#f47230','#8a8a8a'; F,a=plt.subplots(1,2,figsize=(7.4,3.35),sharey=True); F.subplots_adjust(left=.075,right=.99,bottom=.135,top=.90,wspace=.06); TOP=110; lo=.04

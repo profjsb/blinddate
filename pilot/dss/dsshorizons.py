@@ -1,7 +1,8 @@
 """Outside check of PROTOCOL-dss-time.md: JPL Horizons positions of ten matched asteroids at the corrected mid-exposure and at the logged one, against the detection on the image.
 usage: dsshorizons.py DIR FIT.json HITS.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import time,sys,json,re,subprocess,urllib.parse,numpy as np
-D,fit,hits=sys.argv[1:4]; sys.argv=['x',D]; sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); import dssfit as DF; F=DF.F
+D,fit,hits=map(bdpaths.root,sys.argv[1:4]); sys.argv=['x',D]; import dssfit as DF; F=DF.F
 from astropy.time import Time; from concurrent.futures import ThreadPoolExecutor; from scipy.spatial import cKDTree
 R={r['id']:r for r in json.load(open(fit)) if 't' in r}; O=[o for o in json.load(open(hits)) if o['survey']=='POSSI-E']; C=[(o['V'],o,x) for o in O for x in o['hits'] if 22<=x[0]<=26]; C.sort(key=lambda c:c[0]); C=C[:10]
 def hz(name,jd):

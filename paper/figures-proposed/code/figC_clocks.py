@@ -1,6 +1,7 @@
 """How the fast clocks read. (a) three asteroids on one plate against their predicted tracks, and the same sky two years later; (b) a pulsating star and an eclipsing binary; (c) every matched asteroid read as its own clock."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../pilot')); import bdpaths
 import sys,json,re,glob; from common import *; from astropy.io import fits; from astropy.wcs import WCS; from astropy.time import Time
-sys.path.insert(0,S+'/code'); import ebclock as eb, varclock2 as vc
+import ebclock as eb, varclock2 as vc
 f=plt.figure(figsize=(7.2,4.9)); G=f.add_gridspec(1,2,left=.062,right=.985,top=.915,bottom=.09,width_ratios=[1.42,1],wspace=.33); Lf=G[0].subgridspec(2,1,height_ratios=[2.32,1],hspace=.27); C=Lf[0].subgridspec(2,3,wspace=.05,hspace=.05)
 d=json.load(open(DATA+'/clock/mc35264.json')); A={a['name'].split()[-1]:a for a in d['ast']}; HW=115.
 def show(ax,fn,ra,dec):

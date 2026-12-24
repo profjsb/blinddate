@@ -1,7 +1,8 @@
 """Shift curve of every single plate, 1925-1929: same stars, light curves and likelihood as mfshift2.py (RR Lyrae and delta Scuti) and ebshift.py (eclipsing binaries), whose one() is imported unchanged.
 usage: platecurves.py rr|eb"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
 import sys,json,time,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; ME='/private/tmp/claude-501/s/614807069942/scratchpad/shift'; sys.path.insert(0,S+'/code'); K=sys.argv[1] if len(sys.argv)>1 else 'rr'
+S=bdpaths.DATA; ME=bdpaths.WORK+'/shift'; K=sys.argv[1] if len(sys.argv)>1 else 'rr'
 from concurrent.futures import ProcessPoolExecutor
 if K=='rr': import mfshift2 as M
 else: import ebshift as M

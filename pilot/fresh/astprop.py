@@ -1,6 +1,7 @@
 """Integrate numbered/named asteroids (H < Hmax) from their JPL epoch back to a plate's date window with the Sun and eight planets,
 and keep every daily state that puts the asteroid within R deg of the field and brighter than Vmax.
 usage: astprop.py S out.npz ra dec R Vmax Hmax jd0 jd1"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,warnings
 from concurrent.futures import ProcessPoolExecutor
 warnings.filterwarnings('ignore')
@@ -75,7 +76,7 @@ def run(a):
         if k<n: steps(r,v,P[2*k:2*k+3],GM,K2,hh)
     return np.array(out).reshape(-1,9)
 if __name__=='__main__':
-    S,o=sys.argv[1:3]; ra,de,Rf,Vmax,Hmax,jd0,jd1=map(float,sys.argv[3:10]); A,N=elements(S,Hmax); ids=np.arange(len(A)); jobs=[]
+    S,o=map(bdpaths.root,sys.argv[1:3]); ra,de,Rf,Vmax,Hmax,jd0,jd1=map(float,sys.argv[3:10]); A,N=elements(S,Hmax); ids=np.arange(len(A)); jobs=[]
     for e in np.unique(A[:,0]):
         m=np.where(A[:,0]==e)[0]
         for c in np.array_split(m,max(1,min(6,len(m)//300+1))): jobs.append((A[c],ids[c],ra,de,Rf,Vmax,jd0,jd1,2.))

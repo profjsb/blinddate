@@ -1,4 +1,5 @@
 """Compare DSS star-motion dates with the header dates. usage: dssshow.py OUT.json [-list]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np
 from astropy.time import Time
 def year(s):
@@ -9,7 +10,7 @@ def year(s):
     try: return float(Time(f'{y}-{mo:02d}-{d:02d}').decimalyear+(H+M/60+X/3600)/24/365.25)
     except ValueError: return np.nan
 if __name__=='__main__':
-    R=json.load(open(sys.argv[1])); g=[r for r in R if 't' in r]; print('images',len(R),'dated',len(g),'failed',[(r['id'],r['fail'][:40]) for r in R if 'fail' in r][:12])
+    R=json.load(open(bdpaths.root(sys.argv[1]))); g=[r for r in R if 't' in r]; print('images',len(R),'dated',len(g),'failed',[(r['id'],r['fail'][:40]) for r in R if 'fail' in r][:12])
     e=np.array([r['t']-year(r['DATE-OBS']) for r in g]); s=np.array([max(r['formal'],r['jack']) for r in g]); sv=np.array([r['SURVEY'] or '?' for r in g]); n=np.array([r['n'] for r in g]); rm=np.array([r['rms'] for r in g])
     for k in ['all']+sorted(set(sv.tolist())):
         q=(sv==k)|(k=='all'); x=e[q&np.isfinite(e)]; w=(e/s)[q&np.isfinite(e)]; print('%-9s n %4d median err %+.2f  median|err| %.2f  68%% %.2f 95%% %.2f  <1yr %.2f <3yr %.2f | quoted sigma %.2f, |err|/sigma 68%%: %.2f | stars %d rms %.2f'%(k,len(x),np.median(x),np.median(abs(x)),*np.percentile(abs(x),[68,95]),(abs(x)<1).mean(),(abs(x)<3).mean(),np.median(s[q]),np.percentile(abs(w),68),np.median(n[q]),np.median(rm[q])))

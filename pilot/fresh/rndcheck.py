@@ -1,7 +1,8 @@
 """Check the locally integrated states against fresh JPL Horizons vectors halfway between anchor epochs (worst case). usage: rndcheck.py R plate"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,subprocess,numpy as np
 from scipy.interpolate import CubicHermiteSpline
-R,p=sys.argv[1:3]; z=np.load(f'{R}/show/ref_{p}.npz'); T=z['T']; EP=np.array([round(2451545+(y-2000)*365.25)+.5 for y in range(1880,2000,10)]); t=T[2:-2][np.argmax(abs(T[2:-2,None]-EP).min(1))]+.7; W=[]
+R,p=bdpaths.root(sys.argv[1]),sys.argv[2]; z=np.load(f'{R}/show/ref_{p}.npz'); T=z['T']; EP=np.array([round(2451545+(y-2000)*365.25)+.5 for y in range(1880,2000,10)]); t=T[2:-2][np.argmax(abs(T[2:-2,None]-EP).min(1))]+.7; W=[]
 rg=np.random.default_rng(0); ix=rg.choice(len(z['names']),6,replace=False)
 for i in ix:
     a=['curl','-s','-m','40','-G','https://ssd.jpl.nasa.gov/api/horizons.api']

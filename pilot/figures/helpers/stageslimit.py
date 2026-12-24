@@ -1,7 +1,8 @@
 """Successive fitting of one plate: proper motion -> night comb -> variables -> asteroids, each multiplying the posterior on a 5-min grid.
 usage: stages.py S plate Vlim_asteroids"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
 import sys,json,io,contextlib,numpy as np
-S,p,Vl=sys.argv[1],sys.argv[2],sys.argv[3]; sys.path.insert(0,S+'/code'); import ltpuls
+S,p,Vl=bdpaths.root(sys.argv[1]),sys.argv[2],sys.argv[3]; import ltpuls
 from astropy.time import Time
 P=json.load(open(S+'/show/plates.json'))[p]; pm=json.load(open(S+'/show/pm.json'))[p]; tru=Time(P[2].rstrip('Z')).jd
 s=1.7*max(pm['formal'],pm['jack'])*365.25; mu=2451545+(pm['t']-2000)*365.25; dt=1/288.; tg=np.arange(mu-3*s,mu+3*s,dt); ra,de=np.radians(P[0]),np.radians(P[1])
@@ -27,8 +28,8 @@ print('   eclipsing binaries used',len(EB),'| EA faint enough to be in eclipse:'
 Le=Lc.copy()
 for n,(l,ty) in EB.items(): Le=Le+l
 summ('eclipsing only',Le); out.append(summ('variables',L)); Lv=L.copy()
-ns={}; av=sys.argv; sys.argv=['x',S,p,Vl]
-with contextlib.redirect_stdout(io.StringIO()): exec(open(S+'/code/astmatch.py').read().split('# candidate instants')[0],ns)
+ns={'__file__':__file__}; av=sys.argv; sys.argv=['x',S,p,Vl]
+with contextlib.redirect_stdout(io.StringIO()): exec(open(bdpaths.code('astmatch.py')).read().split('# candidate instants')[0],ns)
 sys.argv=av; a=np.full(len(tg),-50.); m=np.where(comb&(tg>ns['tg'][0])&(tg<ns['tg'][-1]))[0]; a[m]=[ns['score'](tg[i]) for i in m]; L=Lv+a; out.append(summ('asteroids',L)); summ('ast, no var.',Lc+a)
 b=tg[int(np.argmax(L))]; f=ns['score'](b,True); print('   asteroids predicted %d, matched:'%len(f[1]),[(str(q[0]),q[1],q[2]) for q in f[1] if q[2]<12]); print('   unmatched:',[(str(q[0]),q[1]) for q in f[1] if q[2]>=12][:12])
 # posterior in minutes around the best time
@@ -36,6 +37,6 @@ x=np.arange(-120,121)/1440.; y=np.array([ns['score'](b+q) for q in x]); w=np.exp
 # collapse the posteriors to daily bins for the figure
 D=np.floor(tg-tg[0]).astype(int); day=[]
 for q in(-.5*((tg-mu)/s)**2,Lc,Lv,L): w=np.exp(q-q.max()); w/=w.sum(); day.append(np.bincount(D,w).tolist())
-json.dump(dict(plate=p,logged=tru,pm=dict(t=pm['t'],sig=s/365.25),comb=float(comb.mean()),stages=out,final=b+mm,final_sd_min=sd*1440,final_minus_logged_min=(b+mm-tru)*1440,day0=float(tg[0]),daily=day,matches=[(str(q[0]),q[1],q[2]) for q in f[1]]),open(f'/private/tmp/claude-501/s/614807069942/scratchpad/stage/stage_{p}.json','w'))
+json.dump(dict(plate=p,logged=tru,pm=dict(t=pm['t'],sig=s/365.25),comb=float(comb.mean()),stages=out,final=b+mm,final_sd_min=sd*1440,final_minus_logged_min=(b+mm-tru)*1440,day0=float(tg[0]),daily=day,matches=[(str(q[0]),q[1],q[2]) for q in f[1]]),open(f'{bdpaths.WORK}/stage/stage_{p}.json','w'))
 
-h=np.arange(-240,241,2)/1440.; json.dump(dict(minutes=(h*1440).tolist(),score=[float(ns['score'](tru+q)) for q in h],npul=len(V),neb=len(EB),pul=sorted(V),eb=sorted(EB)),open(f'/private/tmp/claude-501/s/614807069942/scratchpad/stage/score_{p}.json','w'))
+h=np.arange(-240,241,2)/1440.; json.dump(dict(minutes=(h*1440).tolist(),score=[float(ns['score'](tru+q)) for q in h],npul=len(V),neb=len(EB),pul=sorted(V),eb=sorted(EB)),open(f'{bdpaths.WORK}/stage/score_{p}.json','w'))

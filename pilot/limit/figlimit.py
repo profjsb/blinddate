@@ -1,6 +1,7 @@
 """Paper figure: DASCH magnitude error against how far a star is above the plate limit, by plate scale. usage: figlimit.py S OUT"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S,O=sys.argv[1:3]; z=np.load(S+'/eb/satlim.npz',allow_pickle=True); d,r,sc=z['d'],z['r'],z['sc']; B=np.r_[np.arange(0,6,1.),np.arange(6,9.1,.5),10.]
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; z=np.load(S+'/eb/satlim.npz',allow_pickle=True); d,r,sc=z['d'],z['r'],z['sc']; B=np.r_[np.arange(0,6,1.),np.arange(6,9.1,.5),10.]
 plt.rcParams.update({'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'axes.edgecolor':'#999999','text.color':'#191919','xtick.color':'#666666','ytick.color':'#666666'})
 f,ax=plt.subplots(2,1,figsize=(3.4,3.7),sharex=True); C=[('up to 110″/mm',sc<=110,'#257de0','o'),('110–205″/mm',(sc>110)&(sc<=205),'#f47230','s'),('205–450″/mm',(sc>205)&(sc<=450),'#00b796','D')]
 for n,k,c,m in C:

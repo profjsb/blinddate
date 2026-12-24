@@ -1,9 +1,10 @@
 """Eclipsing-binary clock (PROTOCOL-eclipsing.md): likelihood of each trial time from the brightness of EA, EB and EW stars on one plate.
 EB, EW: harmonic template as varclock2. EA: flat level with two dips half a cycle apart (free depths, width, phase), fitted on phase bins.
 usage: import ebclock; out = ebclock.clock(R, plate, tgrid, lam) gives {name: (lnL, type)}; ebclock.INFO holds fit details"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,re,numpy as np
 import varclock2 as vc
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; NB=200; X=(np.arange(NB)+.5)/NB; WID=(.012,.018,.027,.04,.06,.09); INFO={}; _C={}
+S=bdpaths.DATA; NB=200; X=(np.arange(NB)+.5)/NB; WID=(.012,.018,.027,.04,.06,.09); INFO={}; _C={}
 def curve(name):
     if name not in _C:
         o=name.replace(' ','_').replace('/','_'); _C[name]=[x for x in csv.DictReader(json.load(open(f'{S}/eb/lc/{o}.json'))) if x['date_jd']]

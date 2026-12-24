@@ -1,6 +1,7 @@
+import bdpaths
 import json,csv,math,subprocess,sys,os,time
 from concurrent.futures import ThreadPoolExecutor
-os.chdir(sys.argv[1]); B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'
+os.chdir(bdpaths.root(sys.argv[1] if len(sys.argv)>1 else 'web')); B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'
 def curl(out,url,body=None,to=55):
     if os.path.exists(out) and os.path.getsize(out)>300: return 'cached'
     a=['curl','-s','-m',str(to),'-o',out,'-w','%{http_code}',url]

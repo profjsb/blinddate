@@ -1,7 +1,8 @@
 """Run the WCS refit on every plate of a list; errors against the log. Usage: wall.py old|new [-null]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,os,numpy as np,time
 from concurrent.futures import ProcessPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,'/Users/jbloom/Projects/blinddate/pilot'); import wcsfit as W
+S=bdpaths.DATA; import wcsfit as W
 f=lambda v:float(v) if v not in('',None) else np.nan; null='-null' in sys.argv; which=sys.argv[1]
 def job(a):
     p,r,date,*_=a; from astropy.time import Time; t0=time.time(); y=Time(date).decimalyear

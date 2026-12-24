@@ -1,7 +1,8 @@
 """All DASCH detections over most of three showcase plates, plus the 36 M44 tiles used for the proper-motion date."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,subprocess,os,sys,math,time
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; P={'mc35264':None,'i30090':None,'rh05820':None}; SPAN={'mc35264':(6.2,4.8),'i30090':(8.2,10.2),'rh05820':(12.,12.)}
+S=bdpaths.arg(); P={'mc35264':None,'i30090':None,'rh05820':None}; SPAN={'mc35264':(6.2,4.8),'i30090':(8.2,10.2),'rh05820':(12.,12.)}
 for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))):
     k=r['series']+r['platenum'].zfill(5)
     if k in P and r['solnum']=='0': P[k]=(float(r['ra']),float(r['dec']),r['expdate'],r['exptime'],r['limMagAtlas'])

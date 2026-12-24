@@ -1,8 +1,9 @@
 """Head to head with Barron et al. 2008. Plates are paired to figure points by date; points sharing one plotted date are paired in order,
 so within such a group the pairing is arbitrary but the group is not."""
+import bdpaths
 import json,csv,sys,datetime as dt,numpy as np
 from scipy.optimize import linear_sum_assignment
-S=sys.argv[1]; F=json.load(open(S+'/barron/fig6.json')); W=json.load(open(S+'/bar/bar_full.json')); W.update(json.load(open(S+'/bar/m1.json'))); X=json.load(open(S+'/bar/bar_box.json')); X.update(json.load(open(S+'/bar/m2.json')))
+S=bdpaths.arg(); F=json.load(open(S+'/barron/fig6.json')); W=json.load(open(S+'/bar/bar_full.json')); W.update(json.load(open(S+'/bar/m1.json'))); X=json.load(open(S+'/bar/bar_box.json')); X.update(json.load(open(S+'/bar/m2.json')))
 date={}
 for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))):
     if r['expdate']: date.setdefault(r['series']+r['platenum'].zfill(5),r['expdate'][:10])

@@ -1,6 +1,7 @@
 """Design-sample summary of tbcomb.py results. usage: tbsum.py R"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,numpy as np
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); N={'a':0,'v':0,'b':0}; bad={'a':0,'v':0,'b':0}; OK=lambda d:abs(d)<=.5
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); N={'a':0,'v':0,'b':0}; bad={'a':0,'v':0,'b':0}; OK=lambda d:abs(d)<=.5
 lam=json.load(open(R+'/show/band.json')) if os.path.exists(R+'/show/band.json') else {}
 print('plate      lam yrs nvar npred| log rank a/b |  ast margin dt | var margin dt, null var | both peak margin match dt | best of null, ctl, nullvar | var at log, sd units')
 for q in Q:

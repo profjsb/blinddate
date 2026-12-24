@@ -1,7 +1,8 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,numpy as np,sys
 from concurrent.futures import ProcessPoolExecutor
-sys.path.insert(0,'/Users/jbloom/Projects/blinddate/pilot'); import wcsfit as W
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; R=json.load(open(S+'/mf/wall_old.json')); f=lambda v:float(v) if v else np.nan
+import wcsfit as W
+S=bdpaths.DATA; R=json.load(open(S+'/mf/wall_old.json')); f=lambda v:float(v) if v else np.nan
 def st(n,L):
     e=np.array([R[p]['err'] for p in L]); s=np.array([R[p]['s'] for p in L]); print('%-28s n %2d refit med %.2f rms %.2f <1 %d <3yr %d | quoted med %.2f'%(n,len(L),np.median(abs(e)),np.sqrt((e**2).mean()),(abs(e)<1).sum(),(abs(e)<3).sum(),np.median(s)))
 st('barron',[p for p in R if R[p]['group']=='barron'])

@@ -1,10 +1,11 @@
 """Design check: asteroids predicted on DSS images at the header time, against detections that match no Gaia star. Prints along- and across-track offsets, trail length and angle.
 usage: dsstrail.py DIR FIT.json AST_log.npz"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import astprop as A
+S=bdpaths.DATA; import astprop as A
 from astropy.time import Time; from astropy.coordinates import EarthLocation,get_body_barycentric,GCRS; import astropy.units as u
 from scipy.spatial import cKDTree
-D,fit,ast=sys.argv[1:4]; _a=sys.argv; sys.argv=['x',D]; import dssfit as DF; F=DF.F
+D,fit,ast=map(bdpaths.root,sys.argv[1:4]); _a=sys.argv; sys.argv=['x',D]; import dssfit as DF; F=DF.F
 R={r['id']:r for r in json.load(open(fit)) if 't' in r}; Z=np.load(ast); H=Z['hits']; ids=Z['ids'].tolist(); names=Z['names']
 SITE={'P':EarthLocation.from_geodetic(-116.863,33.356,1712),'S':EarthLocation.from_geodetic(149.066,-31.277,1164)}
 def earth(jd,site):

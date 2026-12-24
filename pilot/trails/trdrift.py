@@ -1,8 +1,9 @@
 """Does steady telescope drift explain trails that miss the predicted direction? A drift d during the exposure stretches stars by d and turns an asteroid trail into v*T + d.
 Models, same round patch: 0 = star image smeared along v (as trfit); +/- = round image smeared along v*T +/- d, with d measured from the stars only. One model per plate, by total chi2 of its asteroids; the log is not used to choose. usage: trdrift.py out.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'
-src=open(S+'code/trfit.py').read().split("if __name__=='__main__':")[0]; i=src.index("    ctl=[]\n")
+S=bdpaths.DATA+'/'
+src=open(bdpaths.code('trfit.py')).read().split("if __name__=='__main__':")[0]; i=src.index("    ctl=[]\n")
 src=src[:i]+'''
     if d0<=9: r['fail']='no clear trail'; return r
     RR=np.hypot(GX,GY)*asp; fz=RR<11
@@ -36,4 +37,4 @@ import multiprocessing as mp
 if __name__=='__main__':
     mp.set_start_method('fork'); J=[o for f in sorted(glob.glob(S+'pos/*.json')) for o in json.load(open(f))]; J=[o for o in J if o['off']<6]
     with mp.Pool(7) as p: Z=p.map(one,J,chunksize=1)
-    json.dump(Z,open(sys.argv[1],'w')); print('done',sum('T3' in z for z in Z))
+    json.dump(Z,open(bdpaths.root(sys.argv[1]),'w')); print('done',sum('T3' in z for z in Z))

@@ -1,8 +1,9 @@
 """Frozen model on the MF comparison plates (per-plate jobs), then the comparisons fixed in PROTOCOL-mf.md. Usage: mfrun.py <root>"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,os,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); from mfvar import mod,f,S
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json'))
+from mfvar import mod,f,S
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json'))
 def job(q):
     from astropy.time import Time
     o=f"{R}/out_{q['plate']}.json"

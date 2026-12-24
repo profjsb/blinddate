@@ -1,9 +1,10 @@
 """Draw the few-asteroid sample by PROTOCOL-limit.md. usage: nwpick.py S   (writes S/nw)"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,random,sys,os,math,subprocess,collections,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from astropy.coordinates import SkyCoord
 import astropy.units as u
-S=sys.argv[1]; rg=random.Random(20261231); sc=json.load(open(S+'/fresh/scales.json')); D=json.load(open(S+'/dens/density.json')); M=np.array(D['M']); A=np.array(D['ast']); BB=np.array(D['beta'])
+S=bdpaths.arg(); rg=random.Random(20261231); sc=json.load(open(S+'/fresh/scales.json')); D=json.load(open(S+'/dens/density.json')); M=np.array(D['M']); A=np.array(D['ast']); BB=np.array(D['beta'])
 m44=SkyCoord(130.1,19.67,unit='deg'); OLD=[SkyCoord(*map(float,q['field'].split('_')),unit='deg') for r in('rnd','tb') for q in json.load(open(f'{S}/{r}/fields.json'))]; USED=set(json.load(open(S+'/nw/used.json'))); CAP=8.
 def dens(b,m):
     k=min(int(np.searchsorted(BB,abs(b),'right'))-1,len(A)-1); y=np.log10(A[k]); 

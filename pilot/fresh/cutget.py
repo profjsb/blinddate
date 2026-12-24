@@ -1,7 +1,8 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,subprocess,base64,gzip,io,os,time,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from astropy.io import fits
-S=sys.argv[1]; P=json.load(open(S+'/show/plates.json')); WANT={'i30090':['Carlova','Cyrene','Nuwa'],'mc35264':['Themis','Antiope','Kressmannia'],'rh05820':['Fortuna','Asterope','Penelope']}; J=[]
+S=bdpaths.arg(); P=json.load(open(S+'/show/plates.json')); WANT={'i30090':['Carlova','Cyrene','Nuwa'],'mc35264':['Themis','Antiope','Kressmannia'],'rh05820':['Fortuna','Asterope','Penelope']}; J=[]
 for p,w in WANT.items():
     m=json.load(open(f'{S}/show/match_{p}.json')); ra0,de0=np.radians(P[p][0]),np.radians(P[p][1])
     for q,(x,y) in zip(m['matches'],m['xy']):

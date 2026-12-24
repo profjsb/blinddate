@@ -1,7 +1,8 @@
 """(a) scatter about the fitted response curve against trial wavelength for one plate of each filter; (b) fitted wavelength for the labelled plates."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S,O=sys.argv[1:3]; C={o['plate']:o for n in('passband','passband_main') for o in json.load(open(f'{S}/bar/{n}.json')) if 'curve' in o}; LAM=np.arange(350,811,5.)
-q=[r for r in csv.DictReader(open('/Users/jbloom/Projects/blinddate/pilot/results/passband.csv')) if r['label']!='none']
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; C={o['plate']:o for n in('passband','passband_main') for o in json.load(open(f'{S}/bar/{n}.json')) if 'curve' in o}; LAM=np.arange(350,811,5.)
+q=[r for r in csv.DictReader(open(bdpaths.PILOT+'/results/passband.csv')) if r['label']!='none']
 plt.rcParams.update({'font.family':'sans-serif','font.size':7.6,'axes.edgecolor':'#999999','text.color':'#191919','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 col=dict(blue='#257de0',yellow='#f2a600',red='#f47230'); nm=dict(blue='Blue',yellow='Yellow',red='Red'); f,(a,b)=plt.subplots(2,1,figsize=(3.5,4.3),height_ratios=[1.1,1])
 for lab in('blue','yellow','red'):

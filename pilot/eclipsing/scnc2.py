@@ -1,6 +1,7 @@
 """Is S Cnc too faint out of eclipse on deep plates? Its magnitude well outside eclipse, by series and by limiting magnitude."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import ebclock as eb, varclock2 as vc
+S=bdpaths.DATA; import ebclock as eb, varclock2 as vc
 r=eb.curve('S Cnc'); t,m,l,dt=(vc.arr(r,c) for c in('date_jd','magcal_magdep','limiting_mag_local','time_accuracy_days')); se=np.array([x['series'] for x in r]); no=np.array([int(x['plate_number']) for x in r]); f=1/9.48462
 g=np.isfinite(m)&(np.nan_to_num(dt,nan=1)<=.02); fm=g&(m>9.8)&(m<12); i=np.where((se=='mc')&(no==35264))[0][0]; tl=t[i]
 mid=np.median((((t[fm&(abs(t-tl)<4000)]-tl)*f+.5)%1-.5)/f*24); h=(((t-tl)*f+.5)%1-.5)/f*24-mid; print('mid-eclipse (faint points within 11 yr) is %+.1f h from the plate; n %d'%(mid,(fm&(abs(t-tl)<4000)).sum()))

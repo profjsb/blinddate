@@ -1,7 +1,8 @@
 """Complete all-sky VSX lists with a period, in magnitude slices small enough to stay under the row cap: DSCT, EB, EW. Reports any slice that is cut short. Files go to eb/all/."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import subprocess,os,time
 from concurrent.futures import ThreadPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; B=['0','12.5','13.5','14.2','14.8','15.3','15.7','16.1','16.4','16.7','17.0','17.25','17.5']
+S=bdpaths.DATA; B=['0','12.5','13.5','14.2','14.8','15.3','15.7','16.1','16.4','16.7','17.0','17.25','17.5']
 J=[(k,B[i],B[i+1]) for k in('DSCT','EB','EW') for i in range(len(B)-1)]
 def go(a):
     """curl's exit code says whether the transfer finished (28 = timed out)"""

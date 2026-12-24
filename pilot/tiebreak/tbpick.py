@@ -1,9 +1,10 @@
 """Draw the few-asteroid sample by PROTOCOL-tiebreak.md. usage: tbpick.py S   (writes S/tb)"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,random,sys,os,math,subprocess,collections,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from astropy.coordinates import SkyCoord
 import astropy.units as u
-S=sys.argv[1]; rg=random.Random(20261228); sc=json.load(open(S+'/fresh/scales.json')); D=json.load(open(S+'/dens/density.json')); M=np.array(D['M']); A=np.array(D['ast']); BB=np.array(D['beta'])
+S=bdpaths.arg(); rg=random.Random(20261228); sc=json.load(open(S+'/fresh/scales.json')); D=json.load(open(S+'/dens/density.json')); M=np.array(D['M']); A=np.array(D['ast']); BB=np.array(D['beta'])
 m44=SkyCoord(130.1,19.67,unit='deg'); OLD=[SkyCoord(*map(float,q['field'].split('_')),unit='deg') for q in json.load(open(S+'/rnd/fields.json'))]; CAP=8.
 def dens(b,m):
     k=min(int(np.searchsorted(BB,abs(b),'right'))-1,len(A)-1); y=np.log10(A[k]); 

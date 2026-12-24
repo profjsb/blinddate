@@ -1,7 +1,8 @@
 """Eclipsing binaries on each plate under PROTOCOL-eclipsing.md, and their DASCH light curves. Writes R/show/ebvars.json; light curves go to eb/lc (shared). usage: ebvars.py list|fetch"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,os,time,csv,subprocess,glob,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; CAP={'EA':25,'EB':10,'EW':25}; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'; os.makedirs(S+'/eb/lc',exist_ok=True)
+S=bdpaths.DATA; CAP={'EA':25,'EB':10,'EW':25}; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'; os.makedirs(S+'/eb/lc',exist_ok=True)
 def cls(t):
     if ':' in t or '|' in t: return None
     t=t.split('/')[0].split('+')[0].strip(); return t if t in CAP else None

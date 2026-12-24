@@ -1,7 +1,8 @@
 """Blind proper-motion epoch per plate. Uses only measured positions + Gaia DR4; logged date used only for comparison."""
+import bdpaths
 import json,csv,sys,os,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-os.chdir(sys.argv[1]); REF=2017.5
+os.chdir(bdpaths.root(sys.argv[1] if len(sys.argv)>1 else 'web')); REF=2017.5
 g=[r for r in csv.DictReader(open('gaia4.csv')) if r['pmra']]
 G=np.array([[float(r[k]) for k in('ra','dec','pmra','pmdec','phot_g_mean_mag')]+[float(r['bp_rp'] or .9)] for r in g])
 tiles=json.load(open('tiles.json')); plates=[l.split() for l in open('plates.txt')]

@@ -1,6 +1,7 @@
 """Data folders for the random sample, in the layout the unmodified model code expects."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,math
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); P={}
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); P={}
 for q in Q:
     n=q['field']; d=f'{R}/fresh/{n}'; os.makedirs(d+'/bar/tiles',exist_ok=True); os.makedirs(d+'/web',exist_ok=True)
     if not os.path.exists(d+'/web/exps_m44.json'): os.symlink(f'{R}/exps/{n}.json',d+'/web/exps_m44.json')

@@ -1,8 +1,9 @@
 """One pass over all plates: which asteroids cross which plate during its blind window, brighter than Vlim+0.5. Then one Horizons call per asteroid
 (heliocentric states every 10 yr, 1880-1990), and local integration (about 5 yr at most) to 2-day states per plate.
 usage: rndprop.py R scan|horizons|refine"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,os,subprocess,time,numpy as np
-R=sys.argv[1]; sys.path.insert(0,R+'/code'); import astprop as A
+R=bdpaths.root(sys.argv[1]); import astprop as A
 from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric
 W=json.load(open(R+'/show/win.json'))      # plate -> dict(ra,dec,rad,vl,jd0,jd1)

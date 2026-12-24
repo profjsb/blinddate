@@ -1,10 +1,11 @@
 """Predicted asteroid positions (as used in the match) against JPL Horizons for the same site and time."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,io,json,contextlib,subprocess,re,numpy as np
-S=sys.argv[1]; P=json.load(open(S+'/show/plates.json')); W={'i30090':('14.0',['360','133','150']),'rh05820':('13.7',['19','233','201']),'mc35264':('15.5',['24','90','800'])}
+S=bdpaths.arg(); P=json.load(open(S+'/show/plates.json')); W={'i30090':('14.0',['360','133','150']),'rh05820':('13.7',['19','233','201']),'mc35264':('15.5',['24','90','800'])}
 from astropy.time import Time
 for p,(vl,ids) in W.items():
-    ns={}; sys.argv=['x',S,p,vl]
-    with contextlib.redirect_stdout(io.StringIO()): exec(open(S+'/code/astmatch.py').read().split('# candidate instants')[0],ns)
+    ns={'__file__':__file__}; sys.argv=['x',S,p,vl]
+    with contextlib.redirect_stdout(io.StringIO()): exec(open(bdpaths.code('astmatch.py')).read().split('# candidate instants')[0],ns)
     t=Time(P[p][2].rstrip('Z')).jd; k=int((t-ns['tg'][0])/.125); t=ns['tg'][k]
     for n in ids:
         i=[j for j,x in enumerate(ns['N']) if x.split()[0]==n][0]; a=['curl','-s','-m','40','-G','https://ssd.jpl.nasa.gov/api/horizons.api']

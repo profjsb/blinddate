@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,numpy as np
 from scipy.stats import wilcoxon,mannwhitneyu
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; Q=json.load(open(S+'/mf/fresh/sample.json')); W=json.load(open(S+'/mf/wall_new.json')); F={q['plate']:json.load(open(f"{S}/mf/out_{q['plate']}.json")) for q in Q}; N=json.load(open(S+'/mf/wall_new_null.json'))
+S=bdpaths.DATA; Q=json.load(open(S+'/mf/fresh/sample.json')); W=json.load(open(S+'/mf/wall_new.json')); F={q['plate']:json.load(open(f"{S}/mf/out_{q['plate']}.json")) for q in Q}; N=json.load(open(S+'/mf/wall_new_null.json'))
 def show(nm,L):
     a=np.array([F[q['plate']]['err'] for q in L]); b=np.array([W[q['plate']]['err'] for q in L]); s=np.array([W[q['plate']]['s'] for q in L]); st=lambda e:'med|e| %.2f rms %.2f <1yr %d <3yr %d'%(np.median(abs(e)),np.sqrt((e**2).mean()),(abs(e)<1).sum(),(abs(e)<3).sum()); print('%-10s n %d | tiles %s | refit %s rms z %.2f | wilcoxon p %.3f'%(nm,len(L),st(a),st(b),np.sqrt(((b/s)**2).mean()),wilcoxon(abs(a),abs(b)).pvalue))
 assert all('err' in W[q['plate']] for q in Q); show('all',Q)

@@ -1,6 +1,7 @@
 """Star lists for a DSS sample from STScI's Gaia DR3 cone service, written in the same columns, box and magnitude limit as dssget.py's VizieR query. The service states how many objects it found, so a cut-off list is caught.
 usage: dssgaia2.py DIR SEED N workers [-check K: compare K existing VizieR lists instead]"""
-import sys,os,io,csv,subprocess,time,numpy as np; sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); import dssget as G
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
+import sys,os,io,csv,subprocess,time,numpy as np; import dssget as G
 from concurrent.futures import ThreadPoolExecutor
 H=G.SZ/2+1.5       # half box, arcmin
 def pull(q):

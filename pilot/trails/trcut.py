@@ -1,7 +1,8 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,glob,subprocess,base64,gzip,io,os,time
 from concurrent.futures import ThreadPoolExecutor
 from astropy.io import fits
-S='/private/tmp/claude-501/s/657388081850/scratchpad/trail/'; J=[o for f in sorted(glob.glob(S+'pos/*.json')) for o in json.load(open(f))]
+S=bdpaths.DATA+'/trail/'; J=[o for f in sorted(glob.glob(S+'pos/*.json')) for o in json.load(open(f))]
 def go(q):
     o=f"{S}cut/{q['plate']}_{q['name'].split()[0]}.fits"; err=''
     for k in range(5):

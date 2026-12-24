@@ -1,8 +1,9 @@
 """How far above the local plate limit can a star be before its DASCH magnitude goes wrong? Uses the eclipsing binaries of the fields already scored (no dates, no scores).
 Level of each star = median on blue plates where it is 3-6 mag above the limit. Residual = measured - level, against depth = local limit - level. usage: satlim.py"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,glob,sys,collections,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'; NB=('dny','dsy','dnr','dsr'); SC=json.load(open(S+'fresh/scales.json'))
+S=bdpaths.DATA+'/'; NB=('dny','dsy','dnr','dsr'); SC=json.load(open(S+'fresh/scales.json'))
 V={}
 for R in('rnd','tb','.'):
     for v in json.load(open(f'{S}{R}/show/ebvars.json')): V[v['name']]=v

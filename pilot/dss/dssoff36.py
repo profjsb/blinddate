@@ -1,9 +1,10 @@
 """Design study: by how much do DSS header times miss the asteroid trails? For each predicted asteroid, step the assumed mid-exposure time over +-14 h around the header time and
 look for an unmatched detection with the right place, length and angle. Prints every hit; the true offset repeats from asteroid to asteroid, chance hits do not.
 usage: dssoff.py DIR FIT.json AST_log.npz OUT.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np
-OUT=sys.argv[4]; ARG=sys.argv[1:4]; sys.argv=['x']+ARG
-import importlib.util; S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code')
+OUT=bdpaths.root(sys.argv[4]); ARG=[bdpaths.root(x) for x in sys.argv[1:4]]; sys.argv=['x']+ARG
+import importlib.util; S=bdpaths.DATA; 
 import dsstrail as T
 F=T.F; D=ARG[0]; from astropy.time import Time; from scipy.spatial import cKDTree; from concurrent.futures import ProcessPoolExecutor
 def job(n):

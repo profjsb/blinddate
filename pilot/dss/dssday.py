@@ -1,7 +1,8 @@
 """Report of the header-time test (PROTOCOL-dss-time.md). usage: dssday.py HITS.json [HITS2.json ...]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,collections,numpy as np
 from scipy.stats import poisson,beta
-O=[o for f in sys.argv[1:] for o in json.load(open(f))]; W={'day before':(-26,-22),'as logged':(-2,2),'day after':(22,26)}
+O=[o for f in sys.argv[1:] for o in json.load(open(bdpaths.root(f)))]; W={'day before':(-26,-22),'as logged':(-2,2),'day after':(22,26)}
 def cov(o,a,b): lo,hi=o['range']; return max(0,min(b,hi)-max(a,lo))
 for name,S in (('POSS-I E',('POSSI-E',)),('SERC (J, EJ, Quick-V)',('SERC-J','SERC-EJ','SERC-QV'))):
     Q=[o for o in O if o['survey'] in S]; H=[(x[0],o) for o in Q for x in o['hits']]; inw=lambda t:next((k for k,(a,b) in W.items() if a<=t<=b),None); bg=[t for t,_ in H if inw(t) is None]

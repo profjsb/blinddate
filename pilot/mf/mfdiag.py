@@ -1,6 +1,7 @@
 """Date shift implied by the residuals, split by direction (radial/tangential from plate centre), magnitude, proper motion, tile radius."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,numpy as np,sys
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; Y=json.load(open(S+'/mf/years.json')); O={o[0]:o for o in json.load(open(S+'/fresh/offaxis.json'))}
+S=bdpaths.DATA; Y=json.load(open(S+'/mf/years.json')); O={o[0]:o for o in json.load(open(S+'/fresh/offaxis.json'))}
 def des(D):
     u=D[:,1:3]/600; M=(D[:,5]-13)/2; C=D[:,6]-.9; return np.column_stack([np.ones(len(D)),u,M,M**2,C,u[:,0]**2,u[:,1]**2,u[:,0]*u[:,1]])
 def parts(D):

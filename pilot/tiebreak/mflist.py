@@ -2,10 +2,11 @@
 Evidence: S DASCH lists Bloemfontein, and the logged start is a whole minute of sidereal time there; s only the listed site; C no gap over 9 d separates the plate from individually confirmed ones;
 E, e as V, v but eclipsing binaries; V three or more RR Lyrae or delta Scuti stars prefer the shift by more than 2 in lnL; v the same from one or two stars; A asteroids give the corrected time.
 Notes from the paper jackets: x the glass was exposed again the next evening (DASCH's position is that of the second exposure); d DASCH's date (Sep 14) disagrees with the jacket (Sep 16), so no corrected time is given."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,csv,collections,numpy as np
 from astropy.time import Time
 from astropy.coordinates import get_sun
-R,SH,O=sys.argv[1:4]; D=json.load(open(R)); V=json.load(open(SH))['mf suspect']['all']; AST={'mf10523'}; EB=json.load(open('/private/tmp/claude-501/s/657388081850/scratchpad/eb/shift.json'))['mf suspect']['plates']; NOTE=dict(mf10734='x',mf10735='x',mf10737='x',mf10848='d')
+R,SH,O=map(bdpaths.root,sys.argv[1:4]); D=json.load(open(R)); V=json.load(open(SH))['mf suspect']['all']; AST={'mf10523'}; EB=json.load(open(bdpaths.DATA+'/eb/shift.json'))['mf suspect']['plates']; NOTE=dict(mf10734='x',mf10735='x',mf10737='x',mf10848='d')
 LA,BL=(-71.55,-16.375),(26.4042,-29.0383); DG=(BL[0]-LA[0])/15; K=sorted(D,key=lambda p:int(p[2:]))
 def st(jd): return (280.46061837+360.98564736629*(np.asarray(jd)-2451545.))%360
 def alt(jd,ra,de,s): h=np.radians((st(jd)+s[0]-ra)%360); a,b=np.radians(s[1]),np.radians(de); return np.degrees(np.arcsin(np.sin(a)*np.sin(b)+np.cos(a)*np.cos(b)*np.cos(h)))

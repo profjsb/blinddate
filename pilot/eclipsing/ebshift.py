@@ -1,6 +1,7 @@
 """The 1926 MF clock error seen by eclipsing binaries alone. Same groups, same shift grid and same likelihood as mfshift2.py. Templates (ebclock.py, 5000 d either side of 1926.6) leave out every MF plate of 1925-1928 and every plate being tested. usage: ebshift.py out.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import ebclock as eb, varclock2 as vc
+S=bdpaths.DATA; import ebclock as eb, varclock2 as vc
 from concurrent.futures import ProcessPoolExecutor
 GR=[('mf before',lambda s,n,y:s=='mf' and 1924.5<y and n<10104),('mf suspect',lambda s,n,y:s=='mf' and 10104<=n<=11002 and n!=10848),('mf after',lambda s,n,y:s=='mf' and n>11002 and y<1929.5),('ax/a 1926',lambda s,n,y:s in('ax','a') and 1926.29<y<1927)]
 HEL='-helio' in sys.argv; H=np.arange(-12,12.001,.05); T0=2424733.; RES=[]
@@ -41,4 +42,4 @@ if __name__=='__main__':
         for x in q: pl.setdefault(x[1],[]).append(x[4])
         d={p:(float(np.sum(l,0)[s]-np.sum(l,0)[z]),len(l)) for p,l in pl.items()}; e=[a for a,b in d.values() if b>=3]; print('     plates with 3+ stars %d: prefer +6.51 h by >2: %d, prefer 0 h by >2: %d, undecided %d'%(len(e),sum(a>2 for a in e),sum(a<-2 for a in e),sum(abs(a)<=2 for a in e)))
         out[n]=dict(H=H.tolist(),L=L.tolist(),n=len(q),nstar=len({x[2] for x in q}),plates=d)
-    json.dump(out,open(sys.argv[1],'w'))
+    json.dump(out,open(bdpaths.root(sys.argv[1]),'w'))

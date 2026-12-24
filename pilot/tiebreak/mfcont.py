@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,collections
 from astropy.time import Time
-M='/private/tmp/claude-501/s/657388081850/scratchpad/mfl/'; D=json.load(open(M+'a.json')); V=json.load(open(M+'shift_all.json'))
+M=bdpaths.DATA+'/mfl/'; D=json.load(open(M+'a.json')); V=json.load(open(M+'shift_all.json'))
 def times(p): return sorted({e['datetime'].rstrip('Z') for e in (D[p]['catalog'] or [])+(D[p]['exposures'] or []) if e.get('datetime')})
 K=sorted((p for p in D if times(p)),key=lambda p:int(p[2:])); J={p:Time(times(p)).jd for p in K}
 print('plates 10104-11001 with a record',sum(10104<=int(p[2:])<=11001 for p in K),'exposures',sum(len(J[p]) for p in K if 10104<=int(p[2:])<=11001))

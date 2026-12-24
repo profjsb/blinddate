@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import csv,json,datetime as dt,collections
-S='/private/tmp/claude-501/s/657388081850/scratchpad/dss/'; L=list(csv.DictReader(open(S+'ext/mast_plates.csv'))); print('rows',len(L)); K={(r['plateLabel'].replace(' ',''),r['Survey'],r['Region']):r for r in L}; seen=set(); out=[]
+S=bdpaths.DATA+'/dss/'; L=list(csv.DictReader(open(S+'ext/mast_plates.csv'))); print('rows',len(L)); K={(r['plateLabel'].replace(' ',''),r['Survey'],r['Region']):r for r in L}; seen=set(); out=[]
 def yr(s): d=dt.date.fromisoformat(s[:10]); return d.year+(d.timetuple().tm_yday-.5)/365.25
 for r in json.load(open(S+'main.json')):
     k=(r['PLTLABEL'].replace(' ',''),r['SURVEY'],r['REGION'])

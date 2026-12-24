@@ -1,8 +1,9 @@
 """Compare every new or changed number in the reworked paper with the result files."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
 import json,sys,numpy as np
 from scipy.stats import fisher_exact
-D='/Users/jbloom/Projects/blinddate/pilot/figures/data/'; L=lambda n:json.load(open(D+n+'.json')); S='/private/tmp/claude-501/s/657388081850/scratchpad/'
-TEX=sys.argv[1] if len(sys.argv)>1 else '/private/tmp/claude-501/s/614807069942/scratchpad/draft/blinddate.tex'; t=' '.join(open(TEX).read().split()); bad=0
+D=bdpaths.PILOT+'/figures/data/'; L=lambda n:json.load(open(D+n+'.json')); S=bdpaths.DATA+'/'
+TEX=sys.argv[1] if len(sys.argv)>1 else bdpaths.PAPER+'/blinddate.tex'; t=' '.join(open(TEX).read().split()); bad=0
 def ck(name,ok,val,quote=None):
     global bad; q=True if quote is None else ' '.join(quote.split()) in t; bad+=not(ok and q); print(('ok  ' if ok and q else 'BAD '),name,'|',val,'' if q else '| TEXT NOT FOUND: '+quote)
 

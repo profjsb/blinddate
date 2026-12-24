@@ -1,7 +1,8 @@
 """Are POSS-I header times HH:MM or HH.hh? Uses the header's own hour angle: LST(UT) = RA(of date) + OBSHA. No asteroid or star-motion input. usage: dsstime.py OUT.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np
 from astropy.time import Time; from astropy.coordinates import SkyCoord,FK5; import astropy.units as u
-R=[r for r in json.load(open(sys.argv[1])) if r.get('DATE-OBS')]; seen=set(); rows=[]
+R=[r for r in json.load(open(bdpaths.root(sys.argv[1]))) if r.get('DATE-OBS')]; seen=set(); rows=[]
 for r in R:
     if (r['SURVEY'],r['PLATEID']) in seen: continue
     seen.add((r['SURVEY'],r['PLATEID'])); m=re.match(r'(\d+)-(\d+)-(\d+)T(\d+):(\d+)',r['DATE-OBS'])

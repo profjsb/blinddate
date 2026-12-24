@@ -1,8 +1,9 @@
 """Apply the answer rule and score the random sample, exactly as in PROTOCOL-asteroids.md."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,csv,numpy as np
 from scipy.stats import beta
 from astropy.time import Time
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); pm=json.load(open(R+'/show/pmr.json')); rows=[]; ctl=[]
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); pm=json.load(open(R+'/show/pmr.json')); rows=[]; ctl=[]
 def cp(k,n): return (0. if k==0 else beta.ppf(.025,k,n-k+1),1. if k==n else beta.ppf(.975,k+1,n-k)) if n else (0,1)
 rd=lambda p,c='':json.load(open(f'{R}/show/rm_{p}{"_"+c if c else ""}.json')) if os.path.exists(f'{R}/show/rm_{p}{"_"+c if c else ""}.json') else None
 for q in Q:

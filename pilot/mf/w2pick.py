@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,os,random,glob,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; f=lambda v:float(v) if v not in('',None) else np.nan; rg=random.Random(20261227); sc={k:v['asec_mm'] for k,v in json.load(open(S+'/fresh/scales.json')).items()}
+S=bdpaths.DATA; f=lambda v:float(v) if v not in('',None) else np.nan; rg=random.Random(20261227); sc={k:v['asec_mm'] for k,v in json.load(open(S+'/fresh/scales.json')).items()}
 used={q['plate'] for a in('/fresh/sample.json','/fresh/sample2.json','/rnd/fresh/sample.json','/mf/fresh/sample.json') for q in json.load(open(S+a))}; out=[]; F={}
 for r in(S+'/fresh/',S+'/rnd/fresh/'):
     for g in sorted(glob.glob(r+'*/bar/g4.csv')):

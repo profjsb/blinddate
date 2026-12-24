@@ -1,7 +1,8 @@
 """DSS-I experiment: (a) star-motion date minus header date by survey, (b) offset of matched asteroid trails from the header time. usage: figdss.py OUT.png FIT.json[,FIT2] HITS.json[,HITS2]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); from dssshow import year
-O=sys.argv[1]; R=[r for f in sys.argv[2].split(',') for r in json.load(open(f)) if 't' in r]; H=[o for f in sys.argv[3].split(',') for o in json.load(open(f))]
+from dssshow import year
+O=sys.argv[1]; R=[r for f in sys.argv[2].split(',') for r in json.load(open(bdpaths.root(f))) if 't' in r]; H=[o for f in sys.argv[3].split(',') for o in json.load(open(bdpaths.root(f)))]
 plt.rcParams.update({'font.size':8.5,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'axes.edgecolor':'#999999','text.color':'#191919','xtick.color':'#666666','ytick.color':'#666666'})
 f,(a,b)=plt.subplots(1,2,figsize=(8.2,3.5),gridspec_kw=dict(width_ratios=[1.05,1])); N={'POSSI-E':('POSS-I red, north','#f47230'),'S':('Southern plates','#257de0')}
 for k,(l,c) in N.items():

@@ -1,8 +1,9 @@
 """Planned comparisons of PROTOCOL-limit.md, written before any new plate was dated. Reads lt (full method), lp (no eclipsing binaries), eb (no brightness limit). usage: nwreport.py S"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,os,collections,numpy as np
 from astropy.time import Time
 from scipy.stats import beta,binomtest
-S=sys.argv[1]; R=S+'/nw'; Q=json.load(open(R+'/fresh/sample.json')); PL=json.load(open(R+'/show/plates.json')); C3=('mirror','flip','rot')
+S=bdpaths.arg(); R=S+'/nw'; Q=json.load(open(R+'/fresh/sample.json')); PL=json.load(open(R+'/show/plates.json')); C3=('mirror','flip','rot')
 def cp(k,n): return (0. if k==0 else beta.ppf(.025,k,n-k+1),1. if k==n else beta.ppf(.975,k+1,n-k)) if n else (0,1)
 def ans(k,p,R=R):
     try: b=json.load(open(f'{R}/show/{k}_{p}.json'))['both']; top=max(x[0] for c in C3 for x in json.load(open(f'{R}/show/{k}_{p}_{c}.json'))['null'])

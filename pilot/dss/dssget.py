@@ -1,8 +1,9 @@
 """Random DSS-I images: 30' FITS cutout from STScI, source detection, Gaia DR3 stars (VizieR). Resumable; keeps detections and headers, and the pixels only within 15 deg of the ecliptic.
 usage: dssget.py DIR SEED N [workers]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,os,json,subprocess,time,threading,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-D,SEED,N=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); NW=int(sys.argv[4]) if len(sys.argv)>4 else 4; SZ=30.
+D,SEED,N=bdpaths.root(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); NW=int(sys.argv[4]) if len(sys.argv)>4 else 4; SZ=30.
 for d in('img','det','gaia'): os.makedirs(f'{D}/{d}',exist_ok=True)
 rg=np.random.default_rng(SEED); ra=360*rg.random(N); de=np.degrees(np.arcsin(2*rg.random(N)-1)); P=[(f'{SEED%1000:03d}{i:04d}',round(float(a),4),round(float(b),4)) for i,(a,b) in enumerate(zip(ra,de))]
 json.dump(P,open(D+'/positions.json','w'))

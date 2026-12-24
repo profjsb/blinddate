@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,io,contextlib,collections,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; R=S+'/rnd'; sys.path.insert(0,S+'/code'); import varclock as vc
+S=bdpaths.DATA; R=S+'/rnd'; import varclock as vc
 from concurrent.futures import ProcessPoolExecutor
 W=json.load(open(R+'/show/win.json'))
 def go(p):

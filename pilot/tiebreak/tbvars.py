@@ -1,9 +1,10 @@
 """Light curves for the catalogued variables that fall on each sampled plate (searched area only).
 Rule: VSX type M, RRAB, RRC or HADS, amplitude >= 0.5 mag, mean (Mira: maximum) at least 1 mag above the plate limit; brightest CAP per class.
 Writes R/show/vars.json and R/show/lc/ in the layout varclock.py reads. Resumable. usage: tbvars.py R [workers] [list]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,subprocess,csv,os,time,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-R=sys.argv[1]; NW=int(sys.argv[2]) if len(sys.argv)>2 else 6; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'; CAP={'M':15,'RRAB':25,'RRC':10,'HADS':5}
+R=bdpaths.root(sys.argv[1]); NW=int(sys.argv[2]) if len(sys.argv)>2 else 6; B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/'; CAP={'M':15,'RRAB':25,'RRC':10,'HADS':5}
 Q=json.load(open(R+'/fresh/sample.json')) if os.path.exists(R+'/fresh/sample.json') else json.load(open(R+'/sample.json')); os.makedirs(R+'/show/lc',exist_ok=True)
 def catalog(R,types=CAP):
     C={}

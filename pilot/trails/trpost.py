@@ -1,7 +1,8 @@
 """After the fact (not part of the rule fixed before the full run): effect of asteroid speed, and a figure. usage: trpost.py OUT.png"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from astropy.io import fits; from astropy.wcs import WCS; from scipy.ndimage import map_coordinates,gaussian_filter; from scipy.stats import spearmanr,mannwhitneyu
-S='/private/tmp/claude-501/s/657388081850/scratchpad/trail/'
+S=bdpaths.DATA+'/trail/'
 Z=[z for z in json.load(open(S+'score.json'))['asteroids'] if 't' in z and z['off']<6]
 def plates(q):
     d={}

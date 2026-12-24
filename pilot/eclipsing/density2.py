@@ -1,7 +1,8 @@
 """Correct the variable-star part of dens/density.json: delta Scuti from complete lists (the first download hit the 400,000-row cap), and eclipsing binaries of every type (EA, EB, EW) with a swing of at least 0.5 mag. Other curves are left as they are. usage: density2.py"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,glob,shutil,os,numpy as np
 from astropy.coordinates import SkyCoord
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; D=S+'/dens/density.json'
+S=bdpaths.DATA; D=S+'/dens/density.json'
 if not os.path.exists(S+'/dens/density_v1.json'): shutil.copy(D,S+'/dens/density_v1.json')
 d=json.load(open(S+'/dens/density_v1.json')); M=d['M']
 def sep(ra,de,a,b): return np.degrees(np.arccos(np.clip(np.sin(np.radians(de))*np.sin(np.radians(b))+np.cos(np.radians(de))*np.cos(np.radians(b))*np.cos(np.radians(ra-a)),-1,1)))

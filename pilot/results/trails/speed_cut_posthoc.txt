@@ -1,0 +1,39 @@
+asteroids matched within 6 arcsec and fitted 54
+point source rejected by >9
+  speed 0-15: n 8 ratio median 1.87, 16-84% 1.43-2.87, within 25% 0
+  speed 15-25: n 8 ratio median 1.29, 16-84% 0.62-2.04, within 25% 2
+  speed 25-99: n 30 ratio median 0.95, 16-84% 0.70-1.37, within 25% 13
+  speed>=25: plates 19 ratio median 0.99 16-84% 0.70-1.35 within 25% 8, |err| median 17 min, max 40, err/sigma rms 2.2 spearman 0.56 p 0.0131
+    logged 40-50 min: 7 plates, median measured 60, range 26-80
+    logged 55-70 min: 7 plates, median measured 53, range 39-85
+    logged 110-125 min: 5 plates, median measured 98, range 80-124
+    short (<=70) vs long (>=110) Mann-Whitney one-sided p 0.00060
+no cut on point-source rejection
+  speed 0-15: n 12 ratio median 1.75, 16-84% 0.64-2.48, within 25% 1
+  speed 15-25: n 8 ratio median 1.29, 16-84% 0.62-2.04, within 25% 2
+  speed 25-99: n 34 ratio median 0.95, 16-84% 0.69-1.39, within 25% 13
+  speed>=25: plates 22 ratio median 1.01 16-84% 0.70-1.36 within 25% 8, |err| median 16 min, max 90, err/sigma rms 3.1 spearman 0.61 p 0.0027
+    logged 0-30 min: 1 plates, median measured 7, range 7-7
+    logged 40-50 min: 8 plates, median measured 59, range 26-80
+    logged 55-70 min: 8 plates, median measured 56, range 39-155
+    logged 110-125 min: 5 plates, median measured 98, range 80-124
+    short (<=70) vs long (>=110) Mann-Whitney one-sided p 0.00228
+   b69686 log 45 measured 66 +- 18 (1)
+   b70067 log 45 measured 60 +- 7 (2)
+   i57924 log 45 measured 80 +- 24 (1)
+   mf10523 log 45 measured 62 +- 7 (3)
+   mf15909 log 45 measured 26 +- 10 (2)
+   mf29218 log 45 measured 53 +- 3 (2)
+   mf38511 log 45 measured 56 +- 8 (1)
+   rh10257 log 56 measured 39 +- 20 (1)
+   ir01636 log 60 measured 53 +- 6 (2)
+   ma05884 log 60 measured 59 +- 3 (2)
+   rh04768 log 60 measured 48 +- 11 (1)
+   rh09242 log 63 measured 85 +- 25 (1)
+   md23902 log 66 measured 48 +- 3 (3)
+   rh00146 log 66 measured 79 +- 18 (1)
+   rb08091 log 120 measured 84 +- 23 (1)
+   rb12700 log 120 measured 124 +- 24 (1)
+   rb13808 log 120 measured 98 +- 10 (2)
+   rb15692 log 120 measured 106 +- 15 (1)
+   rh06390 log 120 measured 80 +- 17 (2)

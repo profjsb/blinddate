@@ -1,0 +1,18 @@
+full method                    right 18 (41-77%) wrong 0 of 18 (up to 19%) no answer 12 | logged night first on 21
+without eclipsing binaries     right 18 (41-77%) wrong 0 of 18 (up to 19%) no answer 12 | logged night first on 21
+without the brightness limit   right 18 (41-77%) wrong 0 of 18 (up to 19%) no answer 12 | logged night first on 21
+  full method against "without eclipsing binaries", right answers: gained [] lost [] p = 1.000
+  full method against "without eclipsing binaries", logged night first: gained [] lost [] p = 1.000
+  full method against "without the brightness limit", right answers: gained [] lost [] p = 1.000
+  full method against "without the brightness limit", logged night first: gained [] lost [] p = 1.000
+changed or wrong:
+asteroids + pulsating stars, both tests: right 29 of 60 (35-62%), wrong 0 of 29 (0.0-12%)
+logged date outside the window: []
+RRAB  used 253, gain at the logged time +0.63 +- 0.05
+EA    used  96, gain at the logged time +0.07 +- 0.06
+EB    used  22, gain at the logged time +0.31 +- 0.08
+EW    used 125, gain at the logged time +0.32 +- 0.04
+M     used  73, gain at the logged time +0.52 +- 0.10
+HADS  used   2, gain at the logged time +0.15 +- 0.07
+RRC   used  38, gain at the logged time +0.55 +- 0.07
+dropped by the limit: {'EA': (11, -0.15), 'M': (2, 0.21), 'EW': (3, 0.51), 'HADS': (3, 0.15), 'EB': (5, 0.09)} [(-1.85, 'b74042', 'VY Mic'), (-0.19, 'mf23303', 'BQ Sgr'), (-0.07, 'rb08174', 'SU Aqr'), (-0.04, 'mf19631', 'V0526 Sgr'), (-0.03, 'mf23303', 'V0526 Sgr'), (-0.0, 'b72103', 'EE Aqr')]

@@ -1,0 +1,15 @@
+"""Star motions against the log. (a) fitted against logged date for Barron's 46 plates and all 80 unseen plates, with the shuffled-motion control; (b) error of each plate."""
+from common import *
+D=load('star_motions'); G={k:np.array([q[1:] for q in D[k]]) for k in('m44','fine','rest','shuffled')}; barron=abs(np.array([q[1] for q in D['barron']])); nul=G['shuffled']
+f,(a,b)=plt.subplots(1,2,figsize=(7.1,3.0),gridspec_kw=dict(width_ratios=[1,1.0])); col={'m44':BLUE,'fine':TEAL,'rest':ORANGE}; lab={'m44':'Barron et al. (46)','fine':'New, fine and deep (16)','rest':'New, other (64)'}
+a.plot([1885,1985],[1885,1985],color=AXIS,lw=.8,zorder=1); a.plot(nul[:,0],nul.sum(1),'o',ms=3.8,mfc='white',mec=GRAY,mew=.8,zorder=2)
+for k in('m44','rest','fine'): a.plot(G[k][:,0],G[k].sum(1),'o',ms=4.4,color=col[k],mec='white',mew=.5,zorder=3)
+a.set_xlim(1885,1985); a.set_ylim(1885,2058); a.set_xticks([1900,1920,1940,1960,1980]); a.set_yticks([1900,1940,1980,2020]); a.set_xlabel('Logged date'); a.set_ylabel('Date from star motions'); a.set_title('(a) Fitted against logged date')
+a.text(1887,2055,f'Control: motions shuffled ({len(nul)}). No date\nis left; the fit returns the catalog epoch',fontsize=6.8,va='top',linespacing=1.25)
+a.legend(handles=[plt.Line2D([],[],ls='',marker='o',ms=4.6,color=col[k],mec='white',mew=.5,label=lab[k]) for k in('m44','fine','rest')],loc='lower right',bbox_to_anchor=(1.02,-.01),handletextpad=.1,labelspacing=.35,fontsize=6.8)
+R=[(barron,GRAY,'Barron et al. (2008),\ntheir 46 plates'),(abs(G['m44'][:,1]),BLUE,'This work,\nthe same 46 plates'),(abs(G['fine'][:,1]),TEAL,'This work, 16 new plates,\nfine and deep'),(abs(G['rest'][:,1]),ORANGE,'This work, 64 new plates,\ncoarser or shallower'),(abs(nul[:,1]),'#c4c4c4','Control,\nmotions shuffled')]; rg=np.random.default_rng(2)
+for i,(e,c,t) in enumerate(R):
+    m=np.median(e); b.plot(np.clip(e,.012,None),-i+rg.uniform(-.23,.23,len(e)),'o',ms=3.6,color=c,mec='white',mew=.4,alpha=.95); b.plot([m,m],[-i-.36,-i+.36],color=INK,lw=1.6); b.text(1.02,-i,f'{m:.0f} yr' if m>9 else f'{m:.1f} yr' if m>1 else f'{m:.2f} yr',transform=b.get_yaxis_transform(),ha='left',va='center',fontsize=7.6,fontweight='bold'); print(t.replace('\n',' '),len(e),'median %.3f  within 1 yr %d  within 3 yr %d  range %.2f-%.1f'%(m,(e<1).sum(),(e<3).sum(),e.min(),e.max()))
+print('shuffled controls land at %.0f-%.0f, median %.1f'%(nul.sum(1).min(),nul.sum(1).max(),np.median(nul.sum(1))))
+b.set_xscale('log'); b.set_xlim(.01,250); b.set_ylim(-4.6,.8); b.set_xticks([.01,.1,1,10,100],['0.01','0.1','1','10','100']); b.minorticks_off(); b.set_yticks([-i for i in range(len(R))],[r[2] for r in R],fontsize=7); b.tick_params(axis='y',length=0,labelcolor=INK); b.spines['left'].set_visible(False); b.grid(axis='x',color='#eeeeee',lw=.7); b.set_axisbelow(True); b.set_xlabel('Error in the date (yr)'); b.set_title('(b) Error of each plate'); b.text(1.02,.62,'median',transform=b.get_yaxis_transform(),ha='left',va='center',fontsize=7,color=TICK)
+f.tight_layout(w_pad=1.2); save(f,'star_motions')

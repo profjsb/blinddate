@@ -1,0 +1,87 @@
+{
+ "plate": "rh05820",
+ "logged": 2427512.582523148,
+ "pm": {
+  "t": 1938.1182313188094,
+  "sig": 2.3459266798892964
+ },
+ "comb": 0.1774614574672928,
+ "stages": [
+  {
+   "stage": "proper motion",
+   "days95": 3321.972222222222,
+   "nights95": 3323,
+   "span95": 3321.972024217455,
+   "best_minus_logged_d": 1430.1007644529454,
+   "median_minus_logged_d": 1430.1007644529454,
+   "logged_inside95": true,
+   "best": "1938-02-13 04:23"
+  },
+  {
+   "stage": "night comb",
+   "days95": 583.1423611111111,
+   "nights95": 2479,
+   "span95": 3330.958134792952,
+   "best_minus_logged_d": 1430.1007644529454,
+   "median_minus_logged_d": 1416.041737513151,
+   "logged_inside95": true,
+   "best": "1938-02-13 04:23"
+  },
+  {
+   "stage": "variables",
+   "days95": 1.315972222222222,
+   "nights95": 24,
+   "span95": 1268.3610355111045,
+   "best_minus_logged_d": 951.1910707759671,
+   "median_minus_logged_d": 945.2466266858391,
+   "logged_inside95": true,
+   "best": "1936-10-22 06:33"
+  },
+  {
+   "stage": "asteroids",
+   "days95": 0.03125,
+   "nights95": 1,
+   "span95": 0.031249998344315424,
+   "best_minus_logged_d": 0.003627471160143614,
+   "median_minus_logged_d": 0.003627471160143614,
+   "logged_inside95": true,
+   "best": "1934-03-16 02:04"
+  }
+ ],
+ "final": 2427512.5795830186,
+ "final_sd_min": 15.950166503177458,
+ "final_minus_logged_min": -4.233786463737488,
+ "day0": 2426372.1348297065,
+ "matches": [
+  [
+   "19 Fortuna",
+   11.8,
+   2.7
+  ],
+  [
+   "233 Asterope",
+   13.3,
+   1.8
+  ],
+  [
+   "338 Budrosa",
+   13.5,
+   2.8
+  ],
+  [
+   "201 Penelope",
+   13.6,
+   2.6
+  ],
+  [
+   "221 Eos",
+   13.2,
+   413.8
+  ],
+  [
+   "18 Melpomene",
+   10.4,
+   868.1
+  ]
+ ]
+}

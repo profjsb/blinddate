@@ -1,0 +1,14 @@
+('SERC-EJ', 'S739', '044E', '1982-07-14T14:17', 'J8002', '1', 55.0) n 2 fit 1982.54 +- 0.19 | catalogue 1982-08-14 field 739 survey *EJ exp 550 grade AI3 LST 1915 | catalogue minus header 31 d
+('SERC-EJ', 'S742', '018D', '1982-09-12T11:33', 'J7989', '1', 60.0) n 2 fit 1982.54 +- 0.14 | catalogue 1982-08-12 field 742 survey EJ exp 600 grade BXI3 LST 2026 | catalogue minus header -31 d
+('SERC-EJ', 'S840', '0084', '1983-12-28T14:11', 'J8970', '1', 55.0) n 1 fit 1983.89 +- 0.32 | catalogue 1983-12-28 field 840 survey EJ exp 600 grade AI2 LST 0606 | catalogue minus header 0 d
+('SERC-J', 'S075', '017B', '1985-06-10T18:08', 'J1582', '1', 60.0) n 2 fit 1975.44 +- 0.16 | catalogue 1975-06-10 field 75 survey * J exp 600 grade A1 LST 2050 | catalogue minus header -3653 d
+('SERC-J', 'S119', '00MU', '1980-10-14T17:36', 'J6506', '1', 67.0) n 4 fit 1980.80 +- 0.14 | catalogue 1980-10-15 field 119 survey * J exp 670 grade A2 LST 0432 | catalogue minus header 1 d
+('SERC-J', 'S141', '03D3', '1975-05-10T17:37', 'J1580', '1', 60.0) n 1 fit 1975.03 +- 0.23 | catalogue 1975-06-10 field 141 survey * J exp 600 grade A1 LST 1815 | catalogue minus header 31 d
+('SERC-J', 'S186', '02EB', '1975-05-14T18:53', 'J1591', '1', 50.0) n 3 fit 1975.25 +- 0.14 | catalogue 1975-06-14 field 186 survey * J exp 500 grade A0 LST 1951 | catalogue minus header 31 d
+('SERC-J', 'S287', '04ZE', '1980-08-10T11:42', 'J6229', '1', 65.0) n 2 fit 1980.45 +- 0.19 | catalogue 1980-08-09 field 287 survey  exp 650 grade a LST 1823 | catalogue minus header -1 d
+('SERC-J', 'S289', '01W9', '1975-07-14T17:11', 'J1593', '1', 50.0) n 1 fit 1975.35 +- 0.22 | catalogue 1975-06-14 field 289 survey * J exp 500 grade A1 LST 2210 | catalogue minus header -30 d
+('SERC-J', 'S390', '04IJ', '1986-05-31T13:57', 'J2359', '1', 50.0) n 5 fit 1976.29 +- 0.28 | catalogue 1976-05-31 field 390 survey * J exp 500 grade A1 LST 1603 | catalogue minus header -3652 d
+('SERC-J', 'S402', '02AD', '1985-10-08T09:57', 'J5384', '1', 65.0) n 3 fit 1979.82 +- 0.16 | catalogue 1979-10-08 field 402 survey * J exp 650 grade A2 LST 2030 | catalogue minus header -2192 d
+('SERC-J', 'S528', '01WC', '1974-07-18T14:55', 'J649', '1', 50.0) n 2 fit 1974.42 +- 0.16 | catalogue 1974-06-18 field 528 survey * J exp 500 grade AI2 LST 2010 | catalogue minus header -30 d
+('SERC-J', 'S542', '02J7', '1980-10-13T14:32', 'J6502', '1', 67.0) n 3 fit 1980.85 +- 0.14 | catalogue 1980-10-14 field 542 survey J exp 670 grade BI3 LST  124 | catalogue minus header 1 d
+{'same date': 679, 'other date': 12} {('grade differs', 'exposure same'): 543, ('grade same', 'exposure same'): 146, ('grade differs', 'exposure differs'): 1, ('grade same', 'exposure differs'): 1}

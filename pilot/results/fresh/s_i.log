@@ -1,0 +1,15 @@
+i30090 logged 1903-02-25T04:00:38.3Z | night comb keeps 18.2% of hours; logged time allowed: True
+  proper motion  95% set   1615.583 d on  1617 nights, spanning  1615.58 d; best 1902-09-17 08:46 (-160.801 d); median -160.8 d; logged inside True
+  night comb     95% set    296.372 d on  1239 nights, spanning  1685.28 d; best 1902-09-17 08:46 (-160.801 d); median -94.9 d; logged inside True
+   U Cnc M P 304.211083 d amp 4.71 scatter 0.41 n 78; on plate >15.46505 ; fraction of times within 2 sigma 0.14
+   NSVS J0829149+182314 M too few template points 1
+   CQ Cnc RRAB P 0.524662 d amp 1.33 scatter 0.22 n 95; on plate 13.163413 ; fraction of times within 2 sigma 0.48
+   EZ Cnc RRAB not measured on the plate
+   CSS_J085802.1+223817 RRAB not measured on the plate
+   EF Cnc RRC P 0.295781 d amp 0.69 scatter 0.14 n 452; on plate 12.035709 ; fraction of times within 2 sigma 0.47
+  variables      95% set    108.431 d on  1229 nights, spanning  2089.72 d; best 1903-01-06 03:51 (-50.006 d); median -89.9 d; logged inside True
+  asteroids      95% set      0.017 d on     1 nights, spanning     0.02 d; best 1903-02-25 04:11 (+0.008 d); median +0.0 d; logged inside True
+  ast, no var.   95% set      0.017 d on     1 nights, spanning     0.02 d; best 1903-02-25 04:11 (+0.008 d); median +0.0 d; logged inside True
+   asteroids predicted 4, matched: [('133 Cyrene', 13.0, 2.7), ('360 Carlova', 12.7, 4.1), ('150 Nuwa', 13.5, 4.3)]
+   unmatched: [('380 Fiducia', 14.2)]
+   final 1903-02-25 04:10 +- 5.7 min; minus logged +9.8 min

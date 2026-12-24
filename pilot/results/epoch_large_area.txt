@@ -1,0 +1,9 @@
+plate     logged   blind   fit-log  formal jackknife  sigma"  nstar tiles | PM-shuffled null
+mc35326   1947.21  1947.2    -0.0    0.5    0.4     0.21  1794 29 | -
+median diff -0.02 yr, median |diff| 0.02, within 5 yr: 1/1
+plate     logged   blind   fit-log  formal jackknife  sigma"  nstar tiles | PM-shuffled null
+mc00350   1910.26  1910.3    +0.0    0.8    0.7     0.39  1553 36 | -
+median diff 0.04 yr, median |diff| 0.04, within 5 yr: 1/1
+plate     logged   blind   fit-log  formal jackknife  sigma"  nstar tiles | PM-shuffled null
+mc07629   1915.03  1914.7    -0.3    0.7    0.4     0.29  1235 36 | -
+median diff -0.35 yr, median |diff| 0.35, within 5 yr: 1/1

@@ -1,0 +1,18 @@
+images 3000 dated 3000 with header date 3000 plates 1279 flagged images 14
+all       plates 1279  median |error| 0.16 yr  <1 yr 0.984  <3 yr 0.998
+POSSI-E   plates  588  median |error| 0.15 yr  <1 yr 0.991  <3 yr 1.000
+SERC-EJ   plates  187  median |error| 0.15 yr  <1 yr 0.984  <3 yr 1.000
+SERC-J    plates  425  median |error| 0.16 yr  <1 yr 0.976  <3 yr 0.993
+SERC-QV   plates   79  median |error| 0.17 yr  <1 yr 0.975  <3 yr 1.000
+
+plates with a flagged image:
+  SERC-J S390 04IJ 1986-05-31T13:57 images 5 flagged 5 fit 1976.29 +- 0.28 header 1986.41 err -10.12 CANDIDATE | printed log (UT) None ['1020317', '1020994', '1021272', '1022066', '1022176']
+  SERC-J S075 017B 1985-06-10T18:08 images 2 flagged 2 fit 1975.44 +- 0.16 header 1985.44 err -10.00 CANDIDATE | printed log (UT) None ['1020356', '1022992']
+  SERC-J S402 02AD 1985-10-08T09:57 images 3 flagged 3 fit 1979.82 +- 0.16 header 1985.77 err -5.95 CANDIDATE | printed log (UT) None ['1021959', '1022324', '1022645']
+  POSSI-E XE217 082U 1952-08-22T05:53:00 images 2 flagged 2 fit 1950.54 +- 0.23 header 1952.64 err -2.10 CANDIDATE | printed log (UT) 1950-05-16 05:03:00 ['1020000', '1020108']
+  SERC-EJ S673 00CT 1982-06-29T18:22 images 2 flagged 2 fit 1984.16 +- 0.24 header 1982.49 err +1.67 CANDIDATE | printed log (UT) None ['1020101', '1020831']
+
+POSS-I plates with a printed log: 588 | printed UT date minus header date, days: {'other': 3, 1: 430, 0: 155}
+more than a day apart: [('XE217', '1952-08-22T05:53:00', '1950-05-16 05:03:00'), ('XE498', '1954-03-31T08:80:00', '1954-06-01 04:48:00'), ('XE603', '1953-01-01T08:72:00', '1954-01-01 08:43:00')]
+position does not match the log entry: 0 []
+header time minus printed start, min: read hh:mm median abs 20.0, read hh.hh median abs 0.2; within 1 min 37 and 580 of 588

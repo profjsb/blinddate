@@ -1,0 +1,43 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+\newcommand{\asmm}{\ensuremath{''\,\mathrm{mm}^{-1}}}
+\newcommand{\src}[1]{\emph{[#1]}}
+\begin{document}
+\title{Proposed figures for Color Blind Date$^{++}$, in order}
+\begin{deluxetable*}{llll}
+\tablecaption{The current figures\label{t:v}}
+\tablehead{\colhead{Now} & \colhead{Shows} & \colhead{Verdict} & \colhead{Proposal}}
+\startdata
+1a & Flow chart & Final & Keep, as Figure~2 \\
+1b & Field area and depth & Interim & Drawn for four asteroids, the early rule. New Figure~7b \\
+2 & Density of each kind of clock & Reference & Appendix \\
+3 & Bandpass & Final & Keep, as Figure~4; fix one label \\
+4 & Tile-model errors & Interim & Cut. The model was replaced by the WCS refit \\
+5a & Error against plate scale & Partly final & New Figure~3 \\
+5b & Position scatter & Method detail & Appendix \\
+6 & Three plates, years to minutes & Final & Figure~1, once rerun with the brightness limit \\
+7 & Four eclipses & Interim & New Figure~5b. The S Cnc panel shows a fault the limit now removes \\
+8a & First random test & Interim & New Figure~6 \\
+8b & Asteroid count too high & Interim & Cut. It corrects our own first count \\
+9 & Lead of the logged night, test 2 & Interim & New Figure~6; full version in an appendix \\
+10a & Hour angle of the MF plates & Weak & Cut. It shows the longitude used, not that the time is wrong \\
+10b & Preferred clock shift & Final & Keep, as Figure~8c \\
+\enddata
+\end{deluxetable*}
+\begin{figure*}\centering\includegraphics[width=.97\textwidth]{../figures/showcase.pdf}
+\caption{Dating three plates of the M44 field without their logged dates. Left: probability by date after each clock, each scaled to its own peak. The time left in the 95\% set is in bold, and the triangle marks the logged date. Center: asteroid score near the chosen time. Right: $5'$ cutouts at the detections matched to three of the asteroids. \src{Now Figure 6. Move to the front, after a rerun with the new brightness limit. On the 1947 plate the variables then leave 7.4\,d, not 1.6\,d. The final times do not change.}}\end{figure*}
+\begin{figure}\centering\includegraphics[trim={0 0 2.86in 0},clip,width=\columnwidth]{../figures/flow.pdf}
+\caption{The order of the steps. \src{Now Figure 1a, unchanged. Panel (b) is replaced by Figure~\ref{f:when}b.}}\end{figure}
+\begin{figure*}\centering\includegraphics[width=.95\textwidth]{A_star_motions.pdf}
+\caption{Dates from star motions alone. (a) Fitted against logged date for the 46 plates of Barron et al.\ and for 80 plates the method had not seen. Gray circles are the same fit with the motions shuffled among the stars. It returns Gaia's own epoch, so nothing else in the data carries the date. (b) Error of each plate. Black marks are medians. ``Fine and deep'' is 110\,\asmm\ or finer and magnitude 15.5 or fainter. \src{New. Replaces Figures 4 and 5.}}\end{figure*}
+\begin{figure}\centering\includegraphics[width=\columnwidth]{../figures/band.pdf}
+\caption{The bandpass from synthetic magnitudes. \src{Now Figure 3. Keep; move the label that covers the red points.}}\end{figure}
+\begin{figure*}\centering\includegraphics[width=.97\textwidth]{C_reading_time.pdf}
+\caption{How the fast clocks read. (a) Three of the seven asteroids matched on mc35264. The ruler shows where each should be, in hours from the logged mid-exposure, and its thick bar is the logged 60\,min exposure. Below is the same sky two years later. (b) Two variables on rh05820. Gray points are other plates folded on the period, and the diamond is this plate at its logged time. (c) Every asteroid matched on a plate with a right date, read by itself: the time at which its predicted track passes the detection. Error bars are for $4''$ in position. Of 68 readings, 65 fall inside the logged exposure (shaded); their median distance from mid-exposure is 4\,min. *Logged time corrected by 6.51\,h. \src{New. Replaces Figure 7.}}\end{figure*}
+\begin{figure*}\centering\includegraphics[width=.95\textwidth]{D_random_tests.pdf}
+\caption{Random plates. (a) What the chain reported. The rules were fixed before each draw, except in the third row. (b) Difference from the log, for star motions alone on all 60 plates of tests 1 and 2, and for the 29 dates reported with all clocks under the final rule. That rule was tuned on the plates of test 1. The black marks are medians; the lower one leaves out the wrong date and the plate whose log is wrong. \src{New. Replaces Figures 8 and 9. Test 3 fills the empty bar.}}\end{figure*}
+\begin{figure*}\centering\includegraphics[width=.95\textwidth]{E_when_it_works.pdf}
+\caption{When it works. (a) The 60 random plates by the number of known asteroids seen on them at the logged time (at the corrected time for mf10523). (b) Chance of a right date to minutes for an image near opposition. It combines the asteroid densities with the rates in (a), and takes 62\% of the asteroids at least 1.9\,mag above the limit as seen. For the 60 test plates it expects 23 right dates; there were 28. \src{New. Replaces Figure 1b.}\label{f:when}}\end{figure*}
+\begin{figure*}\centering\includegraphics[width=.97\textwidth]{B_clock_error.pdf}
+\caption{A run of plates with the wrong clock. (a) Each row is one star on mf10584. Color shows how well its brightness fits each trial time, against its average over the day; five stars that say almost nothing are left out. Below are the sums. (b) The shift preferred by each plate with three or more stars and a lead of at least 4 in $\ln L$ over any other shift. (c) All plates together. \src{New (a) and (b); (c) is the current Figure 10b.}}\end{figure*}
+\end{document}

@@ -1,0 +1,6 @@
+SUDra: N=3338 amp=0.64 mag, scatter=0.156 mag; dP/P=5.41e-07; quadratic term moves phase by 0.10 h across the plates; cost linear 1511 vs quadratic 1511
+   one star, one plate: 68% region median 6.0 h (best 10%: 3.5 h) of a 15.9 h cycle;  clock offsets by ~2.7-yr block: rms 11 min, n=26
+   1-day-accuracy points: 54 scatter 0.33 vs constant-star expectation 0.27
+RRGem: N=1510 amp=0.98 mag, scatter=0.361 mag; dP/P=2.57e-05; quadratic term moves phase by 2.50 h across the plates; cost linear 1862 vs quadratic 1752
+   one star, one plate: 68% region median 3.8 h (best 10%: 2.0 h) of a 9.5 h cycle;  clock offsets by ~2.7-yr block: rms 86 min, n=23
+   1-day-accuracy points: 10 scatter 0.57 vs constant-star expectation 0.55

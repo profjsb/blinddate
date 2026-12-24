@@ -1,0 +1,14 @@
+mc35264 logged 1947-01-29T05:03:48.0Z | night comb keeps 19.3% of hours; logged time allowed: True
+  proper motion  95% set    668.170 d on   670 nights, spanning   668.17 d; best 1946-11-22 15:19 (-67.572 d); median -67.6 d; logged inside True
+  night comb     95% set    129.201 d on   533 nights, spanning   708.17 d; best 1946-11-22 10:34 (-67.770 d); median -27.9 d; logged inside True
+   U Cnc M P 306.484013 d amp 8.20 scatter 0.56 n 188; on plate 15.137127 ; fraction of times within 2 sigma 0.19
+   NSVS J0829149+182314 M P 315.644532 d amp 1.35 scatter 0.19 n 42; on plate 14.208609 ; fraction of times within 2 sigma 0.43
+   Loneos-RR 813 RRAB too few template points 37
+   CSS_J083315.4+183602 RRAB too few template points 39
+   Loneos-RR 815 RRAB P 0.485830 d amp 1.21 scatter 0.13 n 43; on plate 15.836238 ; fraction of times within 2 sigma 0.22
+  variables      95% set     22.396 d on   315 nights, spanning   710.93 d; best 1947-01-31 07:29 (+2.101 d); median -1.8 d; logged inside True
+  asteroids      95% set      0.014 d on     1 nights, spanning     0.02 d; best 1947-01-29 05:19 (+0.011 d); median +0.0 d; logged inside False
+  ast, no var.   95% set      0.014 d on     1 nights, spanning     0.02 d; best 1947-01-29 04:49 (-0.010 d); median -0.0 d; logged inside False
+   asteroids predicted 10, matched: [('1653 Yakhontovia', 14.4, 0.2), ('3816 Chugainov', 14.5, 1.7), ('800 Kressmannia', 14.7, 4.5), ('1805 Dirikis', 15.3, 2.3), ('90 Antiope', 13.6, 7.2), ('2026 Cottrell', 15.5, 2.0), ('24 Themis', 11.0, 8.7)]
+   unmatched: [('3031 Houston', 15.4), ('6445 Bellmore', 15.4), ('1228 Scabiosa', 15.0)]
+   final 1947-01-29 04:58 +- 12.6 min; minus logged -5.0 min

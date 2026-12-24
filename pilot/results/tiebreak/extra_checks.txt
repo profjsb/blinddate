@@ -1,0 +1,7 @@
+asteroids only, same rule (margin 4, one match, above 3 reflected): right 6 wrong 0 [('rb13808', True), ('i58233', True), ('mf40736', True), ('rh08069', True), ('mf10523', True), ('rb08091', True)]
+right with both but not asteroids: 5, reverse 0, McNemar p 0.062
+keys in sample: ['plate', 'field', 'group', 'ra', 'dec', 'beta', 'date', 'exptime', 'lim', 'scale', 'w', 'h', 'nexp']
+expected per plate mean 1.8243333333333334
+variables 1-9: plates 19 ranks first asteroids 12 both 12 | reported 6
+variables 10-99: plates 11 ranks first asteroids 4 both 8 | reported 5
+lead:  [('b34730', -7.9, -4.7), ('rb13808', 8.5, 11.6), ('rb07612', 1.3, 2.9), ('i57924', 1.7, 1.8), ('i58233', 11.6, 11.8), ('ma05884', 1.6, 1.7), ('mf40736', 7.5, 6.7), ('mc37828', -0.7, 2.1), ('b70067', 0.3, 0.8), ('rb16628', -7.7, -0.7), ('rh08696', -8.7, -1.7), ('rb14268', -9.3, 0.3), ('mc18309', 0.1, 3.3), ('rb07907', -8.4, -0.1), ('rb12555', 2.2, 9.4), ('rb13638', -7.9, -6.9), ('rb16603', 2.7, -1.6), ('rh08069', 5.0, 4.6), ('mf30261', -12.7, 28.6), ('b66391', -3.2, 13.0), ('mf29218', 2.9, 32.7), ('mf10523', 5.9, 7.7), ('b67768', -0.1, -0.8), ('mf34659', -7.4, -5.4), ('b69686', -0.1, 3.5), ('rb08091', 4.8, 18.7), ('b62108', 3.7, 14.7), ('rb06852', -8.6, -1.4), ('rh14401', -8.7, -7.3), ('ir01636', 2.6, 9.9)]

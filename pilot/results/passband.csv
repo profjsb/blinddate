@@ -1,0 +1,80 @@
+plate,label,label_source,telescope,plate_class,n,lam_syn,lam_syn_err,lam_teff,lam_teff_err,dasch_colorterm
+rb14938,blue,class (no filter mark),3-inch Ross Fecker,L,247,423.6,6.2,385.4,19.2,0.069
+mc36280,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1849,426.4,2.6,369.1,10.8,0.052
+rb14930,blue,class (no filter mark),3-inch Ross Fecker,L,301,427.0,4.9,385.6,8.2,0.077
+mc35264,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1870,429.9,0.6,374.8,1.4,0.180
+mc35279,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1866,429.9,1.0,378.4,6.5,0.164
+mc35326,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1870,430.0,0.8,378.9,3.1,0.115
+mc35274,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1874,430.2,0.5,375.5,4.3,0.136
+mc35307,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1871,430.7,1.6,375.6,5.2,0.140
+i35208,blue,class (no filter mark),8-inch Draper Doublet,L,724,430.9,8.7,384.4,11.2,0.155
+mc35231,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1814,431.2,0.6,379.9,6.6,0.122
+i35197,blue,class (no filter mark),8-inch Draper Doublet,L,741,432.4,4.0,390.6,4.3,0.171
+mc35294,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1870,432.8,0.7,382.9,6.8,0.133
+mc35252,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1875,433.0,1.4,375.1,5.6,0.139
+mc36225,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1856,433.1,1.1,374.0,4.0,0.021
+mc08121,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1782,433.2,3.4,386.0,5.0,0.050
+mc36235,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1840,433.4,1.7,375.8,5.5,0.080
+mc04839,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1860,433.7,2.0,384.3,6.7,0.100
+mc05077,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1839,433.8,2.4,385.9,5.6,0.109
+mc35034,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1870,433.8,1.1,388.9,2.6,0.085
+mc12668,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1763,434.5,1.7,388.6,3.4,0.046
+mc08175,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1835,434.9,1.6,371.8,13.0,0.072
+mc05176,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1862,435.2,0.8,385.3,8.0,0.098
+mc16427,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1869,435.6,0.8,387.0,4.6,0.013
+i32955,blue,class (no filter mark),8-inch Draper Doublet,L,778,435.8,2.8,385.7,6.4,0.170
+mc12669,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1796,436.3,2.6,382.5,5.4,0.039
+mc36306,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1861,436.4,3.8,374.0,10.4,-0.051
+mc05161,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1571,437.4,1.4,391.4,4.6,0.041
+mc38526,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),G,1060,437.5,3.5,400.0,11.1,0.038
+mc15504,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1726,438.2,3.6,395.9,8.6,0.070
+dnb00240,blue,telescope,Damons North Blue,L,474,438.3,6.8,404.0,11.9,-0.026
+mc38527,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Gg,1399,439.2,1.3,393.5,7.1,0.011
+mc39053,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1735,439.7,4.9,405.1,7.3,-0.045
+mc38531,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),G,1626,440.2,5.2,393.3,6.1,-0.008
+mc39048,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),Lg,1882,442.1,2.0,398.5,4.8,-0.010
+mc00355,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,802,442.7,8.6,399.4,19.6,-0.040
+mc21435,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1658,442.9,2.0,402.6,7.9,-0.015
+mc38529,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),G,1295,443.5,3.8,396.4,9.0,-0.070
+dnb00293,blue,telescope,Damons North Blue,L,438,443.7,9.3,405.9,26.8,-0.048
+mc38532,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),G,1000,443.9,8.8,389.9,4.5,-0.029
+mc21439,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1768,444.1,2.2,396.4,4.3,-0.066
+mc17343,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1613,444.4,3.3,394.4,3.3,0.001
+mc21436,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1799,444.7,2.8,400.0,10.6,-0.052
+mc21474,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,519,444.8,6.1,423.1,24.5,-0.086
+dnb00839,blue,telescope,Damons North Blue,L,517,445.2,9.7,399.1,11.1,-0.042
+mc21438,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1118,445.8,3.0,410.2,7.0,-0.068
+mc00342,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1131,445.9,10.2,407.3,9.6,-0.117
+mc21475,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1509,446.5,5.5,407.1,13.4,-0.092
+mc21440,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1214,446.9,5.8,405.4,5.8,-0.083
+mc39237,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,888,446.9,2.1,397.3,8.1,-0.045
+mc00896,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1073,447.3,6.5,415.7,8.1,-0.049
+mc02923,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,1095,448.3,8.2,411.1,5.8,0.000
+mc00347,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1169,451.1,7.0,423.9,5.9,-0.102
+mc00350,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),M,1507,455.3,3.4,418.8,4.9,-0.034
+mc02979,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,957,457.1,4.2,425.2,10.9,-0.067
+mc00380,blue,class (no filter mark),16-inch Metcalf Doublet (Refigured after 3500),L,748,457.8,4.4,427.6,2.3,-0.006
+mc08050,yellow,class,16-inch Metcalf Doublet (Refigured after 3500),L1,541,538.2,8.6,524.4,11.9,-0.921
+mc05116,yellow,jacket,16-inch Metcalf Doublet (Refigured after 3500),L,234,540.7,18.4,550.9,23.0,-0.940
+ir09561,none,none,8-inch Ross Lundin,,742,543.0,6.9,548.2,10.0,-0.946
+mc25285,yellow,class,16-inch Metcalf Doublet (Refigured after 3500),L1,490,546.4,12.4,556.3,18.9,-0.982
+mc07895,yellow,jacket,16-inch Metcalf Doublet (Refigured after 3500),L +L,214,549.6,20.5,547.8,45.2,-0.962
+ir09564,none,none,8-inch Ross Lundin,,787,549.7,8.6,538.7,4.2,-0.932
+mc00897,yellow,jacket,16-inch Metcalf Doublet (Refigured after 3500),L,535,549.7,6.3,553.2,5.6,-0.978
+ir09690,yellow,class,8-inch Ross Lundin,L1g,632,551.6,5.3,535.9,14.2,-0.901
+mc26190,yellow,class,16-inch Metcalf Doublet (Refigured after 3500),L1,520,555.4,6.7,528.5,12.6,-0.954
+dny00212,yellow,telescope,Damons North Yellow,L1,390,556.3,16.5,536.4,25.5,-1.013
+mc00796,yellow,jacket,16-inch Metcalf Doublet (Refigured after 3500),L,343,558.8,31.8,528.4,25.1,-1.023
+mc26333,yellow,class,16-inch Metcalf Doublet (Refigured after 3500),L1,600,559.6,8.2,574.0,25.3,-0.956
+mc00827,yellow,jacket,16-inch Metcalf Doublet (Refigured after 3500),M,477,563.0,14.2,557.5,15.7,-1.027
+mc24764,yellow,class,16-inch Metcalf Doublet (Refigured after 3500),L1,429,566.8,16.2,554.0,11.8,-1.022
+dny00204,yellow,telescope,Damons North Yellow,L1,422,570.4,14.9,564.3,17.4,-1.061
+dny00158,yellow,telescope,Damons North Yellow,L1,434,602.0,19.9,584.5,18.7,-1.033
+ma05027,red,class,12-inch Metcalf Doublet,L2g,371,602.3,37.4,601.2,16.9,-1.301
+ma05126,red,class,12-inch Metcalf Doublet,L2g,350,611.5,3.8,648.3,15.5,-1.344
+ma04842,red,class,12-inch Metcalf Doublet,L2g,579,621.9,14.5,639.1,21.4,-1.294
+mc25333,red,class,16-inch Metcalf Doublet (Refigured after 3500),L2,472,623.9,14.2,684.3,30.9,-1.352
+dnr00213,red,telescope,Damons North Red,L2,346,628.7,34.1,646.1,28.4,-1.351
+mc40483,red,jacket,16-inch Metcalf Doublet (Refigured after 3500),,484,634.4,10.8,666.6,12.2,-1.427
+dnr00153,red,telescope,Damons North Red,,319,659.5,20.3,658.1,42.6,-1.393
+dnr00320,red,telescope,Damons North Red,L2,315,662.3,42.1,735.1,44.8,-1.419

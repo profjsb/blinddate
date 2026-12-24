@@ -1,0 +1,107 @@
+{
+ "plate": "mc35264",
+ "logged": 2432214.710972222,
+ "pm": {
+  "t": 1946.891550590345,
+  "sig": 0.47185175473146507
+ },
+ "comb": 0.1926523869165343,
+ "stages": [
+  {
+   "stage": "proper motion",
+   "days95": 668.1701388888888,
+   "nights95": 670,
+   "span95": 668.170099063052,
+   "best_minus_logged_d": -67.57246016291901,
+   "median_minus_logged_d": -67.57246016291901,
+   "logged_inside95": true,
+   "best": "1946-11-22 15:19"
+  },
+  {
+   "stage": "night comb",
+   "days95": 129.20138888888889,
+   "nights95": 533,
+   "span95": 708.166624456851,
+   "best_minus_logged_d": -67.77037681778893,
+   "median_minus_logged_d": -27.891906972508878,
+   "logged_inside95": true,
+   "best": "1946-11-22 10:34"
+  },
+  {
+   "stage": "variables",
+   "days95": 22.395833333333332,
+   "nights95": 315,
+   "span95": 710.9305131809992,
+   "best_minus_logged_d": 2.101146795321256,
+   "median_minus_logged_d": -1.7981585278175771,
+   "logged_inside95": true,
+   "best": "1947-01-31 07:29"
+  },
+  {
+   "stage": "asteroids",
+   "days95": 0.013888888888888888,
+   "nights95": 1,
+   "span95": 0.024305554313792124,
+   "best_minus_logged_d": 0.010869142133742571,
+   "median_minus_logged_d": 0.007396920118480921,
+   "logged_inside95": false,
+   "best": "1947-01-29 05:19"
+  }
+ ],
+ "final": 2432214.7074713227,
+ "final_sd_min": 12.563748415914784,
+ "final_minus_logged_min": -5.041294991970062,
+ "day0": 2431630.1072928766,
+ "matches": [
+  [
+   "1653 Yakhontovia",
+   14.4,
+   0.2
+  ],
+  [
+   "3816 Chugainov",
+   14.5,
+   1.7
+  ],
+  [
+   "800 Kressmannia",
+   14.7,
+   4.5
+  ],
+  [
+   "1805 Dirikis",
+   15.3,
+   2.3
+  ],
+  [
+   "90 Antiope",
+   13.6,
+   7.2
+  ],
+  [
+   "2026 Cottrell",
+   15.5,
+   2.0
+  ],
+  [
+   "24 Themis",
+   11.0,
+   8.7
+  ],
+  [
+   "3031 Houston",
+   15.4,
+   325.7
+  ],
+  [
+   "6445 Bellmore",
+   15.4,
+   402.3
+  ],
+  [
+   "1228 Scabiosa",
+   15.0,
+   511.8
+  ]
+ ]
+}

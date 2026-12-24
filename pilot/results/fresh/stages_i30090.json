@@ -1,0 +1,77 @@
+{
+ "plate": "i30090",
+ "logged": 2416170.6671099537,
+ "pm": {
+  "t": 1902.710101595937,
+  "sig": 1.1408997819735476
+ },
+ "comb": 0.18168486366830444,
+ "stages": [
+  {
+   "stage": "proper motion",
+   "days95": 1615.5833333333333,
+   "nights95": 1617,
+   "span95": 1615.5832370372696,
+   "best_minus_logged_d": -160.80115153826773,
+   "median_minus_logged_d": -160.80115153826773,
+   "logged_inside95": true,
+   "best": "1902-09-17 08:46"
+  },
+  {
+   "stage": "night comb",
+   "days95": 296.37152777777777,
+   "nights95": 1239,
+   "span95": 1685.2776773276014,
+   "best_minus_logged_d": -160.80115153826773,
+   "median_minus_logged_d": -94.93309990875423,
+   "logged_inside95": true,
+   "best": "1902-09-17 08:46"
+  },
+  {
+   "stage": "variables",
+   "days95": 108.43055555555554,
+   "nights95": 1229,
+   "span95": 2089.7220976652784,
+   "best_minus_logged_d": -50.00601925328374,
+   "median_minus_logged_d": -89.90879465267062,
+   "logged_inside95": true,
+   "best": "1903-01-06 03:51"
+  },
+  {
+   "stage": "asteroids",
+   "days95": 0.017361111111111112,
+   "nights95": 1,
+   "span95": 0.017361110283268824,
+   "best_minus_logged_d": 0.00786665454506874,
+   "median_minus_logged_d": 0.00786665454506874,
+   "logged_inside95": true,
+   "best": "1903-02-25 04:11"
+  }
+ ],
+ "final": 2416170.6739166556,
+ "final_sd_min": 5.66094265189306,
+ "final_minus_logged_min": 9.8016507178545,
+ "day0": 2414759.7236718186,
+ "matches": [
+  [
+   "133 Cyrene",
+   13.0,
+   2.7
+  ],
+  [
+   "360 Carlova",
+   12.7,
+   4.1
+  ],
+  [
+   "150 Nuwa",
+   13.5,
+   4.3
+  ],
+  [
+   "380 Fiducia",
+   14.2,
+   230.9
+  ]
+ ]
+}

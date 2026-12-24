@@ -1,0 +1,8 @@
+POSS-I plates: (asteroids say +days, printed log says +days): {(0, 0): 8, (1, 1): 33}
+disagree []
+as in header images: median |err| 0.227, 68% 0.35, 95% 0.84, max 10.53, <1 yr 2905 of 3000 (np.float64(96.8), np.float64(96.1), np.float64(97.4)), <3 yr 2990; >1yr&4sig 14
+after correction images: median |err| 0.226, 68% 0.35, 95% 0.81, max 2.58, <1 yr 2920 of 3000 (np.float64(97.3), np.float64(96.7), np.float64(97.9)), <3 yr 3000; >1yr&4sig 0
+plates 1279 median |err| 0.153, <1 yr 1265, max 2.58
+share early: asteroids (80.5, np.float64(65.1), np.float64(91.2)) log (73.1, np.float64(69.4), np.float64(76.7))
+southern dates wrong (1.9, np.float64(1.0), np.float64(3.2)) flag threshold sigma median 0.34700941767713256
+largest after correction 20 [('S680', '1022392', np.float64(2.58), np.float64(0.83)), ('XE305', '1022114', np.float64(2.43), np.float64(1.08)), ('S494', '1021542', np.float64(-2.4), np.float64(0.92)), ('S213', '1020879', np.float64(2.34), np.float64(1.14)), ('S560', '1022021', np.float64(-2.25), np.float64(0.78)), ('S464', '1021994', np.float64(-2.03), np.float64(0.72)), ('XE337', '1023021', np.float64(2.03), np.float64(2.48)), ('S734', '1021879', np.float64(-1.97), np.float64(1.19)), ('XE632', '1022672', np.float64(-1.97), np.float64(1.49)), ('XE234', '1022403', np.float64(1.95), np.float64(1.76)), ('XE480', '1021364', np.float64(1.82), np.float64(1.2)), ('XE117', '1022178', np.float64(-1.78), np.float64(1.09))]

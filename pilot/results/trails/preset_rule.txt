@@ -1,0 +1,86 @@
+b62108    179"/mm 404 Arsinoe        V 12.9  23"/h snr  15 false  4.6 dchi  211 off  2.2 | trail  21.0" ->   55 +-   7 min, log  45, ratio 1.22 USE (trial)
+b62108    179"/mm 207 Hedda          V 13.7  13"/h snr  17 false  6.6 dchi    7 off  1.8 | trail   6.3" ->   29 +-  18 min, log  45, ratio 0.64 
+b66391    179"/mm 389 Industria      V 11.7  21"/h snr  17 false  5.8 dchi   86 off  4.0 | trail  21.6" ->   61 +-   9 min, log  45, ratio 1.36 USE
+b69686    179"/mm 116 Sirona         V 12.1  33"/h snr  18 false 19.6 dchi  119 off  0.5 | trail  36.0" ->   66 +-  18 min, log  45, ratio 1.47 
+b70067    179"/mm 381 Myrrha         V 13.6  31"/h snr   8 false 12.8 dchi  166 off  3.5 | trail  32.2" ->   63 +-  13 min, log  45, ratio 1.40 
+b70067    179"/mm 1651 Behrens       V 14.8  41"/h snr   3 false  8.9 dchi   51 off  1.7 | trail  39.8" ->   58 +-   9 min, log  45, ratio 1.29 USE
+b74154    179"/mm 172 Baucis         V 11.9  14"/h snr  13 false  7.1 dchi  160 off  0.6 | trail  20.6" ->   87 +-  15 min, log  45, ratio 1.93 USE
+b74154    179"/mm 305 Gordonia       V 14.5  11"/h snr   3 false  0.0 dchi   22 off  2.7 | trail  25.3" ->  133 +-  12 min, log  45, ratio 2.95 USE
+b74154    179"/mm 1043 Beate         V 14.7   9"/h snr   9 false  0.0 dchi    1 off  1.3 | trail   3.9" ->   25 +-  20 min, log  45, ratio 0.55 
+bm00854   383"/mm 128 Nemesis        V 12.9   9"/h snr   9 false 19.4 dchi   10 off  2.9 | trail  13.9" ->   97 +-  72 min, log  57, ratio 1.70 
+br00547   204"/mm 97 Klotho          V 13.1  19"/h snr  18 false 17.3 dchi   86 off  3.2 | trail  33.0" ->  107 +-  29 min, log  45, ratio 2.38 
+br01607   204"/mm 631 Philippina     V 13.8  12"/h snr  10 false  6.3 dchi    7 off  1.6 | trail   9.4" ->   47 +-  21 min, log  45, ratio 1.05 
+br01607   204"/mm 489 Comacina       V 14.1  15"/h snr  15 false  7.5 dchi   35 off  3.5 | trail  15.6" ->   63 +-  16 min, log  45, ratio 1.39 USE
+i57924    163"/mm 449 Hamburga       V 13.0  38"/h snr   7 false 29.0 dchi  198 off  1.6 | trail  50.1" ->   80 +-  24 min, log  45, ratio 1.78 
+i57924    163"/mm 1074 Beljawskya    V 13.6  31"/h snr   2 false 44.9 dchi   19 off  7.3 | trail  29.8" ->   58 +-  44 min, log  45, ratio 1.30 
+i58233    163"/mm 136 Austria        V 13.2  18"/h snr   4 false 15.7 dchi   16 off  2.8 | trail  27.8" ->   94 +-  31 min, log  45, ratio 2.09  (trial)
+i58233    163"/mm 431 Nephele        V 13.7   8"/h snr   6 false  4.6 dchi   16 off  2.6 | trail  18.1" ->  133 +-  24 min, log  45, ratio 2.96 USE
+ir01636   161"/mm 241 Germania       V 11.6  29"/h snr  29 false 10.0 dchi  207 off  0.3 | trail  28.1" ->   59 +-  11 min, log  60, ratio 0.98 USE
+ir01636   161"/mm 111 Ate            V 12.1  33"/h snr  24 false  7.1 dchi  299 off  0.6 | trail  27.9" ->   51 +-   7 min, log  60, ratio 0.85 USE
+ir01905   161"/mm 250 Bettina        V 12.5   7"/h snr  26 false  5.4 dchi   56 off  0.1 | trail  13.7" ->  114 +-  23 min, log  63, ratio 1.81 USE
+ir04224   161"/mm 146 Lucina         V 14.1  36"/h snr   5 false  9.9 dchi    8 off  1.0 | trail  94.0" ->  155 +-   8 min, log  65, ratio 2.39 
+ma05884    94"/mm 1815 Beethoven     V 15.2  27"/h snr   4 false  1.6 dchi   92 off  2.1 | trail  24.9" ->   55 +-   4 min, log  60, ratio 0.92 USE
+ma05884    94"/mm 1128 Astrid        V 15.3  29"/h snr   4 false  3.2 dchi   95 off  1.3 | trail  32.8" ->   67 +-   5 min, log  60, ratio 1.11 USE (trial)
+mc18309    98"/mm 218 Bianca         V 12.9   6"/h snr  13 false  4.1 dchi   14 off  0.5 | trail   2.7" ->   28 +-  27 min, log  45, ratio 0.63 USE
+mc37828    98"/mm 890 Waltraut       V 15.1  31"/h snr   4 false  0.9 dchi    0 off  1.6 | trail   2.5" ->    5 +-   7 min, log  15, ratio 0.32 
+mc37828    98"/mm 1833 Shmakova      V 16.0  35"/h snr   4 false  0.7 dchi    1 off  1.6 | trail   5.5" ->    9 +-   7 min, log  15, ratio 0.63 
+md23902   191"/mm 177 Irma           V 12.5  37"/h snr  10 false  6.6 dchi  247 off  3.3 | trail  30.2" ->   49 +-   6 min, log  66, ratio 0.75 USE
+md23902   191"/mm 353 Ruperto-Carola V 12.5  35"/h snr   7 false  0.0 dchi   75 off  4.1 | trail  28.7" ->   49 +-   4 min, log  66, ratio 0.74 USE
+md23902   191"/mm 268 Adorea         V 12.9  32"/h snr  10 false  3.9 dchi   85 off  1.7 | trail  24.0" ->   45 +-   4 min, log  66, ratio 0.68 USE
+mf10523   167"/mm 289 Nenetta        V 13.7  29"/h snr  20 false 10.8 dchi  258 off  1.4 | trail  27.5" ->   56 +-  11 min, log  45, ratio 1.25 
+mf10523   167"/mm 3312 Pedersen      V 15.8  29"/h snr   5 false  9.5 dchi   27 off  2.0 | trail  23.5" ->   49 +-  11 min, log  45, ratio 1.08 USE
+mf10523   167"/mm 17919 Licandro     V 16.0  29"/h snr   3 false 13.5 dchi   19 off  3.1 | trail  50.8" ->  105 +-  17 min, log  45, ratio 2.33  (trial)
+mf11700   167"/mm 918 Itha           V 14.9  29"/h snr   4 false  6.9 dchi    5 off  2.2 | trail  27.8" ->   58 +-  14 min, log  45, ratio 1.28 
+mf15909   167"/mm 426 Hippo          V 12.9  36"/h snr  16 false 13.2 dchi   56 off  1.3 | trail  16.7" ->   28 +-  12 min, log  45, ratio 0.63 
+mf15909   167"/mm 1699 Honkasalo     V 13.8  36"/h snr   9 false 21.5 dchi   21 off  1.3 | trail  12.7" ->   21 +-  19 min, log  45, ratio 0.47 
+mf29218   167"/mm 1145 Robelmonte    V 14.1  28"/h snr  11 false  1.5 dchi  162 off  3.2 | trail  23.3" ->   50 +-   3 min, log  45, ratio 1.10 USE
+mf29218   167"/mm 2609 Kiril-Metodi  V 15.7  28"/h snr   4 false  9.1 dchi   25 off  3.0 | trail  57.3" ->  123 +-  14 min, log  45, ratio 2.73 USE
+mf38511   167"/mm 3248 Farinella     V 15.2  26"/h snr   5 false  4.6 dchi   33 off  1.1 | trail  24.8" ->   56 +-   8 min, log  45, ratio 1.25 USE
+rb07612   396"/mm 799 Gudula         V 13.4  37"/h snr   4 false 46.6 dchi   34 off  9.8 | trail  77.0" ->  124 +-  39 min, log 120, ratio 1.04  (trial)
+rb07612   396"/mm 367 Amicitia       V 13.4  41"/h snr   5 false 23.2 dchi   72 off 10.7 | trail  75.5" ->  110 +-  20 min, log 120, ratio 0.92 
+rb08091   396"/mm 1467 Mashona       V 13.4  22"/h snr  15 false 18.7 dchi   33 off  1.8 | trail  26.2" ->   72 +-  27 min, log 120, ratio 0.60 
+rb08091   396"/mm 986 Amelia         V 13.5  25"/h snr  10 false 16.3 dchi   23 off  3.9 | trail  35.6" ->   84 +-  23 min, log 120, ratio 0.70 
+rb12555   396"/mm 322 Phaeo          V 14.3  23"/h snr   5 false 17.1 dchi   47 off  2.7 | trail  34.3" ->   88 +-  23 min, log 114, ratio 0.77 
+rb12555   396"/mm 764 Gedania        V 14.5  24"/h snr   4 false  5.4 dchi   21 off  3.4 | trail  22.7" ->   57 +-  10 min, log 114, ratio 0.50 USE
+rb12700   396"/mm 356 Liguria        V 12.9  31"/h snr  10 false 24.8 dchi  297 off  2.5 | trail  64.6" ->  124 +-  24 min, log 120, ratio 1.03 
+rb13808   396"/mm 75 Eurydike        V 12.7  64"/h snr   6 false 21.3 dchi  183 off  3.0 | trail 105.3" ->   99 +-  11 min, log 120, ratio 0.82 
+rb13808   396"/mm 53 Kalypso         V 14.0  33"/h snr   5 false 27.5 dchi   50 off  3.1 | trail  48.1" ->   87 +-  29 min, log 120, ratio 0.73 
+rb13808   396"/mm 127 Johanna        V 14.0  32"/h snr   5 false 26.1 dchi   42 off  6.5 | trail  46.3" ->   87 +-  25 min, log 120, ratio 0.73  (trial)
+rb13981   396"/mm 2585 Irpedina      V 14.7  30"/h snr   3 false 20.5 dchi    1 off  7.7 | trail  53.0" ->  105 +-  22 min, log 120, ratio 0.87 
+rb13981   396"/mm 2299 Hanko         V 15.0  24"/h snr   3 false  6.8 dchi   11 off  8.7 | trail  31.1" ->   76 +-  14 min, log 120, ratio 0.64 
+rb15692   396"/mm 80 Sappho          V 11.8  52"/h snr  13 false 25.4 dchi  378 off  1.9 | trail  92.3" ->  106 +-  15 min, log 120, ratio 0.88 
+rh00146   390"/mm 181 Eucharis       V 12.1  32"/h snr  10 false 18.5 dchi  157 off  0.4 | trail  42.8" ->   79 +-  18 min, log  66, ratio 1.20 
+rh00146   390"/mm 121 Hermione       V 13.1  25"/h snr   7 false 24.6 dchi  135 off  1.0 | trail  47.3" ->  114 +-  30 min, log  66, ratio 1.72 
+rh04768   390"/mm 380 Fiducia        V 13.5  30"/h snr   6 false  9.7 dchi   28 off  1.7 | trail  24.1" ->   48 +-  11 min, log  60, ratio 0.80 USE
+rh06390   390"/mm 1219 Britta        V 13.6  42"/h snr   5 false 36.3 dchi   74 off  3.2 | trail  41.2" ->   59 +-  27 min, log 120, ratio 0.49 
+rh06390   390"/mm 494 Virtus         V 13.8  33"/h snr   6 false 23.9 dchi   82 off  4.0 | trail  51.8" ->   95 +-  23 min, log 120, ratio 0.79  (trial)
+rh08069   390"/mm 18 Melpomene       V 10.9  10"/h snr  18 false  9.8 dchi   64 off  0.4 | trail  23.5" ->  138 +-  30 min, log  60, ratio 2.30 USE
+rh08069   390"/mm 21 Lutetia         V 12.4   4"/h snr  19 false  8.1 dchi    3 off  1.7 | trail  10.0" ->  140 +-  61 min, log  60, ratio 2.33 
+rh09242   390"/mm 200 Dynamene       V 13.1  30"/h snr   7 false 24.1 dchi  119 off  0.6 | trail  42.5" ->   85 +-  25 min, log  63, ratio 1.35 
+rh10257   390"/mm 200 Dynamene       V 13.1  28"/h snr  12 false 18.0 dchi   35 off  2.5 | trail  18.2" ->   39 +-  20 min, log  56, ratio 0.70 
+
+all fitted                         n 60 ratio median 1.04, 16-84% 0.64-1.88 | error median +4 min, |error| median 18 min, within 25%: 19 | (t-log)/err rms 2.6
+passing the rule                   n 23 ratio median 1.11, 16-84% 0.74-2.11 | error median +7 min, |error| median 17 min, within 25%: 8 | (t-log)/err rms 3.1
+passing, not among trials          n 21 ratio median 1.10, 16-84% 0.74-2.23 | error median +5 min, |error| median 17 min, within 25%: 6 | (t-log)/err rms 3.2
+passing, scale < 210               n 20 ratio median 1.17, 16-84% 0.75-1.93 | error median +8 min, |error| median 16 min, within 25%: 7 | (t-log)/err rms 3.0
+passing, scale > 350               n  3 ratio median 0.80, 16-84% 0.60-1.82 | error median -12 min, |error| median 57 min, within 25%: 1 | (t-log)/err rms 3.5
+plates (asteroids combined)        n 17 ratio median 1.22, 16-84% 0.76-2.02 | error median +10 min, |error| median 16 min, within 25%: 6 | (t-log)/err rms 3.3
+    b62108 1 asteroids 55 +- 7 min, log 45
+    b66391 1 asteroids 61 +- 9 min, log 45
+    b70067 1 asteroids 58 +- 9 min, log 45
+    b74154 2 asteroids 115 +- 10 min, log 45
+    br01607 1 asteroids 63 +- 16 min, log 45
+    i58233 1 asteroids 133 +- 24 min, log 45
+    ir01636 2 asteroids 53 +- 6 min, log 60
+    ir01905 1 asteroids 114 +- 23 min, log 63
+    ma05884 2 asteroids 59 +- 3 min, log 60
+    mc18309 1 asteroids 28 +- 27 min, log 45
+    md23902 3 asteroids 48 +- 3 min, log 66
+    mf10523 1 asteroids 49 +- 11 min, log 45
+    mf29218 2 asteroids 53 +- 3 min, log 45
+    mf38511 1 asteroids 56 +- 8 min, log 45
+    rb12555 1 asteroids 57 +- 10 min, log 114
+    rh04768 1 asteroids 48 +- 11 min, log 60
+    rh08069 1 asteroids 138 +- 30 min, log 60
+rank correlation with log, plates SignificanceResult(statistic=np.float64(-0.07190005945371576), pvalue=np.float64(0.7839114024046516))
+error if every plate were guessed at the median log: |error| median 0

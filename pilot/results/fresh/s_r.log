@@ -1,0 +1,24 @@
+rh05820 logged 1934-03-16T01:58:50.0Z | night comb keeps 17.7% of hours; logged time allowed: True
+  proper motion  95% set   3321.972 d on  3323 nights, spanning  3321.97 d; best 1938-02-13 04:23 (+1430.101 d); median +1430.1 d; logged inside True
+  night comb     95% set    583.142 d on  2479 nights, spanning  3330.96 d; best 1938-02-13 04:23 (+1430.101 d); median +1416.0 d; logged inside True
+   R Cnc M P 364.265522 d amp 4.88 scatter 0.63 n 835; on plate 8.854332 ; fraction of times within 2 sigma 0.34
+   V Cnc M P 271.874495 d amp 3.85 scatter 0.47 n 716; on plate 10.068011 ; fraction of times within 2 sigma 0.32
+   U Cnc M P 305.998276 d amp 7.77 scatter 0.44 n 340; on plate 10.229329 ; fraction of times within 2 sigma 0.19
+   SZ Cnc M P 321.675240 d amp 5.44 scatter 0.57 n 187; on plate 9.652411 ; fraction of times within 2 sigma 0.39
+   UY Cnc M P 228.252831 d amp 5.13 scatter 0.55 n 336; on plate >15.97371 ; fraction of times within 2 sigma 0.22
+   SU Cnc M P 188.923692 d amp 3.83 scatter 0.37 n 214; on plate >15.9262295 ; fraction of times within 2 sigma 0.00
+   VW Cnc M P 375.720500 d amp 4.32 scatter 0.36 n 224; on plate 13.60011 ; fraction of times within 2 sigma 0.36
+   ST Cnc M P 140.297065 d amp 1.88 scatter 0.44 n 52; on plate 13.177978 ; fraction of times within 2 sigma 0.35
+   NSVS J0829149+182314 M P 317.129507 d amp 1.31 scatter 0.20 n 52; on plate >15.941954 ; fraction of times within 2 sigma 0.00
+   TT Cnc RRAB P 0.563444 d amp 0.89 scatter 0.17 n 1219; on plate 11.559917 ; fraction of times within 2 sigma 0.72
+   IW Cnc RRAB template too weak: amp 0.43 scatter 0.23
+   CQ Cnc RRAB P 0.524661 d amp 1.38 scatter 0.22 n 446; on plate 13.391811 ; fraction of times within 2 sigma 0.71
+   KQ Cnc RRAB P 0.660922 d amp 1.32 scatter 0.15 n 209; on plate 13.188918 ; fraction of times within 2 sigma 0.26
+   KW Cnc RRAB P 0.600426 d amp 1.05 scatter 0.17 n 162; on plate 13.769586 ; fraction of times within 2 sigma 0.34
+   VZ Cnc HADS P 0.178364 d amp 0.40 scatter 0.17 n 1453; on plate 7.242362 ; fraction of times within 2 sigma 0.26
+  variables      95% set      1.316 d on    24 nights, spanning  1268.36 d; best 1936-10-22 06:33 (+951.191 d); median +945.2 d; logged inside True
+  asteroids      95% set      0.031 d on     1 nights, spanning     0.03 d; best 1934-03-16 02:04 (+0.004 d); median +0.0 d; logged inside True
+  ast, no var.   95% set      0.045 d on     1 nights, spanning     0.05 d; best 1934-03-16 01:54 (-0.003 d); median -0.0 d; logged inside True
+   asteroids predicted 6, matched: [('19 Fortuna', 11.8, 2.7), ('233 Asterope', 13.3, 1.8), ('338 Budrosa', 13.5, 2.8), ('201 Penelope', 13.6, 2.6)]
+   unmatched: [('221 Eos', 13.2), ('18 Melpomene', 10.4)]
+   final 1934-03-16 01:54 +- 16.0 min; minus logged -4.2 min

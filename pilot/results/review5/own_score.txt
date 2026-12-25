@@ -1,0 +1,12 @@
+Test 1: right/wrong/inconclusive  before 15/0/15  now 15/0/15
+Test 2: right/wrong/inconclusive  before 15/0/15  now 15/0/15
+Test 3: right/wrong/inconclusive  before 18/0/12  now 19/0/11
+Test 4: right/wrong/inconclusive  before 9/0/21  now 9/0/21
+Test 5: right/wrong/inconclusive  before 12/0/18  now 13/0/17
+{('before', 'inconclusive'): 81, ('before', 'right'): 69, ('now', 'inconclusive'): 79, ('now', 'right'): 71}
+only one run has []
+outcomes changed 2 (lead, matches, peak, best broken search, days from the log)
+    Test 3 bm01114 inconclusive right (0.06, 1, 6.39, 10.29, 723.932) (11.78, 4, 18.53, 8.69, -0.0)
+    Test 5 mc28477 inconclusive right (5.1, 2, 7.22, 7.35, -0.018) (6.28, 2, 8.56, 6.33, -0.011)
+plates compared 150 ; best night differs on 15 ; |lead change| median 0.111, 95% 1.48, largest (11.71435165314573, 'bm01114') ; peak change median +0.000
+best time of plates right in both: |change| median 1.00, 95% 5.00 min, largest (-11.000000014901161, 'b70067')

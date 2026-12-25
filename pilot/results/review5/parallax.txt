@@ -1,0 +1,7 @@
+plates 276 dated 275 refitted 275 ; share of stars with a parallax, median 1.000; displacement of the median star 0.0006 arcsec
+  all                                275 plates: |change| median 0.008, 95% 0.038, largest 3.28 yr; in sigma, median 0.005, largest 0.19; mean change +0.010; median |error| 0.637 -> 0.646
+  sigma below 10 yr                  274 plates: |change| median 0.008, 95% 0.038, largest 0.26 yr; in sigma, median 0.005, largest 0.17; mean change -0.002; median |error| 0.636 -> 0.645
+  M44                                 46 plates: |change| median 0.013, 95% 0.034, largest 0.05 yr; in sigma, median 0.016, largest 0.05; mean change -0.008; median |error| 0.337 -> 0.334
+  away from M44, up to 110"/mm        34 plates: |change| median 0.011, 95% 0.053, largest 0.06 yr; in sigma, median 0.016, largest 0.17; mean change -0.000; median |error| 0.237 -> 0.241
+  110 to 205"/mm                     123 plates: |change| median 0.006, 95% 0.028, largest 0.26 yr; in sigma, median 0.003, largest 0.06; mean change -0.001; median |error| 0.911 -> 0.919
+  over 205"/mm                        72 plates: |change| median 0.007, 95% 0.054, largest 3.28 yr; in sigma, median 0.002, largest 0.19; mean change +0.044; median |error| 1.218 -> 1.220

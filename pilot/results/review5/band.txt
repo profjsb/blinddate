@@ -1,0 +1,6 @@
+refit against the saved wavelength: largest difference 0.03 nm
+M44: 77 plates, 76 right if every fit counts; old rule answers 73, right 72; new rule answers 73, right 72; dropped []
+Damon: 60 plates,  right if every fit counts; old rule answers 21, right 19; new rule answers 21, right 19; dropped []
+test plates: 150; old rule answers 129, new rule 129; dropped []
+every star the same spectral shape: 150 fields; old rule answers 0 (0%), new rule 0 (0%) 
+the fifth with the most similar colors: 136 fields; old rule answers 24 (18%), new rule 21 (15%) ; distance from the full fit, old: median 16, largest 144 nm, other band 2 ; distance from the full fit, new: median 15, largest 55 nm, other band 0 ; color range, median 0.09 mag

@@ -1,0 +1,10 @@
+asteroids fitted 60 on 35 plates
+rule fixed in advance                                          17 plates, 23 asteroids: rank correlation -0.07 (p=0.78), median |error| 16 min
+speed cut in place of the false-trail condition                19 plates, 30 asteroids: rank correlation +0.56 (p=0.01), median |error| 17 min
+  plates in both, asteroids by the first rule                   8 plates, 13 asteroids: rank correlation -0.46 (p=0.26), median |error| 10 min
+  plates in both, asteroids by the speed cut                    8 plates, 16 asteroids: rank correlation -0.73 (p=0.04), median |error| 12 min
+asteroids that satisfy all the conditions                       8 plates, 13 asteroids: rank correlation -0.46 (p=0.26), median |error| 10 min
+speed cut, plates in both rules, logged minutes [45.0, 45.0, 45.0, 45.0, 60.0, 60.0, 60.0, 66.0] ; plates only in the speed cut [(45.0, 163), (45.0, 167), (45.0, 179), (56.0, 390), (63.0, 390), (66.0, 390), (120.0, 390), (120.0, 396), (120.0, 396), (120.0, 396), (120.0, 396)]
+speed cut, coarse plates only (over 350 arcsec/mm)              9 plates, 11 asteroids: rank correlation +0.75 (p=0.02), median |error| 17 min
+speed cut, finer plates only                                   10 plates, 19 asteroids: rank correlation -0.45 (p=0.19), median |error| 16 min
+coarse plates, (logged, measured): [(56, 39), (60, 48), (63, 85), (66, 79), (120, 80), (120, 84), (120, 98), (120, 106), (120, 124)]

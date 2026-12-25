@@ -1,0 +1,4 @@
+asteroids 125145
+2 asteroids: 4000 fields; ground error median 47 km, 90% 149 km, below 10 km 0.3%, below 100 km 82%; short and long axis median 8 and 46 km; time error median 4.0 s
+3 asteroids: 4000 fields; ground error median 28 km, 90% 65 km, below 10 km 0.9%, below 100 km 97%; short and long axis median 7 and 28 km; time error median 2.5 s
+5 asteroids: 4000 fields; ground error median 19 km, 90% 34 km, below 10 km 4.3%, below 100 km 100%; short and long axis median 5 and 18 km; time error median 1.7 s

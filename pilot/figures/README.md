@@ -13,21 +13,22 @@ Give another folder as the only argument to write there instead.
 | 4 | `star_motions.py` | `star_motions.json` |
 | 5 | `fast_clocks.py` | `tracks.json`, `cutouts/`, `light_curves.json`, `asteroid_times.json` |
 | 6 | `random_tests.py` | `random_tests.json` |
-| 7 | `when_it_works.py` | `random_tests.json`, `density.json`, `series.json` |
-| 8 | `log_error.py` | `log_error.json` |
-| 9 | `survey.py` | `survey.json` |
-| 10 | `position_scatter.py` | `star_motions.json` |
+| 7 | `moon.py` | `moon.json` (from `pilot/moon/figdata.py`) |
+| 8 | `when_it_works.py` | `random_tests.json`, `density.json`, `series.json` |
+| 9 | `log_error.py` | `log_error.json` |
+| 10 | `survey.py` | `survey.json` |
+| 11 | `position_scatter.py` | `star_motions.json` |
 
 `common.py` holds the shared style. The scripts print the numbers quoted in the captions.
 
-Figures 11 to 13 keep their earlier scripts:
+Figures 12 to 14 keep their earlier scripts:
 
 | Figure | File | Script |
 |---|---|---|
-| 11 | `limit.pdf` | `../limit/figlimit.py` |
-| 12 | `density.pdf` | `../fresh/figdens.py` |
-| 13, left | `tie.pdf` | `../tiebreak/figtie.py` |
-| 13, right | `full.pdf` | `../limit/fignew.py` |
+| 12 | `limit.pdf` | `../limit/figlimit.py` |
+| 13 | `density.pdf` | `../fresh/figdens.py` |
+| 14, left | `tie.pdf` | `../tiebreak/figtie.py` |
+| 14, right | `full.pdf` | `../limit/fignew.py` |
 
 Needs numpy, matplotlib and astropy.
 
@@ -42,7 +43,7 @@ Needs numpy, matplotlib and astropy.
 | `getcut.py` | The same patches of sky on other plates | Figure 5a |
 | `readclock.py`, `runclock3.py` | Every matched asteroid read as its own clock | Figure 5c |
 | `nullw2.py` | Shuffled star motions for the last 32 plates | Figure 4 |
-| `platecurves.py` | The time shift each single plate prefers | Figure 8b |
+| `platecurves.py` | The time shift each single plate prefers | Figure 9b |
 | `shiftlimit.py` | The same test without overexposed stars | Section 8 |
-| `survey_data.py` | Collects `survey.json` from `results/dss/` | Figure 9 |
+| `survey_data.py` | Collects `survey.json` from `results/dss/` | Figure 10 |
 | `checknums.py` | Compares the numbers in the paper's text with the results | all sections |

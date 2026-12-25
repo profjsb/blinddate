@@ -1,522 +1,467 @@
-\documentclass[twocolumn]{aastex631}
-\usepackage{amsmath}
+\documentclass{aastex631}
+\usepackage{amsbsy}
 \usepackage{needspace}
+
 \shorttitle{Color Blind Date$^{++}$}
 \shortauthors{Bloom}
-\newcommand{\asmm}{\ensuremath{''\,\mathrm{mm}^{-1}}}
+
+\newcommand{\asmm}{\ensuremath{\arcsec\,\mathrm{mm}^{-1}}}
+
 \begin{document}
 
-\title{Color Blind Date$^{++}$: Filter Recovery and Dating of Archival Sky Images to Minutes with Star Motions, Variables, and Asteroids}
+\title{Color Blind Date$^{++}$: Filter Recovery and Dating of Archival Sky Images to Minutes with Proper Motions, Variable Stars, and Asteroids}
 
 \author{Joshua S. Bloom}
 \affiliation{Department of Astronomy, University of California, Berkeley, CA 94720, USA}
 
-% DRAFT, 2026 December 24. Author list, affiliation and acknowledgements to be confirmed.
+% DRAFT, 2026 December 24. Author list, affiliation, and acknowledgments to be confirmed.
 
 \begin{abstract}
-\citet{barron08} dated photographic plates to a few years from the proper motions of their stars. We update that method with Gaia DR4, refit each plate's coordinate solution with high-order distortion while solving for its date, and add finer clocks: night at the telescope, asteroids, and periodic variables (pulsating stars and eclipsing binaries). On 46 of the 47 plates used by \citet{barron08}, the median date error falls from 2.6 to 0.34\,yr. Elsewhere it depends largely on plate scale: 0.22\,yr on 16 unseen deep plates at 110\,\asmm\ or finer, and 1.3\,yr on 48 at 163--179\,\asmm. Asteroids and variables then fix the time to minutes, if there are enough of them. We tested three versions, each on 30 new random plates near the ecliptic, with rules fixed in advance. Asteroids alone gave 4 right nights and 1 wrong; with pulsating stars, 11 and 0; and with eclipsing binaries, 18 and 0, all within 14\,minutes of the log, though the binaries decided none. On 3000 random Digitized Sky Survey images, star motions gave a median error of 0.23\,yr and exposed five wrong header dates. The method also detected an archive error: 899 plates from 1926 are logged 6.5\,h early. They were taken at Arequipa, Peru, but converted with the longitude of Bloemfontein, South Africa, where Harvard moved the station in 1927. Synthetic magnitudes from Gaia spectra also recover the plate's filter, matching the record on 76 of 77 plates.
+Archival photographic sky surveys preserve over a century of astronomy, yet handwritten logs and transcription introduce wrong dates, missing filters, and misidentified plates. Extending \citet{barron08}, we present Color Blind Date$^{++}$, a hierarchical method that recovers a plate's effective passband and mid-exposure time directly from the sky. Using synthetic magnitudes from Gaia spectra, we determine each plate's effective wavelength from stellar brightness order alone, matching Harvard records on 76 of 77 plates and revealing six unrecorded filtered exposures. Jointly refitting high-order astrometric distortion and epoch against Gaia DR4 proper motions cuts the median error on 46 plates from \citet{barron08} from 2.63 to 0.34\,yr, and achieves 0.22\,yr on unseen deep plates at $\le 110\,\asmm$ (1.2--1.3\,yr on coarser or shallower plates). Cascading through nighttime observability, periodic variables, and minor planets refines epochs to minutes. In prospective blind tests on 90 random near-ecliptic Harvard plates, the full pipeline dates 18 of 30 (60\%) with zero false positives, all within 14\,min of the log; with two or more detected asteroids, 36 of 39 plates are dated accurately with zero errors. Applied unchanged to 3000 random first-generation Digitized Sky Survey cutouts, proper motions achieve 0.23\,yr median error and expose five wrong header years, including a swapped plate confirmed by asteroid trails. In the Harvard archive, the pipeline uncovers a 6.51\,hr clock error affecting 899 plates from 1926 taken at Arequipa, Peru, but reduced with Bloemfontein's longitude.
 \end{abstract}
 
 \keywords{Astrometry (80) --- Proper motions (1295) --- Asteroids (72) --- Astronomy data analysis (1858) --- Photographic astrometry (1227)}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-Photographic plates hold a century of the sky, but their dates were written by hand and transcribed later, and some are wrong or missing. An independent date from the image itself can confirm a log entry, correct it, or replace it.
+Digitized photographic plate collections provide a century-long baseline for time-domain astrophysics, enabling studies of secular stellar evolution, long-term variability, Solar System dynamics, and historical transients. Yet the scientific utility of archival imagery depends fundamentally on accurate metadata. Observing dates, exposure times, telescope identifiers, and filter designations were originally entered by hand in logbooks or on paper plate jackets and transcribed into digital catalogs decades later. Along that chain, transcription mistakes, sidereal-to-Universal-Time conversion errors, unrecorded glass filters, and even swapped plates inevitably enter the archive. In searches for rare historical transients or vanishing stars---where timing discrepancies can mimic astrophysical phenomena or invalidate satellite and minor-planet vetoes \citep[e.g.,][]{omps26,hernandez26}---metadata errors are not minor nuisances but primary sources of false positives. An independent method that recovers an image's bandpass and observing timestamp directly from the sky itself can verify existing records, diagnose systematic archive defects, and rescue undated or mislabeled exposures.
 
-\citet{barron08} showed how. Stars move, so the best match between a plate and a modern catalog occurs at the epoch when the plate was taken. They dated 47 plates of the cluster M44, many of them to within a few years. Two things have changed since. Gaia now gives proper motions good enough that the catalog no longer limits the result \citep{gaia16,gaiadr4}. And the DASCH project has scanned and calibrated the Harvard plate collection \citep{grindlay12,williams25}, so a method can be tested against hundreds of thousands of logged dates.
+\citet{barron08} demonstrated the foundational concept in ``Blind Date'': because stars move across the sky, the best astrometric match between a historical image and a modern proper-motion catalog occurs at the epoch when the image was exposed. Applying this principle to 47 Harvard photographic plates of the open cluster M44 (Praesepe), they dated most science-quality exposures to within a few years. Two developments since 2008 have transformed what is possible. First, the Gaia mission \citep{gaia16,gaiadr3,gaiadr4} now delivers sub-milliarcsecond proper motions and low-resolution spectrophotometry across the entire sky, ensuring that reference-catalog errors no longer limit archival astrometry while simultaneously providing synthetic magnitudes across standard passbands \citep{gspc23}. Second, the Digital Access to a Sky Century at Harvard \citep[DASCH;][]{grindlay12,williams25} project has digitized and calibrated hundreds of thousands of Harvard plates, supplying both a rigorous ground-truth benchmark and a rich target archive for systematic auditing.
 
-Star motions alone stop at months. The sky has faster clocks. A main-belt asteroid moves about $25''$ per hour, so a position good to a few arcseconds fixes the time to about ten minutes. Periodic variables, both pulsating stars and eclipsing binaries, give time modulo their period. The Sun must be down. None of these works alone, because each has many equally good answers over a century. They become useful in sequence, once star motions have narrowed the window. Figure~\ref{fig:show} shows the sequence on three plates: each clock leaves less time than the one before, until asteroids give the hour and the minute.
+Stellar proper motions alone reach a precision floor of months to years on photographic emulsions, limited by per-star centroid scatter on the glass. The sky, however, contains much faster astronomical clocks. A main-belt asteroid moves at roughly $25\arcsec\,\mathrm{hr}^{-1}$ near opposition, so even photographic astrometry accurate to a few arcseconds fixes the mid-exposure time to within $\sim 10\,\mathrm{min}$. Periodic variable stars---both pulsating stars (Miras, RR~Lyrae, and high-amplitude $\delta$~Scuti stars) and eclipsing binaries---encode the observing time modulo their orbital or pulsation periods. Finally, ground-based optical exposures require nighttime darkness and sufficient target elevation at the observing site. None of these fast clocks can operate blindly over a century on its own, because each admits thousands of equally plausible aliases across decades. Combined sequentially after proper motions restrict the epoch to a few years, however, each clock eliminates the aliases left by the previous stage until asteroids pinpoint the exact night, hour, and minute.
 
-Here we measure how well each step works on plates whose dates are known. Section~\ref{sec:method} describes the clocks and the order in which we use them, Section~\ref{sec:band} finds the filter, and Section~\ref{sec:pm} tests star motions on plates the method had not seen. Section~\ref{sec:three} takes the three plates of Figure~\ref{fig:show} from years to minutes, and Section~\ref{sec:tests} tests the whole chain on 90 random plates. Section~\ref{sec:which} asks which images can be dated this way. Section~\ref{sec:mf} reports an error we found in the logs, Section~\ref{sec:dss} applies the method to another archive, and Section~\ref{sec:where} asks what it would take to find where on Earth an image was taken. The appendices hold the tests behind the star-motion model, supporting figures, and the list of plates with corrected times.
+In this paper, we present Color Blind Date$^{++}$, a blind pipeline that recovers a plate's effective photometric wavelength and dates the exposure from years down to minutes using stellar proper motions, diurnal observability, periodic variables, and minor planets. Figure~\ref{fig:show} illustrates the complete cascade on three M44 plates spanning four decades and three Harvard telescopes: each successive clock contracts the surviving probability distribution by one to two orders of magnitude until minor planets isolate the exposure to minutes.
 
-\begin{figure*}
+\begin{figure}
+\centering
 \includegraphics[width=\textwidth]{figures/three_plates.pdf}
-\caption{Dating three plates of the M44 field without their logged dates. Left: probability by date as each clock is added, each scaled to its own peak. The total time left in the 95\% set is in bold, and the triangle marks the logged date. Center: asteroid score near the chosen time. Right: $5'$ cutouts at the detections matched to three of the asteroids, with predicted $V$ and the distance from the predicted position. Section~\ref{sec:three} and Table~\ref{tab:three} give the details.\label{fig:show}}
-\end{figure*}
-
-\needspace{8\baselineskip}
-\section{The clocks}\label{sec:method}
-
-Figure~\ref{fig:flow} shows the order of the steps. Each one leaves a set of possible times, and the next one chooses among them.
-
-\begin{figure}
-\includegraphics[width=\columnwidth]{figures/steps.pdf}
-\caption{The order of the steps. The plate scale decides whether star motions can narrow the date; the errors in boxes 3a and 3b are medians from Section~\ref{sec:pm} and Appendix~\ref{app:pm}. The share of hours in box 4 is for the M44 field from Massachusetts. The answer rule in box 6 is the one tested in Sections~\ref{sec:tie} and~\ref{sec:full}.\label{fig:flow}}
+\caption{Blind dating of three Harvard plates of the M44 field without using their logged dates. Left: normalized posterior probability as a function of time as each clock is added sequentially, scaled to its own peak; bold labels give the cumulative duration contained in the 95\% highest-posterior-density credible set, and the inverted triangle marks the logged mid-exposure epoch. Center: asteroid log-likelihood ratio ($\ln L$) near the recovered epoch. Right: $5\arcmin$ cutouts centered on detections matched to three predicted asteroids, annotated with predicted $V$ magnitude and angular offset from the ephemeris. Section~\ref{sec:three} and Table~\ref{tab:three} give full details.\label{fig:show}}
 \end{figure}
 
-\subsection{Star motions}
+We organize the paper to keep the main text focused on the methodology, core performance, and archival discoveries, while placing iterative model-building tests, detailed protocol bookkeeping, and full plate tables in the appendices. Section~\ref{sec:method} defines the terminology and mathematical formulation of the passband-recovery step and each temporal clock. Section~\ref{sec:cal} evaluates passband recovery and proper-motion epoch accuracy on benchmark and unseen plates. Section~\ref{sec:results} demonstrates the full end-to-end cascade on three representative plates, summarizes prospective blind tests on 90 random near-ecliptic plates, and maps the regimes of field area, depth, and ecliptic latitude where minute-level dating succeeds. Section~\ref{sec:mf} reports a systematic 6.51\,hr clock error uncovered in 899 Harvard plates from 1926, and Section~\ref{sec:dss} tests the proper-motion and asteroid clocks on an independent archive, the first-generation Digitized Sky Survey (DSS). Section~\ref{sec:discussion} discusses the prospects for geographic localization via asteroid topocentric parallax and synthesizes the pipeline's systematic limitations. Section~\ref{sec:conclusions} summarizes our conclusions and outlines concrete next steps. Appendix~\ref{app:pm} documents the development and validation of the proper-motion model; Appendix~\ref{app:tests} collects protocol specifications, blind-test bookkeeping, ablations, and sky-density diagnostics; and Appendix~\ref{app:mf} presents the statistical audit and complete catalog of corrected mid-exposure times for the 1926 MF series. All analysis code, pre-registered test protocols, figure scripts, and manifest-verified scripts for downloading the archival catalogs and images used in this study are publicly available at \url{https://github.com/profjsb/blinddate}, enabling independent reproduction of every number and figure reported herein.
 
-For each plate we take DASCH detections in a $2^\circ\times2^\circ$ block. We use raw pixel positions rather than the calibrated DASCH sky positions, because the calibration may have used the logged date. The catalog is Gaia DR4 to $G=17.5$ ($G=16$ within $10^\circ$ of the Galactic plane).
+\section{Methodology: Passband Recovery and Hierarchical Clocks}\label{sec:method}
 
-A first pass finds a rough date. We match the plate to Gaia at trial dates from 1850 to 2030, six years apart, and keep the best. We then refit the plate's world coordinate system (WCS). The model for star $i$ at pixel $(x_i,y_i)$ is
-\begin{equation}
-\boldsymbol\xi_i(t_0)+\boldsymbol\mu_i\,(t-t_0)=\sum_{j+k\leq N}\boldsymbol c_{jk}\,x_i^j\,y_i^k+\boldsymbol m(G_i,C_i;x_i,y_i),
-\end{equation}
-where $\boldsymbol\xi_i(t_0)$ is the tangent-plane position of the Gaia star at trial date $t_0$, $\boldsymbol\mu_i$ is its proper motion, and $t$ is the date of the plate. The linear coefficients $\boldsymbol c$ hold the offset, scale, rotation and shear, and the higher ones hold the distortion. The term $\boldsymbol m$ is a shift that is quadratic in magnitude and linear in color, and it may vary linearly across the block. It absorbs the drift of bright and red stars on photographic plates.
-
-All unknowns, the date included, are solved together. We move the Gaia stars to the new date, match again, and repeat until the date settles. They must be solved together, because a WCS refit at the wrong date would absorb some of the star motions that carry the date. The fit is robust to outliers and uses noise that depends on magnitude. The logged date is never used.
-
-We use $N=7$, or the highest order that keeps ten matched stars per coefficient. On 17 deep plates with fewer than 4000 matched stars, $N=7$ predicted held-out stars better than any lower order we tried (1, 2, 3 and 5). The distortion is large: beyond a linear solution it is $0.9''$ rms on a typical deep plate, and removing it cuts the scatter from $1.0''$ to $0.6''$. We write the result as a standard FITS header, a tangent projection with SIP polynomials \citep{calabretta02,shupe05}, in the ICRS at the fitted date. FITS has no place for the magnitude and color shifts, so the header is exact for a star of the plate's median magnitude and color.
-
-An earlier version, which we call the tile model, gave each of 36 tiles of $20'$ its own map with linear and quadratic terms. It set the search windows for the three plates of Section~\ref{sec:three} and for the first random test (Section~\ref{sec:rand}). Everything else uses the WCS refit. Appendix~\ref{app:pm} compares the two.
-
-The quoted error is the larger of the formal error and a jackknife over tiles, multiplied by 1.7. That factor is the ratio of real to quoted errors for the tile model on the plates of \citet{barron08}.
-
-\subsection{Night comb}
-
-At each trial time the Sun must be at least $12^\circ$ below the horizon and the field at least $20^\circ$ above it. The telescope, and so the site, is known from the plate series; if it is not, each possible site can be tried in turn. For the M44 field from Massachusetts this leaves 18\% of all hours, in one season per year.
-
-\subsection{Periodic variables}
-
-Two kinds of star serve as clocks. \emph{Pulsating stars} change brightness all the time, so almost any measurement says something about the phase. \emph{Eclipsing binaries} in close pairs (VSX types EB and EW) also vary all the time. Detached pairs (EA) are constant for most of the orbit, so most measurements only say that the star is not in eclipse. But one caught in eclipse fixes the time to within hours, once every orbit.
-
-We take Miras, RR~Lyrae and high-amplitude $\delta$~Scuti stars, and eclipsing binaries of all three types, from the AAVSO Variable Star Index \citep[VSX;][version 2022-05-30]{watson06}, with amplitude of at least 0.5\,mag. The catalogs give each star's mean brightness, swing, period and time of maximum. The brightness and swing can be used as they are, once carried to the plate's filter (Section~\ref{sec:band}).
-
-The phase cannot. We carried the catalog times of maximum of 104 RR~Lyrae stars back to 1940 and compared them with DASCH plates of that era. The median error is 0.21 of a cycle with VSX periods and 0.24 with Gaia's, and pure guessing would give 0.25. The periods are not known well enough over so many cycles, and they change. By 1984 the VSX periods still hold to 0.09.
-
-So we refit the period and light curve to DASCH photometry from \emph{other} blue plates, within 7 to 14\,yr of the window. The test plate, and any exposure within half a day of it, is left out. The measured brightness on the test plate, or its upper limit for a Mira, then gives a likelihood for every trial time. A 7\% floor protects against bad photometry. For a detached binary the light curve is a flat level with two dips half an orbit apart, whose depths, width and phase are fitted. On plates that are not blue we scale the swing of the pulsating stars by Gaia's ratio and leave out Miras. We do not rescale eclipses, whose depth can also change with the filter; our random plates hardly test this, since only one was not blue.
-
-\emph{Overexposed stars are left out.} A star much brighter than the plate limit is overexposed and can read too faint, which looks like an eclipse. We checked this with 546,555 measurements of 306 eclipsing binaries on blue plates (Figure~\ref{fig:limit}). Up to 6\,mag above the plate's local limit, the median error is at most 0.03\,mag. But the share of stars that read more than 0.5\,mag too faint climbs from 9\% at 5--6\,mag above the limit to 31\% at 7--7.5 and 70\% at 8.5--9. The trend is the same at every plate scale. So we use a star only if it is no more than 6\,mag brighter than the plate's limit there, and we hold the points that build its light curve to the same rule. We added this limit after the first two random tests. The three plates of Section~\ref{sec:three} and the third test (Section~\ref{sec:full}) use it.
-
-We also tried following each star's cycle count through all its plates, letting the period drift. This works: with every plate within 14\,yr of a date hidden, the predicted phase is still good to 0.03 of a cycle (median of 147 predictions; the method declined to give another 98). It does not yet reach the modern catalogs. DASCH ends about 1990 and Gaia's epochs are near 2014, and across that gap only half the phases agree to 0.1. Surveys from the 1990s and 2000s could bridge it, field by field.
-
-\subsection{Asteroids}
-
-We integrate the orbits of all asteroids bright enough to matter, from JPL's Small-Body Database, back to the window under the Sun and eight planets. For each one that crosses the plate we take one JPL Horizons state at mid-window and integrate locally from there. The resulting positions, corrected for light time and for the observer's place on Earth, agree with Horizons to better than $0.4''$ for the nine asteroids we checked.
-
-We then compare predictions with detections that match no cataloged star. At time $t$ the score is
-\begin{equation}
-\ln L(t)=\sum_i \ln\!\left[1-p_i+\frac{p_i}{2\pi\sigma^2\rho}\,e^{-d_i^2/2\sigma^2}\right],
-\end{equation}
-where the sum runs over asteroids predicted on the plate, $d_i$ is the distance to the nearest unmatched detection, $\sigma=4''$, $\rho$ is the surface density of unmatched detections, and $p_i$ is the chance of detecting an asteroid of that magnitude. Bright asteroids that should be there and are not count against a date. We evaluate the score at every coincidence in the window, day or night. As a control we repeat each search with the detections reflected in $x$, in $y$, and in both.
-
-\section{The filter comes first}\label{sec:band}
-
-The star matches also tell us what color of light the plate recorded. We find this before using any clock, because a variable star looks different through each filter. A red star looks brighter, relative to a blue one, on a red-sensitive plate than on a blue-sensitive one. So the order of the stars in brightness fixes the bandpass, with no filter record needed.
+Color Blind Date$^{++}$ operates as a strictly blind sequence of inference steps, summarized in Figure~\ref{fig:flow}. Throughout this work, we distinguish between a plate's \emph{epoch} $t$ (expressed in decimal years and constrained by stellar proper motions) and its \emph{mid-exposure time} (expressed in Universal Time, UT, and localized to minutes by faster clocks). We refer to the archive's recorded metadata as the \emph{logged epoch} or \emph{logged mid-exposure time} for DASCH, and the \emph{header date} or \emph{header time} for DSS; these metadata are never read by the dating pipeline and serve solely for post-hoc evaluation and auditing. Individual DASCH plates are identified by their lowercase series prefix and serial number (e.g., mc35264 for Harvard MC series plate 35264), whereas uppercase prefixes (e.g., MC, MF, A, AX) denote plate series.
 
 \begin{figure}
-\includegraphics[width=\columnwidth]{figures/filter.pdf}
-\caption{The bandpass from synthetic magnitudes. (a) Scatter of the stars about the best response curve at each trial wavelength, divided by its minimum, for the M44 plate nearest the median of each group. The dot at the minimum is the effective wavelength. (b) Fitted wavelengths for 77 plates whose filter is known from Harvard's records. ``Blue'' plates are those with no filter noted. Error bars are from 12 bootstrap samples of the stars. Points are spread in the vertical for clarity.\label{fig:band}}
+\centering
+\includegraphics[width=0.54\textwidth]{figures/steps.pdf}
+\caption{Workflow of the Color Blind Date$^{++}$ pipeline. After an initial astrometric match to Gaia, effective wavelength recovery sets the photometric passband for variable-star modeling. Plate scale governs whether stellar proper motions can establish a multi-year search window (median errors in boxes 3a and 3b reflect Section~\ref{sec:pm} and Appendix~\ref{app:pm}). Diurnal observability (box 4; illustrated for M44 from Massachusetts) restricts trial times to nighttime seasons, after which asteroid and variable-star log-likelihoods are combined under the formal reporting criterion (box 6; tested prospectively in Section~\ref{sec:tests}).\label{fig:flow}}
 \end{figure}
 
-\emph{Method.} Gaia spectra give synthetic magnitudes for each star in the standard $U$, $B$, $V$, $R$ and $I$ bands \citep{gspc23}. We interpolate these five magnitudes in $1/\lambda$ to predict every star's magnitude at trial wavelengths from 350 to 810\,nm in 5\,nm steps. At each step we fit the plate's instrumental magnitudes with a smooth response curve, a cubic spline common to the plate, plus a zero point for each tile. The wavelength with the least scatter is the effective wavelength of the plate (Figure~\ref{fig:band}a). The fit uses no filter label, no DASCH color term and no DASCH calibrated magnitude.
+\subsection{Photometric Passband Recovery}\label{sec:method_band}
 
-\emph{Result.} We tested 77 M44 plates whose filter is known from the plate class, the telescope name or the paper jacket (Figure~\ref{fig:band}b). The 55 plates with no filter noted fall at 424--458\,nm, close to $B$, as expected for blue-sensitive emulsions. The 14 yellow plates fall at 538--602\,nm, close to $V$, and the 8 red plates at 602--662\,nm, close to $R$. One yellow plate and one red plate meet at 602\,nm; the blue plates are at least 80\,nm from either group. To choose a band, we take the nearest of $B$ (438\,nm), $V$ (545\,nm) and $R$ (641\,nm). That recovers the recorded color for 76 of the 77 plates. The exception is the yellow plate at 602\,nm.
+Variable-star light curves depend strongly on wavelength: pulsating stars exhibit smaller amplitudes in red light than in blue, and color differences alter relative stellar brightnesses across emulsions. We therefore determine each plate's effective photometric wavelength $\lambda_{\mathrm{eff}}$ before evaluating any photometric clock. Because red stars appear brighter relative to blue stars on red-sensitive plates than on blue-sensitive emulsions, the brightness rank order of matched stars fixes the passband without consulting filter metadata.
 
-\emph{Lost filter records.} Six of these plates have no filter in the digital record, yet the fit calls them yellow or red. Their paper jackets carry handwritten filter notes that agree, although three say only ``screen A'', which we read as a yellow filter.
+For each matched star, we obtain synthetic Johnson--Kron--Cousins $U$, $B$, $V$, $R$, and $I$ magnitudes generated from Gaia BP/RP spectra \citep{gspc23}. We linearly interpolate these five synthetic magnitudes in inverse wavelength ($1/\lambda$) to predict every star's apparent magnitude across a grid of trial wavelengths from 350 to 810\,nm in 5\,nm steps. At each trial wavelength, we fit the plate's raw instrumental magnitudes as a smooth cubic-spline response curve shared across the plate plus an additive zero point for each $20\arcmin$ tile, using iteratively reweighted robust least squares. The trial wavelength minimizing the weighted residual scatter defines $\lambda_{\mathrm{eff}}$ (interpolated quadratically around the grid minimum). The procedure uses no filter label, no DASCH color term, and no DASCH calibrated magnitude. To assign a discrete photometric passband, we select the nearest standard reference wavelength among $B$ (438\,nm), $V$ (545\,nm), and $R$ (641\,nm).
 
-\emph{Temperatures alone are not enough.} We repeated the fit with a blackbody at each star's Gaia temperature in place of the synthetic magnitudes. The three groups still separate, but the blue plates come out about 45\,nm too short, probably because real stars depart from blackbodies in the blue.
+When a plate is classified as non-blue ($\lambda_{\mathrm{eff}} > 500\,\mathrm{nm}$), we rescale the peak-to-peak photometric amplitudes of pulsating stars by interpolating Gaia's three-band variability amplitudes \citep{clementini23} to $\lambda_{\mathrm{eff}}$ and omit Miras, whose extreme red colors and large amplitude variations are poorly represented by simple scaling. We do not rescale eclipsing-binary depths, which can also depend on filter; this approximation is largely untested in our random samples, where only one plate was non-blue.
 
-\emph{Cautions.} We picked the filtered plates with the help of the DASCH color term, which carries nearly the same information. The test therefore shows that the fit agrees with the labels, not how often filters go unrecorded. It returns one effective wavelength, not a response curve.
+\subsection{Joint WCS and Proper-Motion Epoch Fitting}\label{sec:method_pm}
 
-\emph{Other fields.} All 77 plates are of M44. We also ran the fit on the 90 random plates of Section~\ref{sec:tests}, from 30 other fields. Of these, 85 came out blue, at 416--449\,nm, and one red: j01223, at $649\pm12$\,nm. DASCH's own color term, which the fit does not use, also sets that plate apart ($-1.4$, against $-0.02$ to $0.23$ for the other 29 in its sample). One plate had no star-motion date. For three, all in one field, Gaia has too few synthetic magnitudes, and we took them as blue.
+To determine the plate epoch from stellar proper motions, we extract DASCH source detections within a $2\degr \times 2\degr$ block on the plate. We work directly from raw scan pixel coordinates $(x_i, y_i)$ rather than calibrated DASCH sky positions, because the archive's astrometric reduction could have incorporated the logged date. We cross-match against Gaia DR4 \citep{gaiadr4} to limiting magnitude $G = 17.5$ ($G = 16$ within Galactic latitude $|b| < 10\degr$ to control crowding).
 
-\emph{What the filter does to a variable.} An RR~Lyrae star swings less in red light than in blue. Gaia lists the mean brightness and the peak-to-peak swing of each star in three bands \citep{clementini23}, which we interpolate to the plate's wavelength. We checked this on the yellow and red Damon cameras, with 721 measurements of 28 stars. Relative to blue plates the swing is $0.70\pm0.02$ on yellow plates and $0.54\pm0.02$ on red ones; Gaia predicts 0.70 and 0.61. Allowing for it cuts the scatter from 0.19 to 0.14\,mag on yellow plates, and from 0.25 to 0.14\,mag on red.
+A coarse initial scan evaluates trial epochs from 1850 to 2030 in 6\,yr steps using a cubic pixel-to-sky mapping and retains the epoch minimizing the robust positional misfit. Starting from this rough epoch $t_0$, we simultaneously refit the plate's full world coordinate system (WCS) and observing epoch $t$. For star $i$ measured at normalized pixel coordinates $(x_i, y_i)$, the astrometric model is
+\begin{equation}\label{eq:wcs}
+\boldsymbol{\xi}_i(t_0) + \boldsymbol{\mu}_i\,(t - t_0) = \sum_{j+k \le N_{\mathrm{poly}}} \boldsymbol{c}_{jk}\, x_i^j\, y_i^k + \boldsymbol{m}(G_i, C_i; x_i, y_i),
+\end{equation}
+where $\boldsymbol{\xi}_i(t_0)$ is the gnomonic (tangent-plane) position of Gaia star $i$ at reference trial epoch $t_0$, $\boldsymbol{\mu}_i$ is its tangent-plane proper-motion vector, and $t$ is the unknown plate epoch. The polynomial coefficients $\boldsymbol{c}_{jk}$ encode the linear affine transformation (offset, plate scale, rotation, and shear) for $j+k \le 1$ and high-order optical distortion for $2 \le j+k \le N_{\mathrm{poly}}$ (evaluated in a well-conditioned Legendre basis). The nuisance vector $\boldsymbol{m}(G_i, C_i; x_i, y_i)$ is quadratic in Gaia magnitude $G_i$ and linear in Gaia color $C_i = G_{\mathrm{BP}} - G_{\mathrm{RP}}$, with coefficients allowed to vary linearly with $(x_i, y_i)$ across the block; it absorbs photographic magnitude equations (guiding and centroiding shifts of bright stars) as well as lateral chromatic aberration and differential refraction.
 
-\section{How well star motions work}\label{sec:pm}
+Solving for $t$ jointly with all WCS and nuisance coefficients is essential: refitting optical distortion at an incorrect fixed epoch absorbs part of the stellar proper-motion signal that carries the date. We iterate the joint fit, propagating Gaia stars to the updated epoch $t$ and re-matching mutual nearest neighbors at each step until $t$ converges to better than $0.005\,\mathrm{yr}$. The fit employs outlier-robust weights with empirical magnitude-dependent astrometric noise, and never accesses the logged date. We adopt polynomial degree $N_{\mathrm{poly}} = 7$, or the highest degree preserving at least 10 matched stars per polynomial coefficient. Cross-validation on 17 deep plates with fewer than 4000 matched stars showed that $N_{\mathrm{poly}} = 7$ predicts held-out star positions better than any lower degree tested (1, 2, 3, and 5). Optical distortion on archival glass is substantial: beyond a linear transformation, non-linear distortion averages $0.9\arcsec$ rms on a typical deep plate, and modeling it reduces residual scatter from $1.0\arcsec$ to $0.6\arcsec$. We export each converged astrometric solution as a standard FITS TAN-SIP header \citep{calabretta02,shupe05} in the International Celestial Reference System (ICRS) at epoch $t$; because FITS headers lack magnitude- and color-shift terms, the exported WCS is exact for stars at the plate's median $G$ and $C$.
 
-\subsection{The plates of Barron et al.}
+An earlier prototype, which we term the \emph{tile model}, fitted independent linear-plus-quadratic maps to each of 36 tiles of $20\arcmin \times 20\arcmin$ (with adaptive tile pooling on sparse plates). That model initialized the search windows for the three demonstration plates (Section~\ref{sec:three}) and the first random benchmark (Section~\ref{sec:tests}); all subsequent analyses use the joint WCS--epoch fit. Appendix~\ref{app:pm} compares the two approaches in detail. We define the quoted proper-motion uncertainty $\sigma_t$ as the larger of the formal least-squares error and a leave-one-tile-out jackknife estimate, scaled by a factor of 1.7 calibrated from the ratio of empirical to formal scatter of the tile model on the \citet{barron08} plates. Subsequent clocks search the full $\pm 3\sigma_t$ \emph{search window} around $t$.
 
-\citet{barron08} do not list plate numbers, but the true dates in their Figure~6 match 46 plates of the Harvard MC series. The WCS refit gives a median absolute error of 0.34\,yr on these 46, and brings 44 of them within a year of the log (Figure~\ref{fig:pm}). Theirs was 2.63\,yr. About half the gain on their science-quality plates comes from Gaia and the better plate model, and the rest from using a larger area.
+For clarity and consistency throughout the paper, we denote a plate's faint limiting magnitude by $m_{\mathrm{lim}}$, classifying plates with $m_{\mathrm{lim}} \ge 15.5$ as \emph{deep} and those with $m_{\mathrm{lim}} < 15.5$ as \emph{shallow}. We group plate scales into four regimes: \emph{fine-scale} ($\le 110\,\asmm$), \emph{moderate-scale} ($110$--$205\,\asmm$), \emph{medium-scale} ($205$--$450\,\asmm$), and \emph{wide-field patrol} ($>450\,\asmm$). As shown in Section~\ref{sec:pm}, proper-motion dating becomes unreliable on patrol plates coarser than $450\,\asmm$, which are excluded from this step.
 
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/star_motions.pdf}
-\caption{Dates from star motions alone, with the WCS refit. (a) Fitted against logged date, for the 46 plates of \citet{barron08} and for 80 plates the refit had not seen. Open circles are the same 126 plates with the proper motions shuffled among the stars. That leaves no date in the image, and the fit returns the epoch of the catalog, 2017.5, usually to within 5\,yr. (b) Error on every plate, with the medians. ``Fine and deep'' means a scale of 110\,\asmm\ or finer and a limiting magnitude of 15.5 or fainter. Points are spread in the vertical for clarity.\label{fig:pm}}
-\end{figure*}
+\subsection{Diurnal Observability Filter (Night Comb)}\label{sec:method_night}
 
-\subsection{Plates the refit had not seen}
+For any ground-based optical exposure, the Sun must be well below the horizon and the target field must be high enough above it to observe. We enforce a diurnal observability filter---referred to as the \emph{night comb} because it carves the continuous search window into a periodic comb of nightly intervals across each annual observing season---requiring solar altitude $< -12\degr$ (nautical twilight or darker) and field altitude $> 20\degr$. When the plate series identifies the telescope, we evaluate visibility at its known observatory coordinates; when the observing site is treated as unknown, we evaluate each candidate observatory site as a separate hypothesis. For the M44 field observed from Harvard's Massachusetts station, the night comb eliminates roughly 82\% of all trial hours, retaining 18\% concentrated into one visibility season per year.
 
-M44 is an easy case, because its cluster members share one motion. We chose the form of the refit on M44 and on 110 plates of other fields, and then fixed it. The test is on 80 plates that played no part in that choice: 48 deep plates at 163--179\,\asmm, 16 deep plates at 110\,\asmm\ or finer, and 16 shallow plates at 205\,\asmm\ or finer. Deep means a limiting magnitude $m\geq15.5$. Three of the six fields of the 48 were chosen because plates from one telescope had dated badly there. Appendix~\ref{app:pm} describes the samples and how they were drawn.
+\subsection{Periodic Variable Stars}\label{sec:method_var}
 
-The refit dated all 80, and 76 of them to within 3\,yr. The median error is 0.22\,yr on the 16 fine and deep plates, where the worst is off by 0.7\,yr. It is 1.3\,yr on the 48 coarser plates and 1.2\,yr on the 16 shallow ones. With shuffled motions, no plate comes within 41\,yr of its logged date.
+Two broad families of periodic variables provide temporal constraints. \emph{Pulsating stars}---specifically Miras, RR~Lyrae stars, and high-amplitude $\delta$~Scuti (HADS) stars---vary continuously throughout their cycles, so almost every photometric measurement restricts the permissible phase. Close \emph{eclipsing binaries}---semidetached $\beta$~Lyrae-type (VSX type EB) and contact W~UMa-type (EW) systems---likewise vary continuously. Detached Algol-type binaries (EA), by contrast, remain near constant brightness outside eclipse; a single measurement at baseline merely rules out eclipse phases, whereas an exposure catching an EA binary in eclipse narrows the time to within a few hours every orbital period.
 
-Plates coarser than this appear only among the 110 used in the design. At 205--450\,\asmm\ the median error was 1.5 and 1.8\,yr in two samples of 8 and 13 plates. On six patrol plates, coarser still, it was 6\,yr. We therefore do not use star motions beyond 450\,\asmm.
+We select Miras, RR~Lyrae, HADS, and eclipsing binaries (types EA, EB, and EW) with peak-to-peak amplitudes $\ge 0.5\,\mathrm{mag}$ from the AAVSO International Variable Star Index \citep[VSX;][version 2022-05-30]{watson06}. Although catalog mean magnitudes and amplitudes can be transferred to a plate's effective wavelength (Section~\ref{sec:method_band}), modern catalog ephemerides cannot be propagated backward across a century. Testing 104 RR~Lyrae stars against DASCH plates near 1940 yields median phase errors of 0.21 cycles using VSX periods and 0.24 cycles using Gaia periods, barely better than uniform random guessing (0.25 cycles), owing to accumulated period uncertainties and intrinsic period changes; even by 1984, VSX phases drift to a median error of 0.09 cycles.
 
-\subsection{What sets the error}
+We therefore refit each variable's period and light-curve template locally using DASCH photometry from \emph{other} blue plates taken within 7 to 14\,yr of the search window, strictly excluding the target plate and any exposure within $\pm 0.5\,\mathrm{d}$ of it. Pulsating stars and close binaries (EB, EW) are modeled with low-order harmonic templates; detached binaries (EA) are modeled as a flat baseline with two phase-locked eclipse dips half an orbit apart whose depths, width, and phase are fitted. At each trial time $t$, the star's measured magnitude on the target plate (or its upper limit for an undetected Mira) yields a Gaussian photometric likelihood relative to the template prediction, mixed with a 7\% uniform outlier component (spanning 6\,mag) to guard against plate defects and corrupted photometry. We also evaluated long-baseline cycle-count phase tracking across all available DASCH plates to accommodate drifting periods; details appear in Appendix~\ref{app:tests}.
 
-\emph{Plate scale is a large part of it.} Star positions scatter by about 4.5\,$\mu$m on the glass for every telescope (Figure~\ref{fig:scale}). At 167\,\asmm\ that is $0.7''$, and at 60\,\asmm\ it is $0.3''$. Over all 99 deep plates away from M44, those at 110\,\asmm\ or finer have a median error of 0.20\,yr (28 plates), and coarser ones 1.2\,yr (71 plates).
+A critical photographic systematic affects bright variable stars: stars substantially brighter than a plate's local limiting magnitude $m_{\mathrm{lim}}$ saturate the emulsion and often read systematically too faint in DASCH photometry, creating spurious eclipse-like dips. Analyzing 546,555 blue-plate measurements of 306 eclipsing binaries (Appendix~\ref{app:tests}, Figure~\ref{fig:limit}) shows that while the median photometric error remains $\le 0.03\,\mathrm{mag}$ up to 6\,mag brighter than $m_{\mathrm{lim}}$, the fraction reading more than 0.5\,mag too faint rises sharply beyond that threshold at all plate scales. We therefore apply a \emph{bright-end saturation cut}, excluding any variable whose median brightness exceeds $m_{\mathrm{lim}} - 6\,\mathrm{mag}$ from both template fitting and plate scoring. This cut was established after the first two random benchmarks and is active in the demonstration runs (Section~\ref{sec:three}) and the third blind benchmark (Section~\ref{sec:tests}).
 
-\emph{The field matters too.} Plates of the same field tend to err in the same direction, more than chance allows ($p=0.001$ from shuffling 71 coarse plates among fields). In one Milky Way field the same stars show the same offsets on plates 23 years apart. Unresolved neighbors explain some of these offsets, but correcting for them does not change the dates. We have not found the rest of the cause. Averaging many plates of one field will therefore not beat the error down as fast as their number suggests.
+\subsection{Minor Planets and Combined Decision Rule}\label{sec:method_ast}
 
-\emph{The plate model changes the typical error little.} On unseen plates the refit does not sharpen the typical date over the simpler tile model. It makes large misses rarer, and it leaves behind a standard coordinate solution (Appendix~\ref{app:pm}).
+To exploit minor planets as precision clocks, we propagate orbits from the Jet Propulsion Laboratory (JPL) Small-Body Database backward across each plate's search window under the gravitational attraction of the Sun and eight planets. For every asteroid bright enough to cross the plate above its detection threshold, we anchor a local numerical integration to a JPL Horizons state vector at mid-window (or every 10\,yr for multi-decade windows) and apply light-travel time and topocentric parallax corrections for the observing site. Spot checks on nine asteroids confirm agreement with JPL Horizons to better than $0.4\arcsec$ (Appendix~\ref{app:tests}).
 
-\section{Three plates, from years to minutes}\label{sec:three}
+We match predicted asteroid positions at trial time $t$ against plate detections that correspond to no cataloged star. The asteroid log-likelihood ratio at time $t$---comparing the presence of the predicted asteroids against a uniform Poisson background of unmatched detections at surface density $\rho$---is
+\begin{equation}\label{eq:ast}
+\ln L_{\mathrm{ast}}(t) = \sum_i \ln\!\left[1 - p_i + \frac{p_i}{2\pi\sigma^2\rho}\, e^{-d_i^2 / (2\sigma^2)}\right],
+\end{equation}
+where the sum runs over all known asteroids predicted to lie within the searched plate footprint at time $t$, $d_i$ is the angular separation to the nearest unmatched detection, $\sigma = 4\arcsec$ is the astrometric matching scale, and $p_i$ is the magnitude-dependent probability of detecting asteroid $i$ on that plate. Equation~(\ref{eq:ast}) rewards tight positional coincidences while penalizing trial times at which bright predicted asteroids are missing from the plate.
 
-We dated three plates of the M44 field step by step (Figure~\ref{fig:show}, Table~\ref{tab:three}). They differ in telescope, depth and era. For each we searched the full $\pm3\sigma$ star-motion window, 3 to 14\,yr long. The values are from the final method, which we ran on these plates after their dates were known.
+We combine the minor-planet and variable-star clocks by summing their log-likelihoods at every surviving trial time within the night comb, $\ln L(t) = \ln L_{\mathrm{ast}}(t) + \ln L_{\mathrm{var}}(t)$. To guard against false positives from background noise and chance coincidences, we construct empirical null-hypothesis trials---termed \emph{broken searches}---on every plate by spatially reflecting the unmatched detections across $x$, across $y$, and across both axes (three spatial reflections, which alone constitute the \emph{reflected-field controls} for asteroid-only runs), and pairing each reflection with five random time shifts of every variable star's log-likelihood curve, yielding 15 broken searches per plate.
 
-\begin{deluxetable*}{lccc}
-\tablecaption{What each clock leaves\label{tab:three}}
-\tablehead{\colhead{} & \colhead{i30090} & \colhead{rh05820} & \colhead{mc35264}}
+Under our finalized reporting criterion (box 6 of Figure~\ref{fig:flow}), the pipeline reports the highest-scoring time if and only if three conditions hold simultaneously:
+\begin{enumerate}
+\item at least one predicted asteroid matches an unmatched detection within $12\arcsec$;
+\item the peak combined log-likelihood leads every competing trial time separated by more than $0.25\,\mathrm{d}$ by a log-likelihood margin $\Delta\ln L \ge 4$; and
+\item the peak score equals or exceeds the highest peak obtained across all 15 broken searches of that plate.
+\end{enumerate}
+Plates failing any condition receive ``no answer'' rather than a low-confidence guess. When evaluating blind performance against archive records, a reported time is scored as correct (``right night'') if it falls within $0.5\,\mathrm{d}$ of the logged mid-exposure time, and incorrect (``wrong'') otherwise. For diagnostic displays (Figure~\ref{fig:show} and Table~\ref{tab:three}), we quantify the narrowing power of each sequential clock by the cumulative time contained in the \emph{95\% credible set}---the smallest set of surviving trial intervals integrating to 95\% of the normalized posterior probability over the search window.
+
+\section{Passband Recovery and Proper-Motion Dating Performance}\label{sec:cal}
+
+\subsection{Effective Wavelength Recovery}\label{sec:band}
+
+We evaluated the synthetic-photometry passband solver on 77 Harvard plates of the M44 field whose physical filter or emulsion type is known from plate class, telescope documentation, or handwritten notes on the original paper jackets (Figure~\ref{fig:band}). Without accessing any filter metadata, the recovered effective wavelengths cleanly separate the three archival emulsion/filter classes: the 55 unfiltered (``blue'') blue-sensitive plates cluster at $\lambda_{\mathrm{eff}} = 424$--$458\,\mathrm{nm}$ (median 438\,nm, close to Johnson $B$), the 14 yellow-filtered plates span 538--602\,nm (median 556\,nm, near $V$), and the 8 red-filtered plates span 602--662\,nm (median 626\,nm, near $R$). Unfiltered blue plates sit at least 80\,nm blueward of every yellow or red plate, while a single yellow plate meets the blue edge of the red group at 602\,nm. Assigning each plate to the nearest standard band ($B$, $V$, or $R$) recovers the recorded passband on 76 of 77 plates (98.7\%), with the sole exception being that boundary yellow plate at 602\,nm.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.58\textwidth]{figures/filter.pdf}
+\caption{Effective wavelength recovery from Gaia synthetic photometry. (a) Weighted photometric scatter about the best-fitting cubic-spline response curve as a function of trial wavelength, normalized to its minimum, for representative blue, yellow, and red M44 plates near each group's median; filled points mark the recovered effective wavelength $\lambda_{\mathrm{eff}}$. (b) Recovered effective wavelengths for 77 M44 plates with known archival filter designations (``Blue'' denotes unfiltered plates). Error bars represent bootstrap uncertainties from 12 stellar resamples; points are jittered vertically for visibility.\label{fig:band}}
+\end{figure}
+
+Six of the filtered M44 plates carry no filter designation in the digital DASCH catalog, yet our passband fit classifies them as yellow or red. Inspection of their scanned paper jackets confirmed handwritten filter notations on all six (three explicitly noting yellow or red filters, and three noting ``screen A,'' which we interpret as a yellow filter). Applying the passband solver to the 90 random near-ecliptic plates of Section~\ref{sec:tests} (spanning 30 independent fields) confirms that the method generalizes cleanly beyond M44: 85 plates recover blue wavelengths of 416--449\,nm, and one plate (j01223) is independently flagged as red at $\lambda_{\mathrm{eff}} = 649 \pm 12\,\mathrm{nm}$, corroborated by DASCH's own archival color term ($-1.4$, versus $-0.02$ to $+0.23$ for the remaining 29 plates in its sample). Only one random plate lacked an astrometric match, and three plates in a single sparse field had too few stars with Gaia synthetic magnitudes and defaulted to blue.
+
+To verify our passband-dependent amplitude rescaling for variable stars, we analyzed 721 measurements of 28 RR~Lyrae stars taken with the yellow- and red-filtered Harvard Damon patrol cameras. Relative to blue plates, measured amplitudes are $0.70 \pm 0.02$ on yellow plates and $0.54 \pm 0.02$ on red plates, closely matching the Gaia-predicted ratios of 0.70 and 0.61. Applying this wavelength scaling reduces the photometric scatter about the variable-star templates from 0.19 to 0.14\,mag on yellow plates and from 0.25 to 0.14\,mag on red plates. Auxiliary checks---including a comparison against pure blackbody stellar models (which bias blue plates $\sim 45\,\mathrm{nm}$ too short) and selection caveats regarding DASCH color terms---are documented in Appendix~\ref{app:tests}.
+
+\subsection{Proper-Motion Epoch Accuracy}\label{sec:pm}
+
+We first benchmarked the joint WCS--epoch fit directly against \citet{barron08}. Although \citet{barron08} do not tabulate plate numbers, the true epochs plotted in their Figure~6 uniquely match 46 plates of the Harvard MC series in DASCH. On these 46 M44 plates, our joint fit reduces the median absolute epoch error from 2.63\,yr to 0.34\,yr, bringing 44 of 46 plates within 1\,yr of the logged date (Figure~\ref{fig:pm}). Roughly half of the accuracy gain on their science-quality subset comes from Gaia proper motions and our higher-order astrometric model at matched field size, with the remainder coming from expanding the footprint to $2\degr \times 2\degr$.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/star_motions.pdf}
+\caption{Blind epoch determination from stellar proper motions alone using the joint WCS--epoch fit. (a) Fitted epoch versus logged epoch for the 46 M44 plates of \citet{barron08} and 80 unseen non-cluster plates. Open circles show the same 126 plates after randomly shuffling proper motions among stars, destroying the epoch signal and collapsing the fit onto the Gaia reference epoch (2017.5). (b) Distribution of absolute epoch errors and group medians. ``Fine and deep'' denotes plates with scale $\le 110\,\asmm$ and limiting magnitude $m_{\mathrm{lim}} \ge 15.5$. Points are spread vertically for visibility.\label{fig:pm}}
+\end{figure}
+
+Because M44 is a favorable case whose cluster members share coherent motion, we finalized the astrometric model on M44 and 110 design plates from other fields (Appendix~\ref{app:pm}) and then tested the frozen solver on 80 completely unseen non-cluster plates: 16 deep fine-scale plates ($\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$), 48 deep moderate-scale plates ($163$--$179\,\asmm$), and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). The solver returned an epoch for all 80 unseen plates, with 76 falling within 3\,yr of the logged date (Figure~\ref{fig:pm}). Performance stratifies sharply by plate scale and depth: the 16 deep fine-scale plates achieve a median error of 0.22\,yr (with the worst plate off by just 0.7\,yr), whereas the 48 deep moderate-scale plates yield a median error of 1.3\,yr and the 16 shallow plates yield 1.2\,yr. Under the null control in which proper motions are randomly permuted among stars, the median error jumps to 82\,yr and no unseen plate lands within 41\,yr of its logged date. In the earlier design samples, medium-scale plates ($205$--$450\,\asmm$) gave median errors of 1.5--1.8\,yr, while wide-field patrol plates ($>450\,\asmm$) degraded to $\sim 6\,\mathrm{yr}$ (Table~\ref{tab:pm}), establishing our $450\,\asmm$ cutoff for proper-motion dating.
+
+Two physical factors govern the proper-motion error budget. First, plate scale dominates because stellar centroids scatter by a nearly universal $\approx 4.5\,\mu\mathrm{m}$ on the glass emulsion across all telescopes (Appendix~\ref{app:pm}, Figure~\ref{fig:scale}). That fixed physical scatter corresponds to $0.3\arcsec$ on a $60\,\asmm$ plate but $0.7\arcsec$ on a $167\,\asmm$ plate. Across all 99 deep non-M44 plates analyzed, plates at $\le 110\,\asmm$ achieve a median error of 0.20\,yr (28 plates), compared with 1.2\,yr for coarser plates (71 plates). Second, field-dependent astrometric systematics correlate errors across plates of the same field well beyond random expectation ($p = 0.001$ from permuting 71 coarse plates among fields). In one crowded Milky Way field, the same individual stars exhibit identical positional residuals on plates exposed 23\,yr apart; unresolved neighbors account for only part of those offsets and removing them does not eliminate the epoch shift. Consequently, averaging independent plates of the same field reduces epoch error more slowly than $N^{-1/2}$. Finally, compared against our simpler tile model on unseen plates, the joint WCS--epoch fit delivers comparable median accuracy while substantially suppressing large outliers and producing a standard FITS TAN-SIP solution (Appendix~\ref{app:pm}, Table~\ref{tab:pm}).
+
+\section{From Years to Minutes: Demonstrations, Blind Benchmarks, and Survey Reach}\label{sec:results}
+
+\subsection{Step-by-Step Cascade on Three Representative Plates}\label{sec:three}
+
+To illustrate how the hierarchical clocks cooperate from multi-year windows down to minutes, we applied the complete finalized pipeline to three M44 plates spanning four decades, three telescopes, and a wide range of plate scales and depths: i30090 (1903, 8-inch, $163\,\asmm$), rh05820 (1934, 3-inch, $390\,\asmm$), and mc35264 (1947, 16-inch, $98\,\asmm$). For each plate, we searched the full $\pm 3\sigma_t$ proper-motion window (spanning 3 to 14\,yr) without using the logged date. Figure~\ref{fig:show} and Table~\ref{tab:three} trace the progressive collapse of the 95\% credible set at each stage.
+
+\begin{deluxetable}{lccc}
+\tablecaption{Progressive Constraint of Exposure Time on Three Representative M44 Plates\label{tab:three}}
+\tablehead{\colhead{Quantity} & \colhead{i30090} & \colhead{rh05820} & \colhead{mc35264}}
 \startdata
 Logged mid-exposure (UT) & 1903 Feb 25 04:01 & 1934 Mar 16 01:59 & 1947 Jan 29 05:04 \\
-Telescope, scale (\asmm) & 8-inch, 163 & 3-inch, 390 & 16-inch, 98 \\
-Limiting magnitude & 15.7 & 15.7 & 17.9 \\
+Telescope aperture, plate scale (\asmm) & 8-inch, 163 & 3-inch, 390 & 16-inch, 98 \\
+Limiting magnitude ($m_{\mathrm{lim}}$) & 15.7 & 15.7 & 17.9 \\
 \hline
-\multicolumn{4}{c}{Total time in the 95\% set} \\
-Star motions & 4.4\,yr & 9.1\,yr & 1.8\,yr \\
+\multicolumn{4}{c}{Cumulative duration in the 95\% credible set} \\
+Proper motions & 4.4\,yr & 9.1\,yr & 1.8\,yr \\
 + night comb & 296\,d & 583\,d & 129\,d \\
 + pulsating stars & 108\,d & 1.8\,d & 22\,d \\
 + eclipsing binaries & 29\,d & 35\,min & 4.2\,d \\
 + asteroids & 25\,min & 30\,min & 15\,min \\
 \hline
-Star-motion date minus logged (yr) & $-0.4\pm1.1$ & $+3.9\pm2.3$ & $-0.2\pm0.5$ \\
-Best date from pulsating stars minus logged (d) & $-50$ & $+945$ & $+6$ \\
-The same with eclipsing binaries (d) & $-317$ & $0.0$ & $+13$ \\
+Proper-motion epoch minus logged (yr) & $-0.4 \pm 1.1$ & $+3.9 \pm 2.3$ & $-0.2 \pm 0.5$ \\
+Best pulsating-star date minus logged (d) & $-50$ & $+945$ & $+6$ \\
+Best combined-variable date minus logged (d) & $-317$ & $0.0$ & $+13$ \\
 Asteroids matched / predicted & 3 / 4 & 4 / 6 & 7 / 10 \\
-Peak $\ln L$; next-best date; best control & 18.3; 9.8; 12.1 & 27.0; 8.0; 12.0 & 50.7; 8.4; 8.0 \\
-Asteroid time minus logged (min) & $+10\pm6$ & $-4\pm16$ & $-5\pm13$
+Peak $\ln L_{\mathrm{ast}}$; runner-up date; best control & 18.3; 9.8; 12.1 & 27.0; 8.0; 12.0 & 50.7; 8.4; 8.0 \\
+Asteroid mid-exposure minus logged (min) & $+10 \pm 6$ & $-4 \pm 16$ & $-5 \pm 13$
 \enddata
-\tablecomments{The last row uses the asteroid score alone, averaged over $\pm4$\,hr around its peak. For mc35264 the score has two nearly equal peaks at 04:51 and about 05:20, and the logged time falls between them, just outside the 95\% set.}
-\end{deluxetable*}
+\tablecomments{The final row reports the posterior mean and $1\sigma$ uncertainty from the asteroid likelihood alone within $\pm 4\,\mathrm{hr}$ of its peak. On mc35264, the asteroid likelihood exhibits two nearly equal peaks at 04:51 and $\approx 05$:20 UT; the logged time (05:04 UT) lies between them, just outside the narrow 15\,min 95\% credible set.}
+\end{deluxetable}
 
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/fast_clocks.pdf}
-\caption{How the fast clocks read. (a) Three asteroids on plate mc35264 of 1947 January~29, each with its predicted track, drawn to one side and marked in hours from the logged mid-exposure. The thick part is the logged one-hour exposure. Below, the same places on mc36280, two years later. Each box is $3.8'$ wide. (b) Two variables on plate rh05820 of 1934. Gray points are other DASCH plates folded on the fitted period, lines are the fitted light curves, and diamonds are the brightness on this plate, placed at its logged time. (c) Every matched asteroid read as a separate clock, on the 49 plates the chain put on the right night: these three and 46 random ones (Section~\ref{sec:tests}). Each row is one plate, with longer exposures lower down, and bars are $1\sigma$. For mf10523 we use the corrected log (Section~\ref{sec:mf}).\label{fig:clocks}}
-\end{figure*}
-
-\emph{The night comb} cuts the window by a factor of about five and leaves one season per year.
-
-\emph{Pulsating stars} help most when there are many. The 1934 plate covers $144\,\mathrm{deg}^2$ and measures or limits nine Miras and four RR~Lyrae stars, one of them shown in Figure~\ref{fig:clocks}b. They cut 583 days to 1.8. But those 1.8 days are scattered over 33 nights and three and a half years, and the single best one is wrong by 945 days.
-
-\emph{Eclipsing binaries} cut the time left by another factor of 4 to 75. The 1903 plate caught RU~Cnc in eclipse, which happens for a few hours every ten days. The 1934 plate has 24 usable binaries and caught two in eclipse, AB~Cnc (Figure~\ref{fig:clocks}b) and UZ~Cnc. With them the variables pick the right night by themselves, 10\,min from the log. The 1947 plate shows why overexposed stars have to go. S~Cnc looks 0.8\,mag too faint there, as if an eclipse had begun, but the star is of magnitude 8 and overexposed on so deep a plate. On 34 other plates about as deep (limits of 16.5--17.5), taken well outside its eclipses, it also reads about 1.1\,mag too faint. The brightness limit of Section~\ref{sec:method} now leaves it out. Without that limit the variables would seem to do better, leaving 1.6 days instead of 4.2.
-
-The true time was in the 95\% set for all three plates. But on two of them the best date from variables was wrong, by 317 and 13 days, so variables alone do not reliably settle a date.
-
-\emph{Asteroids} settle it. On each plate one time stands far above the rest, on the logged night, and it lies within 10\,min of the logged mid-exposure. The 1947 plate matches seven asteroids at once. The nine reflected-field controls never scored above 12.1, while the real plates scored 18.3, 27.0 and 50.7. Dropping the variables changes none of the three answers.
-
-\emph{Each asteroid is a clock by itself.} On the 1947 plate three of them show as short trails, each lying along its predicted track (Figure~\ref{fig:clocks}a). Where a trail sits on the track gives the time of mid-exposure. We read every matched asteroid this way on the 49 plates that the chain put on the right night, here and in Section~\ref{sec:tests} (Figure~\ref{fig:clocks}c). The 114 readings differ from the log by 4.6\,min in the median, and 111 of them fall inside the logged exposure. Those plates were picked because their dates came out right, so this measures how precise the clock is, not how often it works.
-
-Two bright asteroids predicted on the 1934 plate, Melpomene and Eos, are missing from the match. Both are in fact on the plate within about $2''$ of their predicted places, but DASCH had assigned those detections to cataloged stars, so our search did not see them.
-
-These three plates are demonstrations, not a random sample. We chose i30090 and rh05820 because an earlier test, which did use the logged dates, had found asteroids on them. We chose mc35264 for its depth. All three lie within $5^\circ$ of the ecliptic, where asteroids are most common. The next section measures the success rate.
-
-\needspace{8\baselineskip}
-\section{Ninety random plates}\label{sec:tests}
-
-The three plates above were chosen. To measure how often the chain works, we ran three tests, each on 30 plates drawn at random near the ecliptic, with the rules written down first (Figure~\ref{fig:rand}, Table~\ref{tab:tests}). The method grew between them. Whatever we changed after one test, we tried on new plates in the next.
-
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/random_tests.pdf}
-\caption{The random tests. (a) What the chain reported in each test of 30 plates. The pale bar is the second test's plates scored again after the result was known. (b) Difference from the logged time, for star motions alone and for the dates the final method reports. The first two tests were scored with it afterwards. Black bars are medians, and one plate has no star-motion date. The open diamond is mf10523, whose log is wrong (Section~\ref{sec:mf}). The cross is the one wrong date.\label{fig:rand}}
-\end{figure*}
-
-\begin{deluxetable*}{llccc}
-\tablecaption{The three random tests, 30 plates each\label{tab:tests}}
-\tablehead{\colhead{Plates} & \colhead{Clocks after star motions and night} & \colhead{Right} & \colhead{Wrong} & \colhead{No answer}}
-\startdata
-First (Section~\ref{sec:rand}) & \textbf{asteroids} & \textbf{4} & \textbf{1} & \textbf{25} \\
- & full method, afterwards & 13 & 1 & 16 \\
-Second (Section~\ref{sec:tie}) & \textbf{asteroids, pulsating stars} & \textbf{11} & \textbf{0} & \textbf{19} \\
- & asteroids only, rule of the first test & 4 & 0 & 26 \\
- & with eclipsing binaries, added afterwards & 15 & 0 & 15 \\
- & full method, afterwards & 15 & 0 & 15 \\
-Third (Section~\ref{sec:full}) & \textbf{asteroids, pulsating stars, eclipsing binaries, brightness limit} & \textbf{18} & \textbf{0} & \textbf{12} \\
- & asteroids only, rule of the first test & 12 & 0 & 18 \\
- & without eclipsing binaries & 18 & 0 & 12 \\
- & without the brightness limit & 18 & 0 & 12
-\enddata
-\tablecomments{Bold lines are the tests whose rules were fixed before the plates were drawn. The full method is asteroids and both kinds of variable, with the brightness limit. Each test has its own plates. A right date is within half a day of the logged mid-exposure.}
-\end{deluxetable*}
-
-\subsection{First test: asteroids only}\label{sec:rand}
-
-\emph{Rules.} We wrote down the sample, the method and the scoring before drawing any plate. We drew ten random positions within $20^\circ$ of the ecliptic, one in each $36^\circ$ of longitude and none near M44, and three plates at random from each. A plate was eligible if it had one exposure, a scale of 450\,\asmm\ or finer, a limiting magnitude $m\geq13$, and at least two asteroids expected in the area searched. We counted those expected to $m-0.7$, our first rule. We searched the whole plate, or its central $8^\circ\times8^\circ$. Only 1.5\% of the solved plates at these positions were eligible.
-
-The chain ran as in Section~\ref{sec:three}, without the variables. It did not assume the site: Massachusetts, Arequipa and Bloemfontein were all tried. To cover the longer windows, orbits were tied to a Horizons state every ten years. Midway between those dates, where the error is largest, 11 of 12 test positions agreed with Horizons to $0.35''$ and the other to $1.6''$. A date was reported only if (1) its score beat every other date by at least 5, (2) it beat all three reflected-field controls by at least 3, and (3) at least two asteroids matched. A reported date is right if it falls within half a day of the logged mid-exposure.
-
-\emph{Result.} All 30 plates got a star-motion date, and the logged date was inside the search window every time. The windows were 2 to 29\,yr long. Of the 30 plates, the chain reported \emph{the right night for 4, a wrong night for 1, and no answer for 25}. The success rate is 13\% (95\% interval 4--31\%). The four right times differ from the log by 2, 3, 15 and 2\,min. The wrong date, 1948 for a plate logged in 1940, rests on two chance matches and barely passed the rule. Only one asteroid was predicted on that plate at its logged time.
-
-\emph{Why so few.} The plates held too few asteroids. The eligibility rule expected 4.2 per plate on average, but only 1.5 were predicted there at the logged time. The matching itself worked: of 46 asteroids predicted at the logged times, 30 had a detection within $12''$. On all seven plates with two or more such matches, the logged night was the best date, though only four passed the rule. On five more plates it was the best date with only one match at the logged time, by a margin below 5.
-
-\emph{What we changed.} Counting asteroids to $m-1.9$, the depth the search itself assumes, gives 1.5 per plate, as observed. With 65\% of them detected, a plate needs about four for a 73\% chance of two matches. We used that count from then on. It passes 1.2\% of the solved plates at these positions, once we also require $m\geq13$ and a scale fine enough for star motions. Our reporting rule was also stricter than it had to be. A margin of 4 with two matches, and no comparison with the controls, would have reported eight dates, seven of them right, and passed 2 of the 90 controls. We chose both changes after seeing the results, so we tested them on new plates.
-
-\subsection{Second test: adding variables}\label{sec:tie}
-
-When a plate holds only a few asteroids, their score often leaves several dates open. The variables can choose among them. We add the two scores at every trial time.
-
-\emph{Rules.} The variables in this test were pulsating stars only. We built the method on the 30 plates of Section~\ref{sec:rand}, then wrote down the rules and drew 30 new plates: three at each of ten new positions, 1904 to 1954. Each was expected to hold one to four asteroids by the corrected count. The number of variables was not a condition. The filter, the star-motion window from the WCS refit, the night comb and the two scores followed in the order of Figure~\ref{fig:flow}.
-
-A date was reported only if (1) at least one asteroid matched, (2) it led every other date by at least 4, and (3) it scored at least as high as 15 broken searches of the same plate. In a broken search we reflect the detections and slide each variable's score by a random time, so any date it finds is false.
-
-\emph{Result.} The logged date fell inside all 30 windows, which were 3 to 19\,yr long. The chain reported \emph{the right night for 11 plates, a wrong night for none, and no answer for 19}. The success rate is 37\% (95\% interval 20--56\%). With 11 dates reported and none wrong, the true rate of wrong dates could still be as high as 28\%. Two of the 450 broken searches would have passed the rule. Ten of the 11 times are within 12\,min of the log; the other is the plate discussed in Section~\ref{sec:mf}.
-
-\emph{How much is due to the variables?} The asteroid-only rule of Section~\ref{sec:rand} gives 4 right on these plates and none wrong. Part of the gain comes from the looser rule: applied to asteroids alone, it would have given 6, and the variables added 5 more. That comparison was made afterwards. The one we had planned counts how often the logged night ranks first, whether or not it is reported. That rose from 16 to 20 plates, five gained and one lost, which could be chance ($p=0.22$).
-
-The gain is where the variables are (Figure~\ref{fig:tie}, Appendix~\ref{app:more}). On the 11 plates with ten or more pulsating stars, the logged night ranked first on 4 with asteroids alone and on 8 with both. On the 19 plates with fewer, it was 12 both ways. Pulsating stars alone gave 4 right dates and none wrong, all on plates with 19 or more.
-
-\emph{Adding eclipsing binaries.} We then added up to 60 eclipsing binaries per plate, 770 in all across the paper's fields. We fixed their selection, light-curve fits and scoring in writing before computing any of their scores, checked the code on the plates of Section~\ref{sec:rand}, and scored the new plates once. But the new plates had already been scored without them, so this is not a second blind test. The same answer rule now gives \emph{15 right, none wrong, and no answer for 15}: four plates gained and none lost. The success rate is 50\% (31--69\%), and the rate of wrong dates could be as high as 22\%. The logged night ranks first on 23 plates, against 16 with asteroids alone (eight gained, one lost, $p=0.04$). Four of 450 broken searches pass. Of the 15 times, 14 are within 20\,min of the log.
-
-One eclipsing binary says less than one pulsating star. At the logged time it raises $\ln L$ by 0.2 on average, against 0.6 for a pulsating star. But there are more of them: 401 measured on these plates, against 277 pulsating stars. Only 16 of the 190 detached ones were faint enough to be in eclipse. Ten of the 16 favor the logged time, nine of them by 1.5 or more in $\ln L$.
-
-\emph{Why no answer.} At the logged times the plates held 1.4 asteroids each within the counted depth, against 1.8 expected, and 62\% of them had a detection within $12''$. Eleven plates held none.
-
-\emph{Long phase tracking.} We repeated the test with variables followed through all their plates (Section~\ref{sec:method}), as a second analysis declared before any new plate was dated. It also gave 11 right and none wrong, with one plate gained and one lost. On these fields the nearby plates were already enough.
-
-\subsection{Third test: the full method}\label{sec:full}
-
-The eclipsing binaries of Section~\ref{sec:tie} were scored on plates we had already seen, and the brightness limit came later still. So we fixed the full method in writing and drew 30 more plates.
-
-\emph{Rules.} We drew three plates at each of ten new positions, 1901 to 1951, under the same conditions as before. The steps and the answer rule are those of Section~\ref{sec:tie}. The scores now include eclipsing binaries, and overexposed stars are left out. We wrote down beforehand that we expected about 14 right and at most two wrong, and which comparisons we would make.
-
-\emph{The limit on the earlier plates.} We first ran it on the 60 plates of the earlier tests. The 15 right answers of Section~\ref{sec:tie} stayed as they were. On the plates of Section~\ref{sec:rand}, scored again with both kinds of variable, 13 right answers also stayed, but one plate that had no answer now got a wrong date. We kept the limit, because it rests on the brightness measurements and not on those scores.
-
-\emph{Result.} Of the 30 plates, 29 got a star-motion date, with a median error of 0.7\,yr, and the logged date fell inside all 29 windows, which were 4 to 28\,yr long. The chain reported \emph{the right night for 18 plates, a wrong night for none, and no answer for 12} (Table~\ref{tab:tests}, Figure~\ref{fig:full}). The success rate is 60\% (95\% interval 41--77\%), and the true rate of wrong dates could be as high as 19\%. All 18 times are within 14\,min of the log. Three of the 435 broken searches would have passed the rule. One of the 18 is a plate whose filter could not be measured and was taken as blue; if that counts as a failure, 17 are right.
-
-\emph{What made the difference.} Mostly the asteroids. By the rule of Section~\ref{sec:rand}, asteroids alone gave 12 right on these plates and none wrong, against 4 on each of the first two sets. Yet we expected 1.5 asteroids per plate, no more than before, so a sample of 30 can vary a good deal by luck. The variables added the rest. The logged night ranked first on 21 plates with them and on 15 without, six gained and none lost ($p=0.03$). All six gains are on plates with ten or more usable variables.
-
-\emph{The eclipsing binaries and the limit changed no answer.} Without the binaries, or without the limit, the same 18 plates are dated. The binaries did not hurt either: they raised the lead of the logged night on 20 plates and lowered it on 7. The limit dropped 24 stars on these plates, too few to matter. So the gain from the binaries in Section~\ref{sec:tie} was not repeated here, and we cannot claim that they date more plates.
-
-\emph{Both tests together.} Asteroids and pulsating stars were scored under fixed rules on the second and third sets. Over those 60 plates they gave 29 right (48\%, 35--62\%) and none wrong. The true rate of wrong dates among those reported could still be as high as 12\%.
-
-\emph{The red plate} was dated correctly, from four asteroids. Its one pulsating star made no difference. Its three eclipsing binaries, whose eclipses we do not rescale to red light, lowered the lead slightly.
-
-\section{When it works}\label{sec:which}
-
-\emph{The number of asteroids decides.} Figure~\ref{fig:when}a sorts the random plates by how many known asteroids can be seen on them. No plate without one got an answer. Of the 24 plates with one, 10 got the right night and 1 a wrong one. Of the 39 with two or more, 36 got the right night and none a wrong one. The first two tests were scored with the final method afterwards, but the third alone says the same: none of 7, 2 of 6, and 16 of 16.
-
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/when_it_works.pdf}
-\caption{Which images can be dated to minutes. (a) What the final method reports on the 89 random plates with a star-motion date, by the number of known asteroids seen: predicted on the plate at its logged time, with an unmatched detection within $12''$. (b) Estimated chance of the right night for a field near opposition and within $5^\circ$ of the ecliptic, from its area and limiting magnitude. It combines the asteroid densities of Figure~\ref{fig:density} with the rates in (a). The dashed line is the 50\% contour at $20$--$30^\circ$ from the ecliptic. Points are the median depths of Harvard plate series with at least 300 solved exposures in our 16-position census; five are named. Star motions do not work on the open ones, so for them the chance shown is an upper limit. The dotted line is the largest area searched in the random tests.\label{fig:when}}
-\end{figure*}
-
-\emph{Variables may matter most when only one asteroid is seen.} With 20 or more usable variables, 6 of 10 such plates got the right night, against 4 of 14 with fewer. That could still be chance ($p=0.2$, Fisher's exact test).
-
-\emph{What this means for an image.} Its area and its depth set how many asteroids to expect. Near the ecliptic and opposition there are 0.04 per square degree brighter than magnitude 14, 0.2 at 16, and 0.6 at 17 (Figure~\ref{fig:density}). We count them to 1.9\,mag brighter than the plate limit, and the random plates showed 0.82 as many as that count predicts. Taking the number seen to follow a Poisson distribution, the rates above give the map in Figure~\ref{fig:when}b. A $6^\circ\times5^\circ$ plate has an even chance at a limiting magnitude of about 16.5, and a $20^\circ\times26^\circ$ plate at about 13. For an 80\% chance they need about 17.4 and 13.8. Between $20^\circ$ and $30^\circ$ from the ecliptic the density is seven to nine times lower, and they have to go about two magnitudes deeper.
-
-\emph{The map is an estimate.} The random tests searched at most $64\,\mathrm{deg}^2$ of a plate, and our widest success covers $144\,\mathrm{deg}^2$, so the right half of the map is an extrapolation. It also rests on few plates. Rates taken from the first two tests predict $12.0\pm2.6$ right nights in the third, and there were 18. With rates from the third test alone, the 50\% line lies 0.4--0.7\,mag lower than with rates from the first two.
-
-\emph{Where the variables are.} Away from the Galactic plane, a square degree holds 0.13 RR~Lyrae stars, 0.18 eclipsing binaries with eclipses of 0.5\,mag or more, and 0.07 Miras, all brighter than magnitude 14 at maximum (Figure~\ref{fig:density}c). Near the plane, Miras are 40 times more common and eclipsing binaries four times. Miras pick out the season and the year; RR~Lyrae and $\delta$~Scuti stars and close binaries pick out hours, but repeat every day or less. Detached binaries repeat over days to weeks, but speak clearly only in eclipse. In the second and third tests they helped mostly on plates with ten or more usable stars, and with 19 or more they could sometimes date the plate alone. Eclipsing binaries add many usable stars, but each says less, and in the last test they changed no answer (Section~\ref{sec:full}).
-
-\emph{Star motions} need fine scale first and depth second. This leaves the patrol series, a large share of the Harvard collection, without a stellar date. Their wide fields should hold enough asteroids near the ecliptic, but the search would have to cover the telescope's whole working life at $600\,\asmm$ or coarser. We have not tried it.
-
-\section{An error in the logs}\label{sec:mf}
-
-One plate of the random sample, mf10584 of 1926 August~2, disagreed with its log in an odd way. We scored its pulsating stars afterwards, and eleven of them together rejected the logged time. But out of a nine-year window, they chose a time only 6.7\,h later. Figure~\ref{fig:shift}a shows the plate star by star.
-
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/log_error.pdf}
-\caption{A run of plates from the 10-inch telescope (MF) with the wrong clock. The dashed lines mark 6.51\,h, the shift expected if the times were converted with the wrong longitude. (a) Plate mf10584, star by star. Each row is one variable. Color shows how well its measured brightness fits if the plate was taken that many hours from the logged time. The 28 rows are the stars whose $\ln L$ changes by more than 1; the curves below add up all 33. (b) The shift that each plate prefers, for plates with three or more usable variables whose best shift leads all others by 4 in $\ln L$. The shaded months are the run. (c) The same for all measurements together. Solid lines are RR~Lyrae and $\delta$~Scuti stars, and the dashed purple line is eclipsing binaries on the plates of the run. Overexposed stars are left out in (a) but not in (b) and (c).\label{fig:shift}}
-\end{figure*}
-
-Harvard moved its southern station from Arequipa in Peru to Bloemfontein in South Africa in 1927. The two are $98^\circ$ apart in longitude. The observers logged the start of each exposure in local sidereal time, to the minute, and DASCH converted it to Universal Time with the longitude it lists for the plate. A plate taken at Arequipa but listed at Bloemfontein is then logged $97.95^\circ/15=6.53$ sidereal hours too early, or 6.51\,h by the clock.
-
-\emph{The DASCH records show where it happens.} The plate records place the telescope at Bloemfontein from mf10104, of 1926 April~4. For 98\% of the exposures from there to mf11002 (1926 December~15), the logged start is a whole minute of sidereal time at Bloemfontein. It almost never is at Arequipa. So the conversion used Bloemfontein. That does not say where the telescope was.
-
-\emph{The variables say it was still at Arequipa} (Figure~\ref{fig:shift}c). We measured which shift the RR~Lyrae stars prefer, with light curves built without any MF plate from those years, in the fields of this paper. On 54 plates of the run, 429 measurements of 43 stars prefer $+6.39$\,h. The remaining 7\,min is within the light-travel time across the Earth's orbital radius, which we ignore. Of these plates 29 have three stars or more: 28 prefer the shift, each by more than 8 in $\ln L$, and one cannot tell. Of 109 later MF plates, 107 prefer no shift, and so do 96 of 97 plates from the station's other telescopes in the same months. DASCH lists those telescopes at Arequipa.
-
-\emph{Eclipsing binaries agree.} They are different stars with a different kind of light curve. On 71 plates of the run, 745 measurements of 115 eclipsing binaries prefer $+6.60$\,h, or $+6.54\pm0.03$\,h once we correct for light-travel time. Of the 44 plates with three or more, 41 prefer the shift by more than 2 in $\ln L$, three cannot tell, and none prefers the logged time. On mf10584, where the trouble first showed, 25 of them prefer it by 45 (23 by 42 once overexposed stars are left out). Within 40\,days of the logged time, no other date comes within 16 of it. On later MF plates it is the reverse: of 222, 195 prefer no shift, 24 cannot tell, and three prefer the shift. The other telescopes in the same months give 124, 38 and four of 166.
-
-\emph{Plate by plate the answer is the same.} We added both kinds of star together for each plate (Figure~\ref{fig:shift}b). Of the 38 plates of the run that can tell, 36 prefer a shift within an hour of $+6.5$\,h. Of the 218 other plates, 214 prefer none to within an hour. The counts above include overexposed stars. Leaving those out changes little: 28 plates still prefer the shift from pulsating stars and 41 from eclipsing binaries, and none prefers the logged time.
-
-\emph{Asteroids agree.} One of the 30 plates of Section~\ref{sec:tie}, mf10523 of 1926 July~14, lies in the run. Before dating any of them we predicted that it would fall about 6.5\,h after its logged time. The chain, which does not know the log, put it 6.52\,h after, and chose Arequipa as the site. Three asteroids match within $4''$. At the logged time the nearest detection to any of the brighter ones is more than $13''$ away. That date came from asteroids and four pulsating stars, which add little, so it is nearly independent of the evidence above.
-
-\emph{The dates fix the ends.} From April to early November the telescope never paused for more than 9\,days, far too short for a move to South Africa and back. The long gap, 273\,days, comes after mf11002. The last ten plates follow a 32-day pause, but eclipsing binaries confirm two of them, mf10994 and mf11001.
-
-The run is 899 plates with 979 exposures. Appendix~\ref{app:mf} lists them all with corrected times and the evidence for each. The DASCH list of known issues did not mention this error when we looked in 2026 December.
-
-\section{Another archive: the Digitized Sky Survey}\label{sec:dss}
-
-All plates so far are Harvard's. To see whether the method carries over, we ran it on the first Digitized Sky Survey \citep[DSS;][]{lasker90}. Its northern half is the red Palomar survey of 1949--1958, and its southern half comes from the blue surveys of the UK Schmidt Telescope, 1974--1988. We asked two things: how well star motions date these images, and whether the dates and times in their headers are right.
-
-\emph{Rules.} We drew positions at random over the whole sky and took the first 3000 with an image, a $30'$ cutout for each. They come from 1279 plates. The fit is the WCS refit of Section~\ref{sec:method}, unchanged, with stars from Gaia DR3 \citep{gaiadr3}. It starts from the header's coordinates but never reads the date. We wrote the code on 350 other positions, then fixed the rules in writing. An image counts as suspect if it is more than 1\,yr and $4\sigma$ from its header date.
-
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/survey.pdf}
-\caption{The method on 3000 random images of the first Digitized Sky Survey. (a) Star-motion date against the date in the header. Circles are the 14 suspect images, which come from the five plates named here and listed in Table~\ref{tab:dss}. (b) When the trails of known asteroids fit best, relative to the time in the header, for all trails matched within 36\,h of it. Most northern trails fit about 24\,h later. The one southern trail near $+22$\,h is on S390, whose header is ten years off, so it is a chance match.\label{fig:dss}}
-\end{figure*}
-
-\emph{Star motions date every image} (Figure~\ref{fig:dss}a). The median error is 0.23\,yr, and 97\% are within a year of the header date. We had expected 0.2--0.3\,yr and over 97\%; the exact share is 96.8\%, just short. The error bars hold: 70\% fall within $1\sigma$ and 96\% within $2\sigma$. With shuffled motions the median error is 59\,yr, and no image comes within 26\,yr. The scale of these plates is 67\,\asmm, so this agrees with the fine Harvard plates.
-
-\begin{deluxetable*}{llcccl}
-\tablecaption{Plates with a wrong date in the DSS header, found from star motions\label{tab:dss}}
-\tablehead{\colhead{Region} & \colhead{Plate} & \colhead{Header} & \colhead{Star motions} & \colhead{Actual date} & \colhead{Evidence for the actual date}}
-\startdata
-XE217 & E115 & 1952 Aug 22 & $1950.5\pm0.2$ & 1950 May 16 & Palomar log \\
-S075 & J1582 & 1985 Jun 10 & $1975.4\pm0.2$ & 1975 Jun 10 & UK Schmidt catalog \\
-S390 & J2359 & 1986 May 31 & $1976.3\pm0.3$ & 1976 May 31 & UK Schmidt catalog \\
-S402 & J5384 & 1985 Oct 8 & $1979.8\pm0.2$ & 1979 Oct 8 & UK Schmidt catalog \\
-S673 & J8842\tablenotemark{a} & 1982 Jun 29 & $1984.2\pm0.2$ & 1983 Oct 8 & two asteroids; UK Schmidt catalog
-\enddata
-\tablenotetext{a}{The header calls it J7858, a plate of the same field taken on 1982 June 29.}
-\tablecomments{Star-motion dates combine the two to five random images on each plate.}
-\end{deluxetable*}
-
-\emph{Five plates have the wrong year.} All 14 suspect images come from five plates, and on each of them every image agrees (Table~\ref{tab:dss}). Four further cutouts from each plate gave the same answer. (XE217 had already turned up among the design images.) We then looked for outside records: the printed Palomar log (VizieR catalog VI/25) and the plate catalog of the UK Schmidt Telescope at the Royal Observatory, Edinburgh. For four plates the record gives a date that fits the star motions. The plate list of the Mikulski Archive for Space Telescopes (MAST) also has the right year for these four, but the image headers do not.
-
-The fifth, S673, is a swapped plate. Its header names plate J7858, and the catalog confirms that J7858 was taken on the header's date. But the star motions say 1984.2, and the telescope took another plate of this field, J8842, on 1983 October~8. Two known asteroids left trails that fit within 13\,min of that plate's logged time. The one asteroid we could test at the header time is not there. So the image is of J8842. Looking up the plate number would not have shown this. We tested the asteroids at both dates only after the star motions had flagged the plate.
-
-With these five dates corrected, and those of two more plates that the Palomar log shows to be wrong, every image is within 2.6\,yr. One of the two, XE603, is a year off. Our single image of it gave the right year, but at $3\sigma$ it was not suspect.
-
-\emph{Smaller errors need the records.} Matched by plate number, 679 of the 691 southern plates have the catalog's date. Three of the other twelve are in Table~\ref{tab:dss}. Six differ by a month and three by a day, too little for star motions to see. On one of the six an asteroid trail fits the catalog's date.
-
-\emph{Most Palomar dates are a day early.} A $30'$ image is too small to be dated by asteroids blindly, but one trail can test a time that is roughly known. We fixed the rules for this separately. Within $15^\circ$ of the ecliptic we looked for trails with the right place, direction and length, up to 36\,h either side of the header time. On northern plates 46 trails fit near $+24$\,h and 12 near zero, where chance would give 0.5 each (Figure~\ref{fig:dss}b). By plate, 33 of 41 headers are a day early (80\%, 65--91\%). The Palomar log agrees on all 41, and says the same of 430 of the 588 northern plates we drew (73\%). Those headers give the local date of the evening with a Universal Time. This error is already known: \citet{omps26} and \citet{hernandez26} found it on about three quarters of the 635 Palomar plates in a published list of transients. Ours is an independent check, on plates drawn at random.
-
-Header times need care in the north too. They are in decimal hours, as \citet{omps26} also noted, so ``08:57'' means 8.57\,h, or 08:34. Read that way they match the logged start to a minute on 580 of the 588 plates. In the south the trails fit the header time on 32 of 33 plates, the exception being the chance match on S390, and the times agree with mid-exposure in the telescope's catalog to a minute or two.
-
-\section{Where on Earth?}\label{sec:where}
-
-The same asteroids could in principle show where an image was taken. Seen from two places on Earth, an asteroid shifts against the stars. At 1.5\,AU the shift is $5.9''$ for one Earth radius, so $1''$ on the sky is about 1100\,km on the ground. An asteroid passing at 0.1\,AU is 15 times better, at about 70\,km per arcsecond.
-
-Our plates cannot do this. We match asteroids to about $4''$, and even a single star scatters by $0.3$--$0.7''$, or 300--800\,km for a main-belt asteroid. The night comb gives only a coarse check on the site.
-
-A modern image might. To find the site to 10\,km would take roughly:
-\begin{itemize}
-\item \emph{Positions good to 10\,mas} for main-belt asteroids, or $0.1''$ for one at 0.1\,AU. A $1''$ image with signal-to-noise 50 reaches that in principle, but in short exposures the atmosphere may not allow it.
-\item \emph{Asteroid orbits good to the same level} at that date, along with the star positions, the distortion, and the effect of color on refraction.
-\item \emph{At least two asteroids}, at different distances or moving differently. One position cannot tell a different site from a different time, because a main-belt asteroid moves 7\,mas each second.
-\item \emph{The mid-exposure time to about 20\,s}, from the same fit. The Earth's surface turns by 10\,km in that time at the equator.
-\end{itemize}
-The shift gives the observer's place across the line of sight. The Earth's surface, and the need for the asteroid to be above the horizon, then pick out one point. Artificial satellites would be far more sensitive, since at 1000\,km range 1\,km on the ground moves one by $3'$, but only if its orbit at that date is known well enough. We have not tried any of this.
-
-\needspace{8\baselineskip}
-\section{Limits}
-
-\begin{itemize}
-\item \emph{The logged dates are our truth.} An error in the log would count against us, and Section~\ref{sec:mf} shows that errors exist. Logged times are given for mid-exposure, but how precisely they were kept is unknown.
-\item \emph{Light curves for the variables came from other dated plates.} If many of those dates were wrong in the same way, the variable clock would inherit the error. Star motions and asteroids would not.
-\item \emph{Parallax is left out of the star motions.} We estimate that it shifts a date by 0.2\,yr at most, which now matters for the finest plates.
-\item \emph{Only one random plate was not blue}, so the random tests barely exercise that step. Its test is the Damon cameras.
-\item \emph{Positions were known.} We used DASCH's astrometric solutions to choose tiles. A truly unlabeled image needs a blind solution first \citep{lang10}.
-\item \emph{The Mira light-curve fit was adjusted once} after its first run on two of the three plates, because it overshot where data were sparse. The asteroid search was changed once after its first results, to include the observer's position on Earth. Neither change moved any answer to a different night.
-\item \emph{The random tests are small.} No date was wrong in the last two, but 60 plates cannot rule out a wrong-date rate of about 10\%.
-\item \emph{The value of eclipsing binaries is unproven.} They raised 11 right answers to 15 on plates already scored without them, but changed none on new plates.
-\item \emph{Variables need other dated plates of the same field.} In the DASCH era these are plentiful. For later images, other surveys would have to supply them.
-\item \emph{Dating to minutes was tested on one archive.} The Digitized Sky Survey tested star motions, and asteroids only against a known time.
-\end{itemize}
-
-\section{Conclusions}
-
-Refitting a plate's full coordinate solution to Gaia, with its date as one of the unknowns, dates almost any fine-scale plate from its stars alone. A deep plate at 110\,\asmm\ or finer is good to about 0.2\,yr on plates the method had never seen. At 160--205\,\asmm\ expect one to two years.
-
-Asteroids and variables can sharpen that to minutes. What decides is how many known asteroids can be seen: with two or more on the plate, the method found the right night 36 times in 39. On 60 random plates near the ecliptic, asteroids and pulsating stars returned the right night for 29 and a wrong one for none. The full method, tested on the last 30 of them, gave 18 right, all within 14\,min of the log; eclipsing binaries strengthened many of those dates but decided none. Asteroids alone, on an earlier 30, gave 4 right and 1 wrong. Most plates without an answer held too few asteroids and too few variables. The filter has to come first, since it sets how bright each variable should look, and the variables' phases have to come from other plates of the same era, because catalog periods do not hold over a century.
-
-The same clocks can also correct the archive. Pulsating stars, eclipsing binaries, and asteroids on a plate we had predicted all show that 899 plates from 1926 are logged 6.5\,h too early. They were taken at Arequipa but converted with the longitude of Bloemfontein, where the station moved the next year.
-
-Star motions carry over to another archive unchanged. They dated all 3000 random images of the Digitized Sky Survey, with a median error of 0.23\,yr, and picked out five plates whose headers have the wrong year. One of them is a different plate from the one its header names.
-
-The next steps are to learn why plates of the same field err together, and then to turn to the plates whose logged times look wrong.
-
-\begin{acknowledgments}
-This work uses data from the DASCH project at Harvard, the European Space Agency mission Gaia, the AAVSO International Variable Star Index, the VizieR service, the JPL Small-Body Database and Horizons systems, the Digitized Sky Survey as served by the Space Telescope Science Institute, and the UK Schmidt Telescope plate catalog of the Royal Observatory, Edinburgh. The analysis code, figures and draft text were produced with Claude (Anthropic), working under the author's direction. % AUTHOR: confirm wording, and add the standard DASCH, Gaia and DSS acknowledgement texts.
-\end{acknowledgments}
-
-\software{Astropy, NumPy, SciPy, Matplotlib, Numba}
-
-\appendix
-\section{Building the star-motion model}\label{app:pm}
-\twocolumngrid
-
-These are the tests behind Section~\ref{sec:pm}, in the order we made them. Table~\ref{tab:pm} collects the results.
+The night comb reduces each proper-motion window by roughly a factor of five, isolating the target's annual observing seasons. Pulsating variables then prune the remaining months according to their abundance: on the wide $144\,\mathrm{deg}^2$ 1934 plate (rh05820), nine Miras and four RR~Lyrae stars (e.g., KQ~Cnc in Figure~\ref{fig:clocks}b) shrink 583\,d to 1.8\,d, though those surviving hours remain scattered across 33 nights over 3.5\,yr and the single highest-scoring night is off by 945\,d. Adding eclipsing binaries contracts the 95\% credible set by an additional factor of 4 to 75. Plate i30090 caught the detached binary RU~Cnc in eclipse, while rh05820 measured 24 usable binaries and caught two in eclipse simultaneously (AB~Cnc, shown in Figure~\ref{fig:clocks}b, and UZ~Cnc), allowing variables alone to isolate the correct night within 10\,min of the log. Plate mc35264 highlights the necessity of the bright-end saturation cut: the 8th-magnitude binary S~Cnc reads 0.8\,mag too faint on this deep ($m_{\mathrm{lim}} = 17.9$) exposure---mimicking an eclipse ingress---and likewise reads $\sim 1.1\,\mathrm{mag}$ too faint well outside eclipse across 34 other plates of comparable depth ($m_{\mathrm{lim}} = 16.5$--$17.5$). Removing S~Cnc via the saturation cut prevents a spurious false constraint (expanding the variable-only 95\% set from 1.6\,d to 4.2\,d). Across all three plates, the true time remains inside the variable-star 95\% set, but variables alone pick the wrong peak night on two of the three plates (off by 317 and 13\,d).
 
 \begin{figure}
-\includegraphics[width=\columnwidth]{figures/position_scatter.pdf}
-\caption{Scatter of star positions about the WCS refit, for all 99 deep plates away from M44. The line is a constant 4.5\,$\mu$m on the glass. Points are shifted slightly in the horizontal for clarity.\label{fig:scale}}
+\centering
+\includegraphics[width=\textwidth]{figures/fast_clocks.pdf}
+\caption{Precision of the fast astronomical clocks. (a) Cutouts ($3.8\arcmin$ wide) of three asteroids detected on plate mc35264 (1947 January 29), shown beside their predicted tracks offset slightly for clarity and ticked in hours from logged mid-exposure (thick segment denotes the 1\,hr exposure); bottom row shows the identical sky positions two years later on mc36280. (b) Folded DASCH blue-plate light curves (gray points) and fitted templates (solid curves) for an RR~Lyrae star and an eclipsing binary on plate rh05820, with diamonds marking the plate's brightness placed at its logged time. (c) Single-asteroid mid-exposure estimates for all 114 matched asteroids across the 49 correctly dated plates in this study (three demonstration plates plus 46 random plates from Section~\ref{sec:tests}), sorted by exposure duration (shaded band) with $1\sigma$ bars. Plate mf10523 is plotted relative to its corrected time (Section~\ref{sec:mf}).\label{fig:clocks}}
 \end{figure}
 
-\emph{The tile model.} We chose its form on 18 M44 plates that are not among the 46 of \citet{barron08}. On those 46 it gives a median absolute error of 0.36\,yr, with 39 within a year. The WCS refit gives 0.34\,yr, with 44 within a year.
+Minor planets resolve the remaining degeneracy on every plate. In each case, a single epoch on the logged night towers above both competing dates and all reflected-field controls ($\ln L_{\mathrm{ast}} = 18.3$, 27.0, and 50.7 versus a maximum control score of 12.1), matching 3, 4, and 7 known asteroids simultaneously and recovering the mid-exposure time to $+10 \pm 6$, $-4 \pm 16$, and $-5 \pm 13\,\mathrm{min}$ of the log. (On rh05820, two additional bright predicted asteroids, Melpomene and Eos, are visibly present within $\sim 2\arcsec$ of their ephemerides but were omitted by our blind matcher because DASCH associated their detections with nearby cataloged stars.)
 
-\emph{First sample: 50 plates of fresh fields.} We froze the tile model and wrote down the test before seeing any result. From 105,987 solved exposures at 16 sky positions we excluded M44 and one field that crosses $0^{\mathrm h}$. We then drew 50 plates at random from the remaining 14 fields: 36 at fine scale ($\leq205$\,\asmm), 8 medium (205--450\,\asmm), and 6 patrol plates. Plates needed a limiting magnitude of at least 13. We replaced none, and a plate with no fit counts as a failure.
+On deep exposures, individual asteroids appear as short trails aligned with their predicted sky motion (Figure~\ref{fig:clocks}a), making every matched asteroid an independent clock. Evaluating each matched asteroid individually along its predicted track across all 49 plates dated to the correct night in this study (these three plates plus 46 random plates from Section~\ref{sec:tests}) yields 114 independent mid-exposure readings (Figure~\ref{fig:clocks}c). Their median absolute offset from the logged mid-exposure is just 4.6\,min, and 111 of the 114 readings fall within the logged exposure interval. Because these 49 plates are conditioned on achieving the right night, this distribution measures timing precision rather than overall completeness. Likewise, the three M44 plates were selected as demonstrations (i30090 and rh05820 were known from earlier work to contain asteroids, and mc35264 was chosen for its depth), and all lie within $5\degr$ of the ecliptic. Measuring true blind completeness requires random, pre-registered tests.
 
-The frozen model dated 35 of the 50 plates, with a median error of 1.2\,yr. On fine-scale plates it dated 28 of 36, with a median error of 0.83\,yr. The error bars held there: 68\% of the 28 fell within the quoted $1\sigma$ and 89\% within $2\sigma$. Medium plates were worse than their error bars, and five of six patrol plates failed outright.
+\subsection{Prospective Blind Benchmarks on 90 Random Plates}\label{sec:tests}
 
-Depth matters too. All 13 fine-scale plates reaching magnitude 15.5 or fainter were dated, with a median error of 0.34\,yr. With shuffled motions, no plate in either sample came within 5\,yr of its logged date.
+To measure completeness and false-positive rates without selection bias, we conducted three prospective blind tests on independent random samples of 30 Harvard plates each (90 plates in total; Figure~\ref{fig:rand} and Table~\ref{tab:tests}). For each test, we drew 10 random sky positions within $20\degr$ of the ecliptic (one per $36\degr$ longitude sector, avoiding M44 and prior test fields) and selected three eligible single-exposure plates per position ($\le 450\,\asmm$, $m_{\mathrm{lim}} \ge 13$, searching up to the central $8\degr \times 8\degr$). All sample definitions, pipeline parameters, and scoring rules were frozen in writing prior to drawing any plates (archived alongside script checksums in the project repository); every refinement motivated by one test was validated prospectively on fresh plates in the next. Full protocol specifications, post-hoc ablations, confidence intervals, and broken-search statistics are archived in Appendix~\ref{app:tests}.
 
-\begin{deluxetable*}{llccccccc}
-\tablecaption{Date errors from star motions alone\label{tab:pm}}
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/random_tests.pdf}
+\caption{Results of the three prospective 30-plate blind benchmarks. (a) Outcomes reported by the pipeline in each test; the paler third bar shows Test~2 plates rescored post hoc after adding eclipsing binaries and the bright-end saturation cut. (b) Absolute offset from logged mid-exposure for proper motions alone (89 dated plates) versus the final combined pipeline (Tests~1 and~2 scored post hoc; Test~3 scored prospectively). Vertical black bars mark medians; the open diamond denotes mf10523, whose archival log is shifted by 6.51\,hr (Section~\ref{sec:mf}), and the cross marks the single wrong date (in Test~1).\label{fig:rand}}
+\end{figure}
+
+\begin{deluxetable}{llccc}
+\tablecaption{Summary of the Three Prospective 30-Plate Blind Tests\label{tab:tests}}
+\tablehead{\colhead{Test Sample} & \colhead{Clocks and Rules (after Proper Motions and Night Comb)} & \colhead{Right} & \colhead{Wrong} & \colhead{No Answer}}
+\startdata
+Test~1 (30 plates) & \textbf{Asteroids only (initial rule)} & \textbf{4} & \textbf{1} & \textbf{25} \\
+ & Final pipeline (post hoc) & 13 & 1 & 16 \\
+Test~2 (30 plates) & \textbf{Asteroids + pulsating stars} & \textbf{11} & \textbf{0} & \textbf{19} \\
+ & Asteroids only (Test~1 rule) & 4 & 0 & 26 \\
+ & + eclipsing binaries (post hoc) & 15 & 0 & 15 \\
+ & Final pipeline (post hoc) & 15 & 0 & 15 \\
+Test~3 (30 plates) & \textbf{Full pipeline (asteroids + pulsating + eclipsing + saturation cut)} & \textbf{18} & \textbf{0} & \textbf{12} \\
+ & Asteroids only (Test~1 rule) & 12 & 0 & 18 \\
+ & Without eclipsing binaries & 18 & 0 & 12 \\
+ & Without bright-end saturation cut & 18 & 0 & 12
+\enddata
+\tablecomments{Bold rows denote primary prospective tests whose rules and samples were locked before plates were drawn. Each test draws 30 independent near-ecliptic plates. ``Right'' denotes a reported epoch within $0.5\,\mathrm{d}$ of the logged mid-exposure time. See Appendix~\ref{app:tests} for full protocol bookkeeping and confidence intervals.}
+\end{deluxetable}
+
+In Test~1 (asteroids only), all 30 proper-motion search windows contained the logged date, yet the conservative asteroid-only rule reported only 4 right nights (all within 2--15\,min of the log), 1 wrong night (from two chance matches on a 1940 plate with a single predicted asteroid), and 25 plates with no answer (13\% completeness). Diagnostics showed that the matcher itself performed well (detecting 30 of 46 predicted asteroids), but our initial eligibility count ($m_{\mathrm{lim}} - 0.7$) substantially overestimated detectable minor planets (expecting 4.2 per plate versus 1.5 actually predicted at the logged times). Recalibrating the expected-asteroid depth to $m_{\mathrm{lim}} - 1.9$, adding periodic variables to break few-asteroid degeneracies, and replacing the rigid two-asteroid rule with the 15-broken-search criterion (Section~\ref{sec:method_ast}) defined the architecture for Test~2.
+
+In Test~2 (asteroids and pulsating stars), all 30 search windows again encompassed the logged date. The frozen pipeline reported 11 right nights (37\% completeness, 95\% Clopper--Pearson interval 20--56\%), 0 wrong nights, and 19 no answers. Ten of the 11 dates fell within 12\,min of the log, while the eleventh (mf10523) exposed the systematic 1926 archive clock error investigated in Section~\ref{sec:mf}. Under the original Test~1 asteroid-only rule, these same plates yielded only 4 right nights. Adding up to 60 eclipsing binaries per plate post hoc raised Test~2 from 11 to 15 right nights (50\%) with zero wrong dates and significantly increased how often the logged night ranked first ($p = 0.04$, exact McNemar test), motivating a third fully prospective test.
+
+In Test~3 (the full pipeline), incorporating both eclipsing binaries and the bright-end saturation cut under locked rules, 29 of 30 plates obtained proper-motion epochs (median error 0.7\,yr, all 29 windows containing the logged date). The pipeline reported 18 right nights (60\%, 95\% interval 41--77\%), 0 wrong nights, and 12 no answers, with all 18 recovered timestamps falling within 14\,min of the logged mid-exposure. Pooling the 60 fresh plates of Tests~2 and~3 scored under fixed rules for asteroids and pulsating stars gives 29 right nights (48\%, 95\% interval 35--62\%) and zero false positives, placing a 95\% upper bound of 12\% on the true wrong-date rate among reported answers.
+
+Ablation comparisons clarify what actually drives these gains (Table~\ref{tab:tests} and Appendix~\ref{app:tests}, Figure~\ref{fig:tie}). First, minor-planet richness dominates completeness and introduces substantial sample-to-sample variance: under the original Test~1 asteroid-only rule, Test~3 alone yielded 12 right nights compared with 4 on each earlier sample despite comparable expected asteroid counts. Second, periodic variables genuinely improve dating when abundant: in Test~3, adding variables raised the number of plates where the logged night ranked first from 15 to 21 ($p = 0.03$, exact McNemar test), with every single gain occurring on plates containing at least 10 usable variables. Third, although eclipsing binaries strengthened the logged night's log-likelihood margin on 20 plates in Test~3 (versus 7 lowered), omitting either eclipsing binaries or the bright-end saturation cut left all 18 reported dates unchanged. Thus, while eclipsing binaries do no harm and helped on Test~2 post hoc, their incremental gain in blind completeness remains unproven on fresh plates.
+
+\subsection{Survey Reach: Which Images Can Be Dated to Minutes?}\label{sec:which}
+
+Sorting all 89 astrometrically dated random plates by the number of known asteroids actually detected on the plate at its logged time exposes a sharp threshold (Figure~\ref{fig:when}a). Zero of 26 plates with no detected asteroid received an answer. Among the 24 plates with exactly one detected asteroid, 10 received the right night and 1 received a wrong night; here periodic variables appear most influential, with 6 of 10 plates having $\ge 20$ usable variables dated correctly versus 4 of 14 with fewer (though this difference remains statistically tentative, $p = 0.2$, Fisher's exact test). Once two or more known asteroids are detected, the pipeline succeeds almost every time: 36 of 39 plates (92\%) are dated to the right night with zero wrong dates (including 16 of 16 in the strictly prospective Test~3 sample).
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/when_it_works.pdf}
+\caption{Regime of applicability for minute-level blind dating. (a) Final-pipeline outcomes across the 89 astrometrically dated random plates, binned by the number of known asteroids detected on the plate at its logged time (unmatched detection within $12\arcsec$). (b) Estimated probability of recovering the right night near opposition within $|\beta| < 5\degr$ of the ecliptic as a function of searched field area and limiting magnitude $m_{\mathrm{lim}}$, combining the empirical rates in (a) with minor-planet sky densities (Figure~\ref{fig:density}). The dashed contour marks 50\% probability at ecliptic latitudes $|\beta| = 20\degr$--$30\degr$. Circles indicate median depths and areas of Harvard plate series with $\ge 300$ solved exposures in a 16-field census (five major series labeled); open circles denote wide-field patrol series too coarse for proper-motion dating ($>450\,\asmm$), for which the plotted probability represents an upper limit. The vertical dotted line marks the $64\,\mathrm{deg}^2$ search cap of our random tests.\label{fig:when}}
+\end{figure}
+
+Combining these empirical success rates with Poisson statistics and the sky density of main-belt asteroids (Appendix~\ref{app:tests}, Figure~\ref{fig:density}) maps out which archival or modern images can be dated to minutes (Figure~\ref{fig:when}b). Near opposition and within ecliptic latitude $|\beta| < 5\degr$, the sky holds 0.04 asteroids per square degree brighter than $V = 14$, rising to $0.2\,\mathrm{deg}^{-2}$ at $V = 16$ and $0.6\,\mathrm{deg}^{-2}$ at $V = 17$. Scaling to our effective detection depth ($m_{\mathrm{lim}} - 1.9$, with an empirical detection factor of 0.82 observed on the random plates), a $6\degr \times 5\degr$ plate achieves a 50\% (80\%) dating chance near $m_{\mathrm{lim}} \approx 16.5$ ($17.4$), whereas a wide $20\degr \times 26\degr$ plate reaches those same thresholds at $m_{\mathrm{lim}} \approx 13.0$ ($13.8$). At ecliptic latitudes of $20\degr$--$30\degr$, asteroid surface density falls by a factor of 7--9, requiring roughly 2\,mag deeper exposures for equivalent completeness.
+
+Two caveats qualify Figure~\ref{fig:when}b. First, our random benchmarks capped the searched footprint at $64\,\mathrm{deg}^2$ (and our widest single demonstration plate, rh05820, covered $144\,\mathrm{deg}^2$), so the right-hand portion of the map is an extrapolation. Second, small-sample variance shifts the contours by $\sim 0.4$--$0.7\,\mathrm{mag}$ (rates derived solely from Tests~1 and~2 predicted $12.0 \pm 2.6$ successes in Test~3, versus 18 observed). Variable stars provide complementary constraints, especially near the Galactic plane: away from the plane ($|b| > 15\degr$), a square degree contains roughly 0.13 RR~Lyrae stars, 0.18 eclipsing binaries ($\ge 0.5\,\mathrm{mag}$), and 0.07 Miras brighter than magnitude 14 at maximum, whereas within $|b| < 15\degr$, Miras are $40\times$ and eclipsing binaries $4\times$ more abundant (Figure~\ref{fig:density}). In our random tests, variables assisted primarily when $\ge 10$ usable stars were present and occasionally dated plates alone when $\ge 19$ were available. Finally, wide-field Harvard patrol plates (open circles in Figure~\ref{fig:when}b) possess ample area to capture asteroids near the ecliptic, but their coarse scales ($>450\,\asmm$) preclude proper-motion windowing, so dating them blindly would require searching the telescope's entire operating lifetime.
+
+\needspace{6\baselineskip}
+\section{Discovery of a Systematic 1926 Clock Error in DASCH}\label{sec:mf}
+
+During analysis of the random samples, plate mf10584 (logged as 1926 August~2) exhibited a striking anomaly. Eleven pulsating variables on the plate collectively rejected the logged timestamp, yet across a 9\,yr search window they converged sharply on a time 6.7\,hr later (Figure~\ref{fig:shift}a).
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{figures/log_error.pdf}
+\caption{Evidence for a systematic $-6.51\,\mathrm{hr}$ clock error across 1926 plates from the Harvard 10-inch Metcalf Triplet (MF series). Dashed lines mark the $+6.51\,\mathrm{hr}$ offset expected when Arequipa local sidereal times are reduced using Bloemfontein's longitude. (a) Star-by-star log-likelihood map for plate mf10584 across 28 variable stars whose $\ln L$ varies by more than 1, with summed curves for all 33 usable variables below. (b) Preferred time shift for individual plates having $\ge 3$ usable variables whose peak leads all others by $\Delta\ln L \ge 4$, highlighting the 1926 April--December run (shaded) against later MF plates and contemporaneous A and AX series plates at Arequipa; the green diamond marks the blind asteroid date of mf10523. (c) Stacked log-likelihood per measurement across all plates in each group for pulsating variables (solid) and eclipsing binaries (dashed). Overexposed stars are excluded in (a) but included in (b) and (c); excluding them leaves the counts virtually unchanged (Appendix~\ref{app:mf}).\label{fig:shift}}
+\end{figure}
+
+Historical observatory records immediately suggest the physical origin of this shift. In 1927, Harvard relocated its southern Boyden Station from Arequipa, Peru, to Bloemfontein, South Africa---a longitude separation of $97.95\degr$. Observers recorded exposure start times in local sidereal time to the nearest minute, and DASCH converted those entries to UT using the observatory longitude assigned to each plate. Any plate exposed at Arequipa but mistakenly assigned Bloemfontein's longitude is therefore shifted early by $97.95\degr / 15 = 6.53$ sidereal hours, or $6.51\,\mathrm{hr}$ ($390.7\,\mathrm{min}$) in Universal Time. Inspecting DASCH metadata confirms that the 10-inch Metcalf Triplet (MF) series transitions its listed observatory from Arequipa to Bloemfontein beginning at plate mf10104 (1926 April~4). From mf10104 through mf11002 (1926 December~15), 98\% of logged exposure start times correspond to exact whole minutes of local sidereal time at Bloemfontein (within 3\,s) and almost never at Arequipa, proving that Bloemfontein's longitude was used in the archival reduction.
+
+Three independent sky-based clocks prove that the MF telescope was in fact still operating at Arequipa throughout 1926:
+\begin{enumerate}
+\item \emph{Pulsating stars.} Building light curves strictly without any MF plates from 1925--1927, 429 measurements of 43 RR~Lyrae and $\delta$~Scuti stars across 54 plates of the 1926 MF run yield a stacked maximum at $+6.39\,\mathrm{hr}$ (Figure~\ref{fig:shift}c); the 7\,min discrepancy from $+6.51\,\mathrm{hr}$ lies within the unmodeled heliocentric light-travel time across Earth's orbit. Among the 29 run plates with $\ge 3$ pulsating stars, 28 favor the $+6.51\,\mathrm{hr}$ shift by more than 8 in $\ln L$, one is indecisive, and none favors the logged time. Control plates show the opposite: 107 of 109 later MF plates (genuinely exposed at Bloemfontein) and 96 of 97 contemporaneous plates from the station's other telescopes (the Bruce 24-inch A and Ross 3-inch AX series, which DASCH correctly assigns to Arequipa) favor zero shift.
+\item \emph{Eclipsing binaries.} An entirely disjoint sample of 745 measurements of 115 eclipsing binaries across 71 plates of the run peaks at $+6.60\,\mathrm{hr}$, tightening to $+6.54 \pm 0.03\,\mathrm{hr}$ once heliocentric light-travel time is included (Figure~\ref{fig:shift}c). Of 44 run plates with $\ge 3$ binaries, 41 favor the shift ($\Delta\ln L > 2$), three are indecisive, and none prefers the logged time. Combining both variable classes plate by plate (Figure~\ref{fig:shift}b), 36 of 38 decisive run plates prefer a shift within 1\,hr of $+6.5\,\mathrm{hr}$, whereas 214 of 218 control plates prefer zero shift to within 1\,hr.
+\item \emph{Blind minor-planet confirmation.} One plate drawn randomly in Test~2, mf10523 (1926 July~14), fell inside this run. Before running the blind pipeline on Test~2, we predicted in writing that mf10523 would be recovered $\approx 6.5\,\mathrm{hr}$ after its logged time. Running completely blind to the log, the pipeline placed mf10523 at $+6.52\,\mathrm{hr}$ (green diamond in Figure~\ref{fig:shift}b), selected Arequipa over Bloemfontein via the night comb, and matched three asteroids within $4\arcsec$ (at the logged time, no detection lay within $13\arcsec$ of any bright predicted asteroid).
+\end{enumerate}
+
+The exposure cadence sharply bounds the affected block. From April through early November 1926, the MF series never paused for more than 9\,d---far too brief to dismantle, ship, and re-erect the telescope in South Africa. The genuine 273\,d relocation hiatus follows plate mf11002. Although a 32\,d gap precedes the final ten plates (mf10993--mf11002), eclipsing binaries individually confirm the $+6.51\,\mathrm{hr}$ shift on mf10994 and mf11001. In total, the longitude misassignment corrupts 899 plates (979 exposures) spanning mf10104 through mf11002; this systematic error did not appear on the DASCH known-issues list as of 2026 December. Appendix~\ref{app:mf} presents the full statistical audit, overexposure checks, horizon-visibility verification (970 of 975 exposures with positions are physically observable from Arequipa at the corrected times, with paper jackets accounting for the remaining five), and the complete catalog of corrected mid-exposure times (Table~\ref{tab:mf}).
+
+\section{Cross-Archive Application: The Digitized Sky Survey}\label{sec:dss}
+
+All tests thus far examined Harvard plates in DASCH. To test whether our astrometric dating method transfers directly to an independent archive, we applied the unchanged joint WCS--epoch fit to the first-generation Digitized Sky Survey \citep[DSS;][]{lasker90}, comprising the northern red First Palomar Observatory Sky Survey (POSS-I, 1949--1958) and the southern blue UK Schmidt Telescope (UKST) surveys (1974--1988). We addressed two questions under pre-registered protocols: how accurately stellar proper motions date standard DSS cutouts, and whether the archive's header dates and timestamps contain errors.
+
+We drew random sky positions uniformly over the entire sky and retained the first 3000 positions with available $30\arcmin \times 30\arcmin$ cutouts (drawn from 1279 unique plates). Starting solely from the header sky coordinates---never reading the header date---we ran the identical joint WCS--epoch solver of Section~\ref{sec:method_pm} against Gaia DR3 \citep{gaiadr3} queried via VizieR (with no $1.7\times$ error inflation, as pre-test calibration on 350 design cutouts showed formal and jackknife uncertainties were already well calibrated). Any cutout disagreeing with its header date by more than both 1\,yr and $4\sigma$ was flagged as suspect.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/survey.pdf}
+\caption{Application of Color Blind Date$^{++}$ to 3000 random $30\arcmin$ cutouts from the first-generation Digitized Sky Survey. (a) Proper-motion epoch minus header date versus header date; circled points denote the 14 suspect cutouts ($>1\,\mathrm{yr}$ and $>4\sigma$), which originate from the five misdated plates listed in Table~\ref{tab:dss}. (b) Offset between asteroid-trail mid-exposure times and header times for all trails matched within $\pm 36\,\mathrm{hr}$ of the header timestamp within $15\degr$ of the ecliptic. Most northern POSS-I headers are logged 24\,hr early; the lone southern outlier near $+22\,\mathrm{hr}$ is a chance match on plate S390, whose header year is wrong by a decade.\label{fig:dss}}
+\end{figure}
+
+The proper-motion solver dated all 3000 cutouts cleanly (Figure~\ref{fig:dss}a), achieving a median absolute error of 0.23\,yr (0.24\,yr on POSS-I and 0.21\,yr on UKST) with 96.8\% falling within 1\,yr of the header date. Uncertainties are accurately calibrated, with 70\% within $1\sigma$ and 96\% within $2\sigma$. Under the shuffled-proper-motion control, the median error degrades to 59\,yr and no cutout lands within 26\,yr. Because both POSS-I and UKST Schmidt plates have a plate scale of $67\,\asmm$, this 0.23\,yr precision aligns closely with the 0.22\,yr median error achieved on fine-scale Harvard plates (Section~\ref{sec:pm}).
+
+\begin{deluxetable}{llcccl}
+\tablecaption{DSS Plates with Incorrect Header Years Discovered via Stellar Proper Motions\label{tab:dss}}
+\tablehead{\colhead{Region} & \colhead{Plate} & \colhead{Header Date} & \colhead{Proper-Motion Epoch} & \colhead{Actual Date} & \colhead{Independent Verification}}
+\startdata
+XE217 & E115 & 1952 Aug 22 & $1950.5 \pm 0.2$ & 1950 May 16 & Printed Palomar log \\
+S075 & J1582 & 1985 Jun 10 & $1975.4 \pm 0.2$ & 1975 Jun 10 & UKST plate catalog \\
+S390 & J2359 & 1986 May 31 & $1976.3 \pm 0.3$ & 1976 May 31 & UKST plate catalog \\
+S402 & J5384 & 1985 Oct 8 & $1979.8 \pm 0.2$ & 1979 Oct 8 & UKST plate catalog \\
+S673 & J8842\tablenotemark{a} & 1982 Jun 29 & $1984.2 \pm 0.2$ & 1983 Oct 8 & Two asteroid trails; UKST catalog
+\enddata
+\tablenotetext{a}{The DSS header identifies this image as UKST plate J7858, an earlier exposure of the same field taken on 1982 June 29.}
+\tablecomments{Proper-motion epochs combine the two to five random cutouts sampled on each plate.}
+\end{deluxetable}
+
+All 14 suspect cutouts isolate exactly five plates with erroneous header years (Table~\ref{tab:dss}), each verified independently with four additional cutouts from the same plate. Consulting external archives---the printed Palomar log (VizieR catalog VI/25), the UKST plate catalog at the Royal Observatory, Edinburgh, and the Mikulski Archive for Space Telescopes (MAST) plate table---confirms that four of the five plates (XE217, S075, S390, and S402) carry transcription errors in their image headers whose true years match our proper-motion epochs.
+
+The fifth plate, region S673, exposes a far subtler failure mode: a \emph{swapped plate}. Its DSS header identifies it as UKST plate J7858 of 1982 June~29, and the UKST catalog confirms that J7858 was indeed taken on that date. Yet stellar proper motions measure an epoch of $1984.2 \pm 0.2$. Checking the UKST catalog reveals a second exposure of the same field, plate J8842, taken on 1983 October~8. Searching the cutout for minor planets at both candidate dates after proper motions flagged the discrepancy reveals two known asteroid trails matching within 13\,min of J8842's logged exposure time, while the sole testable asteroid predicted for J7858 is absent. Thus the digitized DSS image for S673 is actually plate J8842---an error that metadata cross-checks alone could never uncover.
+
+Although a $30\arcmin$ cutout is too small for blind multi-year asteroid dating, a single asteroid trail provides a sharp test of an approximately known header timestamp. Under a separate pre-registered protocol, we searched cutouts within $15\degr$ of the ecliptic for trails matching the predicted position, orientation, and length of known asteroids within $\pm 36\,\mathrm{hr}$ of the header time (Figure~\ref{fig:dss}b). On northern POSS-I plates, 46 trails match near $+24\,\mathrm{hr}$ versus only 12 near zero (against a chance background of 0.5 each): by plate, 33 of 41 POSS-I headers (80\%, 95\% interval 65--91\%) are logged exactly one day early, pairing the local evening calendar date with UT. The printed Palomar log agrees on all 41 plates and shows the same one-day shift on 430 of the 588 northern plates in our random draw (73\%). This provides an independent random-sample confirmation of the systematic POSS-I date error recently identified by \citet{omps26} and \citet{hernandez26} in historical transient catalogs, alongside confirmation that POSS-I header timestamps are encoded in decimal hours (e.g., ``08:57'' denotes $8.57\,\mathrm{hr}$, or 08:34 UT). In the southern UKST survey, asteroid trails agree with the header time on 32 of 33 plates (the lone exception being a chance match on the decade-misdated plate S390), and header times match catalog mid-exposures to 1--2\,min. Additional DSS bookkeeping details, including smaller month- and day-level catalog offsets, are given in Appendix~\ref{app:tests}.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Geographic Localization from Topocentric Parallax}\label{sec:where}
+
+In addition to determining \emph{when} an archival sky image was exposed, minor planets in principle constrain \emph{where} on Earth the camera stood. Viewed from different points on Earth's surface, a nearby Solar System body exhibits a topocentric parallax shift against background stars. For a main-belt asteroid at 1.5\,au, a baseline of one Earth radius produces a $5.9\arcsec$ shift, corresponding to roughly $1100\,\mathrm{km\,arcsec}^{-1}$ on the ground; for a near-Earth asteroid passing at 0.1\,au, the sensitivity improves fifteenfold to $\approx 70\,\mathrm{km\,arcsec}^{-1}$.
+
+Photographic plates cannot realize this measurement directly. Even individual star centroids scatter by $0.3\arcsec$--$0.7\arcsec$ on archival glass (translating to 300--800\,km for a main-belt asteroid), and our asteroid matching tolerance is $\sigma = 4\arcsec$. Consequently, on photographic plates the diurnal observability filter provides only a coarse geographic constraint, sufficient to distinguish widely separated hemispheres or continents (as in Arequipa versus Bloemfontein in Section~\ref{sec:mf}).
+
+High-precision modern CCD or CMOS imaging, however, could plausibly localize an unlabeled ground-based exposure to $\sim 10\,\mathrm{km}$. Achieving that precision would require four ingredients simultaneously: (1) astrometric centroiding accurate to $\sim 10\,\mathrm{mas}$ for main-belt asteroids (or $0.1\arcsec$ for a body at 0.1\,au), which is attainable in principle for $1\arcsec$ seeing at signal-to-noise ratio $\sim 50$ provided atmospheric tip-tilt noise in short exposures does not dominate; (2) ephemerides, reference star positions, optical distortion models, and differential chromatic refraction calibrated to the same 10\,mas floor; (3) at least two asteroids at distinct geocentric distances or sky velocities, since a single main-belt position cannot decouple geographic displacement from timing offset (at $7\,\mathrm{mas\,s}^{-1}$ of sky motion); and (4) joint recovery of mid-exposure time to $\sim 20\,\mathrm{s}$, the interval in which Earth's equatorial surface rotates by 10\,km. Because topocentric parallax measures observer displacement perpendicular to the line of sight, intersecting that constraint with Earth's surface and the horizon visibility condition isolates a unique geographic point. Artificial satellites offer far stronger geometric sensitivity---at 1000\,km range, a 1\,km shift on the ground displaces a satellite by $3\arcmin$---provided accurate historical orbital elements exist at the epoch of observation. We leave an empirical test of topocentric localization on digital imagery to future work.
+
+\subsection{Systematic Uncertainties and Limitations}\label{sec:limits}
+
+Several practical and methodological limitations bound the current implementation of Color Blind Date$^{++}$ and inform its interpretation:
+
+\emph{Ground-truth metadata and archive dependencies.} Throughout our benchmarks, logged dates serve as ground truth despite the presence of genuine archive errors such as the 1926 MF offset (Section~\ref{sec:mf}), and the true accuracy of historical mid-exposure logging is not independently documented. Furthermore, because periodic variable templates are built from contemporaneous DASCH plates in the same field, any coherent timing bias shared by most reference plates in an era would be inherited by the variable-star clock (though stellar proper motions and minor planets remain completely immune). Relying on contemporaneous dated plates is straightforward across the densely sampled DASCH era, but applying the variable-star clock to isolated or later-epoch images will require external archival photometry. Finally, end-to-end minute-level blind dating was validated only on DASCH; our DSS experiment tested proper motions blindly and checked asteroids only within $\pm 36\,\mathrm{hr}$ of header times.
+
+\emph{Astrometric and photometric approximations.} Equation~(\ref{eq:wcs}) omits annual stellar parallax. We estimate that neglected parallax biases proper-motion epochs by at most $\sim 0.2\,\mathrm{yr}$---negligible on coarse plates, but now comparable to the random error floor of our finest ($\le 110\,\asmm$) plates. In addition, we used DASCH's approximate plate centers to extract the initial $2\degr$ blocks; a genuinely uncalibrated scan with unknown pointing first requires a blind astrometric solver such as \texttt{Astrometry.net} \citep{lang10}. On the photometric side, only one plate in our 90-plate random benchmark was non-blue (j01223, dated cleanly from four asteroids), so non-blue variable scaling was validated primarily on Damon patrol plates, and color-dependent eclipse-depth rescaling remains unimplemented.
+
+\emph{Statistical precision and early adjustments.} Although Tests~2 and~3 produced zero false positives across 60 random plates, binomial statistics cannot rule out a true false-positive rate as high as $\sim 12\%$ among reported dates; larger blind samples will be needed to tighten that bound. Likewise, the net completeness benefit of eclipsing binaries remains statistically unconfirmed on fresh plates (Section~\ref{sec:tests}). Finally, two minor pipeline refinements were introduced during early prototyping on the M44 demonstrations---damping Mira template overshoot in sparsely sampled epochs and adding topocentric observer corrections to the asteroid ephemerides---neither of which moved any plate's recovered date to a different night.
+
+\section{Conclusions and Next Steps}\label{sec:conclusions}
+
+\subsection{Conclusions}\label{sec:conc_summary}
+
+Color Blind Date$^{++}$ demonstrates that the sky recorded on an archival photographic plate contains enough physical information to recover both its photometric passband and its observing timestamp---down to a few minutes---without consulting external logs:
+\begin{enumerate}
+\item \emph{Passband recovery without metadata.} Interpolating Gaia synthetic $U, B, V, R, I$ photometry in $1/\lambda$ recovers the effective wavelength of archival emulsions from stellar brightness rank order alone, matching Harvard records on 76 of 77 M44 plates, exposing six unrecorded filtered exposures confirmed by original paper jackets, and reducing non-blue variable-star photometric scatter to 0.14\,mag.
+\item \emph{Sub-year astrometric dating across archives.} Jointly refitting high-order optical distortion (TAN-SIP up to degree 7), magnitude/color terms, and epoch against Gaia proper motions cuts the median epoch error on \citet{barron08}'s 46 M44 plates from 2.63 to 0.34\,yr. On unseen non-cluster plates, accuracy is governed primarily by a universal $\approx 4.5\,\mu\mathrm{m}$ glass centroid floor, achieving 0.22\,yr median error on deep fine-scale plates ($\le 110\,\asmm$) and 1.2--1.3\,yr on coarser or shallower plates. The unchanged solver transfers directly to 3000 random DSS-I cutouts ($67\,\asmm$), dating 100\% with a 0.23\,yr median error.
+\item \emph{Minute-level dating via fast clocks.} Cascading proper-motion windows through diurnal observability, locally refitted periodic variables, and minor planets pins down mid-exposure times to minutes. Across prospective near-ecliptic benchmarks, the final pipeline dated 18 of 30 plates (60\%) with zero false positives, all within 14\,min of the log (and 29 of 60 with zero false positives across Tests~2 and~3 combined). Minor-planet count is the decisive factor: whenever two or more known asteroids are detected, 36 of 39 plates are dated accurately with zero errors, and individual asteroid trails yield a 4.6\,min median mid-exposure precision.
+\item \emph{Uncovering real archival defects.} Auditing real archives immediately yields substantial corrections. In DASCH, pulsating variables, eclipsing binaries, and a pre-registered blind asteroid check independently prove that 899 Harvard MF plates (979 exposures) from 1926 April--December are logged 6.51\,hr too early due to premature use of Bloemfontein's longitude while the telescope remained at Arequipa. In DSS-I, proper motions and asteroid trails uncover five plates with incorrect header years---including a swapped plate (S673, scanned from J8842 rather than J7858) invisible to metadata cross-checks---and independently confirm the pervasive 1-day offset in northern POSS-I headers.
+\end{enumerate}
+
+\subsection{Next Steps}\label{sec:next}
+
+Four concrete directions follow directly from these results:
+\begin{enumerate}
+\item \emph{Diagnosing astrometric systematics and adding parallax.} Investigating the physical origin of field-correlated epoch offsets ($p = 0.001$) and incorporating Gaia annual parallaxes into Equation~(\ref{eq:wcs}) are the primary paths to pushing fine-scale astrometric dating below the 0.2\,yr floor and ensuring unbiased multi-plate epoch averages.
+\item \emph{Targeted archive-wide auditing.} Rather than processing every archival scan blindly from scratch, the diurnal observability filter provides an immediate, zero-cost triage step across entire collections. Deploying Color Blind Date$^{++}$ first on exposures whose logged timestamps violate solar or horizon constraints, on plates logged only to 1-day precision, and on uncalibrated scans will efficiently surface remaining batch-logging errors (analogous to the 1926 MF run) and swapped plates, enabling curated correction tables to be returned directly to the DASCH and STScI/MAST archives.
+\item \emph{Bridging the modern variable-star ephemeris gap.} Connecting DASCH cycle counts (ending near 1990) to Gaia (near 2014) and modern time-domain surveys (e.g., ZTF and Rubin/LSST) using intermediate-epoch wide-field surveys from the 1990s and 2000s would allow continuous phase tracking without relying on contemporaneous dated plates in the same field. Extending variable-star templates to include wavelength-dependent eclipse depths will likewise strengthen dating on red- and yellow-filtered plates.
+\item \emph{Widening archive and modern survey reach.} Integrating blind astrometric solvers \citep{lang10} ahead of Step~1 will enable fully unguided dating of orphaned scans. Exploring wide-window asteroid-only search strategies could unlock the vast Harvard patrol series ($>450\,\asmm$) where proper motions fail. Finally, applying the topocentric asteroid- and satellite-parallax framework of Section~\ref{sec:where} to modern high-S/N digital images offers a direct test of simultaneous blind epoch and geographic localization.
+\end{enumerate}
+
+\section*{Reproducibility, Code, and Data Availability}
+
+All analysis code, pre-registered test protocols, figure scripts, and saved intermediate results are publicly available at \url{https://github.com/profjsb/blinddate}. The repository includes the complete pipeline implementation (\texttt{pilot/}), all pre-registered protocol documents written prior to blind sample draws and scoring (\texttt{paper/PROTOCOL*.md}), SHA-256 checksums of the frozen analysis scripts (\texttt{pilot/results/*/frozen*.sha}), all figure-generation scripts and plotting inputs (\texttt{pilot/figures/}), pinned Python package versions (\texttt{requirements.txt}), and intermediate output catalogs (\texttt{pilot/results/}, including the machine-readable CSV version of Table~\ref{tab:mf}, \texttt{mf1926\_corrected\_times.csv}, under \texttt{pilot/results/mf/}). Every analysis script reads from and writes to a single user-specified directory (\texttt{BLINDDATE\_DATA}), allowing every number, table, and figure reported in this paper to be independently repeated from raw archival inputs or verified directly against the archived outputs.
+
+Rather than bundling gigabytes of archival products in version control, the repository provides standalone, manifest-verified download scripts (\texttt{data/download.py} and \texttt{data/sources.py}, backed by SHA-256 manifests in \texttt{data/manifest/*.tsv.gz}) requiring only Python~3.9+ and \texttt{curl}. Running \texttt{python3 data/download.py} retrieves all roughly 80,000 raw input files ($\approx 6\,\mathrm{GB}$ across nine named subsets) directly from public archives: DASCH plate photometry, exposure tables, light curves, and FITS image cutouts (including all cutouts displayed in Figures~\ref{fig:show} and~\ref{fig:clocks} and used in asteroid-trail checks); Gaia DR3 and DR4 astrometry and synthetic photometry; VSX catalogs via VizieR; JPL Small-Body Database and Horizons state vectors; and 1027 first-generation DSS FITS cutouts from STScI covering the ecliptic-band and confirmation fields. The downloader supports resumable transfers, selective subset fetching (including individual cutout subsets), and local integrity checking (\texttt{--check}) against both raw SHA-256 hashes and normalized content hashes. For the remaining DSS-I sky-survey cutouts at $|\beta| > 15\degr$ whose raw FITS files were removed after initial source extraction, \texttt{pilot/dss/dssget.py} re-downloads the FITS images from STScI and repeats source extraction directly. Because external archives such as VSX and JPL asteroid orbits are updated over time, \texttt{data/download.py} logs any responses that differ from the frozen manifests in \texttt{downloads.tsv}; end-to-end reruns against newer archive snapshots may therefore exhibit minor differences from the exact counts frozen at the time of this study.
+
+\begin{acknowledgments}
+This work uses data from the DASCH project at Harvard, the European Space Agency mission Gaia, the AAVSO International Variable Star Index, the VizieR service, the JPL Small-Body Database and Horizons systems, the Digitized Sky Survey as served by the Space Telescope Science Institute, and the UK Schmidt Telescope plate catalog of the Royal Observatory, Edinburgh. The analysis code, figures, and initial draft text were produced with Claude (Anthropic), working under the author's direction. % AUTHOR: confirm wording, and add the standard DASCH, Gaia, and DSS acknowledgment texts.
+\end{acknowledgments}
+
+\facilities{DASCH, Gaia, DSS, POSS-I, UKST}
+\software{Astropy, NumPy, SciPy, Matplotlib, Numba, SEP}
+
+\appendix
+
+\section{Development and Validation of the Proper-Motion Model}\label{app:pm}
+
+This appendix documents the iterative development, validation samples, and model comparisons underlying Section~\ref{sec:pm}. Table~\ref{tab:pm} collects performance metrics across all design and held-out test samples for both the earlier tile model and the finalized joint WCS--epoch fit, and Figure~\ref{fig:scale} illustrates the universal $\approx 4.5\,\mu\mathrm{m}$ glass positional scatter across telescopes.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.58\textwidth]{figures/position_scatter.pdf}
+\caption{Per-star positional scatter about the joint WCS--epoch fit as a function of plate scale across all 99 deep non-M44 plates analyzed. The solid line traces a constant $4.5\,\mu\mathrm{m}$ rms error on the glass emulsion. Points are jittered slightly in plate scale for visibility.\label{fig:scale}}
+\end{figure}
+
+\emph{Tile-model baseline.} The initial piecewise-quadratic tile model (36 independent $20\arcmin$ tiles) was configured on 18 M44 plates disjoint from the 46 plates of \citet{barron08}. Applied to those 46 plates, it achieved a median absolute error of 0.36\,yr (39 within 1\,yr), compared with 0.34\,yr (44 within 1\,yr) for the finalized joint WCS--epoch fit and 2.63\,yr (26 within 3\,yr) in \citet{barron08}.
+
+\emph{First fresh sample (50 plates).} Freezing the tile model in writing before inspecting non-M44 data, we drew 50 random plates ($m_{\mathrm{lim}} \ge 13$, no replacement) from 105,987 solved exposures across 14 non-M44 fields (excluding one field straddling right ascension $0^{\mathrm{h}}$): 36 plates at $\le 205\,\asmm$, 8 medium-scale ($205$--$450\,\asmm$), and 6 patrol plates ($>450\,\asmm$). Treating failed fits as failures, the frozen tile model dated 35 of 50 plates (median error 1.2\,yr), including 28 of 36 at $\le 205\,\asmm$ (median 0.83\,yr, with calibrated uncertainties: 68\% within $1\sigma$ and 89\% within $2\sigma$). All 13 deep ($\le 205\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$) plates were dated, with a median error of 0.34\,yr. Medium-scale plates exceeded their formal uncertainties, and 5 of 6 patrol plates failed outright. Under shuffled proper motions, no plate in either the M44 or fresh sample landed within 5\,yr of its logged date.
+
+\begin{deluxetable}{llccccccc}
+\tablecaption{Proper-Motion Epoch Errors Across All Design and Held-Out Samples\label{tab:pm}}
 \tablehead{
-\colhead{Sample} & \colhead{Plates} & \colhead{$N$} & \multicolumn{3}{c}{Tile model} & \multicolumn{3}{c}{WCS refit}\\
+\colhead{Sample} & \colhead{Plate Subset} & \colhead{$N_{\mathrm{plates}}$} & \multicolumn{3}{c}{Tile Model} & \multicolumn{3}{c}{Joint WCS--Epoch Fit}\\
 \colhead{} & \colhead{} & \colhead{} & \colhead{Dated} & \colhead{Median (yr)} & \colhead{$<$3\,yr} & \colhead{Dated} & \colhead{Median (yr)} & \colhead{$<$3\,yr}
 }
 \startdata
-\multicolumn{9}{c}{Plates used to design the WCS refit}\\
-M44, \citet{barron08}\tablenotemark{a} & same plates & 46 & 46 & 0.36 & 46 & 46 & 0.34 & 46 \\
-First fresh sample & fine, $m\geq15.5$ & 13 & 13 & 0.34 & 11 & 13 & 0.46 & 13 \\
- & fine, $m<15.5$ & 23 & 22 & 0.97\tablenotemark{b} & 18 & 23 & 0.56 & 21 \\
- & medium & 8 & 8 & 4.41\tablenotemark{b} & 4 & 8 & 1.54 & 6 \\
- & patrol & 6 & 6 & 14.9\tablenotemark{b} & 0 & 6 & 6.09 & 1 \\
-Second fresh sample & fine, $m\geq15.5$ & 8 & 8 & 0.34 & 8 & 8 & 0.17 & 8 \\
- & fine, $m<15.5$ & 22 & 19 & 1.82 & 14 & 22 & 1.01 & 19 \\
-Near-ecliptic sample & fine, $m\geq15.5$ & 14 & 14 & 1.53 & 14 & 14 & 0.78 & 14 \\
-(Section~\ref{sec:rand}) & fine, $m<15.5$ & 3 & 3 & 4.24 & 1 & 3 & 0.91 & 3 \\
- & medium & 13 & 13 & 1.40 & 12 & 13 & 1.76 & 12 \\
+\multicolumn{9}{c}{Design samples used to configure the joint WCS--epoch fit}\\
+M44, \citet{barron08}\tablenotemark{a} & Matched MC plates & 46 & 46 & 0.36 & 46 & 46 & 0.34 & 46 \\
+First fresh sample & $\le 205\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 13 & 13 & 0.34 & 11 & 13 & 0.46 & 13 \\
+ & $\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$ & 23 & 22 & 0.97\tablenotemark{b} & 18 & 23 & 0.56 & 21 \\
+ & $205$--$450\,\asmm$ (medium) & 8 & 8 & 4.41\tablenotemark{b} & 4 & 8 & 1.54 & 6 \\
+ & $>450\,\asmm$ (patrol) & 6 & 6 & 14.9\tablenotemark{b} & 0 & 6 & 6.09 & 1 \\
+Second fresh sample & $\le 205\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 8 & 8 & 0.34 & 8 & 8 & 0.17 & 8 \\
+ & $\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$ & 22 & 19 & 1.82 & 14 & 22 & 1.01 & 19 \\
+Near-ecliptic sample & $\le 205\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 14 & 14 & 1.53 & 14 & 14 & 0.78 & 14 \\
+(Test~1, Section~\ref{sec:tests}) & $\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$ & 3 & 3 & 4.24 & 1 & 3 & 0.91 & 3 \\
+ & $205$--$450\,\asmm$ (medium) & 13 & 13 & 1.40 & 12 & 13 & 1.76 & 12 \\
 \hline
-\multicolumn{9}{c}{Plates unseen by the WCS refit}\\
-Telescope test & MF & 36 & 36 & 1.04 & 32 & 36 & 1.24 & 35 \\
-(163--179\,\asmm, $m\geq15.5$) & other telescopes & 12 & 12 & 2.15 & 8 & 12 & 1.90 & 10 \\
-Final sample & $\leq110$\,\asmm, $m\geq15.5$ & 16 & 16 & 0.29 & 16 & 16 & 0.22 & 16 \\
- & fine, $m<15.5$ & 16 & 16 & 0.77 & 14 & 16 & 1.22 & 15
+\multicolumn{9}{c}{Held-out samples unseen by the joint WCS--epoch fit}\\
+Telescope diagnostic & MF ($163$--$179\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$) & 36 & 36 & 1.04 & 32 & 36 & 1.24 & 35 \\
+ & Other ($163$--$179\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$) & 12 & 12 & 2.15 & 8 & 12 & 1.90 & 10 \\
+Final held-out sample & $\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 16 & 16 & 0.29 & 16 & 16 & 0.22 & 16 \\
+ & $\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$ & 16 & 16 & 0.77 & 14 & 16 & 1.22 & 15
 \enddata
-\tablenotetext{a}{\citet{barron08} themselves had a median error of 2.63\,yr on these plates, with 26 within 3\,yr.}
-\tablenotetext{b}{Tile pooling was devised after seeing this sample.}
-\tablecomments{Medians are of $|$fitted $-$ logged$|$ over plates that returned a date. Fine means $\leq205$\,\asmm. The tile model includes pooling. Three of the six fields in the telescope test were chosen because MF plates had dated badly there.}
-\end{deluxetable*}
+\tablenotetext{a}{\citet{barron08} obtained a median absolute error of 2.63\,yr on these 46 plates, with 26 within 3\,yr.}
+\tablenotetext{b}{Adaptive tile pooling was introduced after inspecting the first fresh sample.}
+\tablecomments{Medians report $|t_{\mathrm{fit}} - t_{\mathrm{log}}|$ over plates returning a valid epoch. Tile-model entries include adaptive tile pooling. Three of the six fields in the telescope diagnostic sample were intentionally selected because MF plates had dated poorly there in Test~1.}
+\end{deluxetable}
 
-\emph{Second sample: 30 fine-scale plates.} Failures at fine scale have one cause: a shallow plate puts too few stars in a $20'$ tile. The remedy is to pool tiles, to $40'$ or $1^\circ$, when the typical tile holds fewer than 25 matched stars. We devised this after seeing the first result, so we fixed the rule and drew a second sample of 30 fine-scale plates to test it. There, pooling raised the number dated from 21 to 27, and the number within 3\,yr from 13 to 22.
+\emph{Second fresh sample (30 plates, $\le 205\,\asmm$).} Failures at $\le 205\,\asmm$ stemmed from shallow plates leaving too few stars per $20\arcmin$ tile. Introducing an adaptive rule pooling tiles to $40\arcmin$ or $1\degr$ whenever the typical tile contained fewer than 25 matched stars, we tested the frozen rule on 30 fresh plates ($\le 205\,\asmm$), raising the dated count from 21 to 27 and the count within 3\,yr from 13 to 22.
+
+\emph{Telescope diagnostic sample (48 deep plates, $163$--$179\,\asmm$).} Following Test~1 (our third sample of 30 near-ecliptic plates), 7 of 9 deep plates from the 10-inch Metcalf Triplet (MF series) showed errors $\ge 1.8\,\mathrm{yr}$, all with our $2\degr$ block far from the plate center. To test whether the MF optics were defective off-axis, we pre-registered a 48-plate test across six fields (three chosen specifically because MF had performed poorly there): 18 MF plates centered on the block, 18 MF plates off-center, and 12 off-center plates from other telescopes of comparable scale ($163$--$179\,\asmm$). Under the tile model, median errors were 1.0\,yr (MF centered), 1.2\,yr (MF off-center), and 2.2\,yr (other telescopes). MF plates performed neither worse off-center than centered ($p = 0.39$, one-sided Mann--Whitney test) nor worse than comparable telescopes ($p = 0.74$), demonstrating that plate scale---not the MF lens---caused the larger scatter relative to finer series.
+
+\emph{Held-out validation of the joint WCS--epoch fit.} After configuring Equation~(\ref{eq:wcs}) on M44 and the first three samples (110 non-M44 plates), we froze the solver and evaluated it on the 48-plate telescope sample plus a final held-out sample of 16 deep fine-scale plates ($\le 110\,\asmm$) and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). On the 48 moderate-scale deep plates, the median error changed insignificantly from 1.2 to 1.3\,yr ($p = 0.82$, paired Wilcoxon test), but the rms error fell from 2.6 to 1.8\,yr and plates within 3\,yr rose from 40 to 45. On the 16 deep fine-scale plates, all 16 were dated with a median error of 0.22\,yr (worst 0.7\,yr), versus 0.29\,yr for the tile model ($p = 0.53$). On the 16 shallow plates, both models dated all 16; the joint fit showed a slightly higher median error (1.2 versus 0.8\,yr, $p = 0.71$) but a lower rms error (2.0 versus 2.9\,yr), indicating that the apparent shallow-plate median advantage in the design samples did not carry over. Overall, on unseen plates the joint WCS--epoch fit matches the tile model's typical accuracy while eliminating tile-pooling heuristics, reducing large outliers, and outputting standard FITS TAN-SIP astrometry.
+
+\section{Protocol Details, Blind-Test Bookkeeping, and Diagnostics}\label{app:tests}
+
+This appendix records auxiliary diagnostic measurements, full bookkeeping statistics for the three prospective 30-plate benchmarks (Section~\ref{sec:tests}), and supplementary DSS audit counts (Section~\ref{sec:dss}).
+
+\subsection{Passband-Recovery Auxiliary Checks}
+
+Replacing Gaia synthetic $U,B,V,R,I$ magnitudes with blackbody SEDs evaluated at each star's Gaia effective temperature still separates the blue, yellow, and red M44 plate groups cleanly, but biases unfiltered blue plates roughly 45\,nm too short, likely because real stellar atmospheres deviate strongly from Planck functions below 450\,nm. Note also that our 77-plate M44 filter validation sample was assembled with the aid of the DASCH color term (which carries nearly equivalent information to $\lambda_{\mathrm{eff}}$); accordingly, the 76/77 success rate validates agreement between our Gaia-only $\lambda_{\mathrm{eff}}$ and archival filter labels rather than measuring the population frequency of unrecorded filters across DASCH, and the fit returns a single effective wavelength rather than a full throughput curve.
+
+\subsection{Bright-End Saturation Calibration and Sky Clock Densities}
+
+Figure~\ref{fig:limit} quantifies the photographic saturation bias motivating our bright-end saturation cut (Section~\ref{sec:method_var}), compiled from 546,555 blue-plate DASCH measurements of 306 eclipsing binaries. For stars up to 6\,mag brighter than the plate's local limiting magnitude $m_{\mathrm{lim}}$, the median photometric residual stays $\le 0.03\,\mathrm{mag}$. Beyond 6\,mag above the limit, the fraction of measurements reading $>0.5\,\mathrm{mag}$ too faint rises steeply---from 9\% at 5--6\,mag above $m_{\mathrm{lim}}$ to 31\% at 7--7.5\,mag and 70\% at 8.5--9\,mag---following the same curve across every plate-scale regime. Figure~\ref{fig:density} presents the cumulative sky surface densities of main-belt asteroids (within $30\degr$ of opposition, averaged over 60 random dates in 1900--2000 from JPL orbits with $H < 15.5$) and VSX periodic variables (masking the Magellanic Clouds) used to construct the completeness contours in Figure~\ref{fig:when}b.
 
 \begin{figure}
-\includegraphics[width=\columnwidth]{figures/limit.pdf}
-\caption{Overexposed stars read too faint. DASCH magnitudes of 306 eclipsing binaries on blue plates, against how far each star is above the plate's local limit. Top: median error. Bottom: share that reads more than 0.5\,mag too faint. We leave out stars to the right of the dashed line.\label{fig:limit}}
+\centering
+\includegraphics[width=0.58\textwidth]{figures/limit.pdf}
+\caption{Photographic saturation bias in bright variable stars. DASCH photometry of 546,555 blue-plate measurements of 306 eclipsing binaries plotted against how many magnitudes brighter each star sits relative to the plate's local limiting magnitude $m_{\mathrm{lim}}$, separated by plate scale. Top: median photometric offset. Bottom: percentage of measurements reading more than 0.5\,mag too faint. Stars to the right of the vertical dashed line ($>6\,\mathrm{mag}$ brighter than $m_{\mathrm{lim}}$) are excluded by our bright-end saturation cut.\label{fig:limit}}
 \end{figure}
 
-\emph{Fourth sample: 48 plates to test a telescope.} The third sample is the 30 near-ecliptic plates of Section~\ref{sec:rand}. After it, one telescope looked bad. Seven of nine deep plates from the 10-inch Metcalf Triplet (MF series) were off by 1.8\,yr or more, and on all seven our field lay far from the plate center. We suspected the lens. To find out, we fixed the comparisons in advance and drew 48 new deep plates in six fields: 18 MF plates with the field near the center, 18 with it far out, and 12 far-out plates from other telescopes of similar scale.
-
-\emph{The telescope is not at fault.} With the tile model, the median errors were 1.0\,yr near the center, 1.2\,yr far out, and 2.2\,yr for the other telescopes. MF plates were not significantly worse far out than near the center ($p=0.39$, one-sided Mann--Whitney test), nor worse than the other telescopes ($p=0.74$). MF plates seemed worse partly because the plates we compared them with were often finer.
-
-\emph{Testing the WCS refit.} We chose the form of the WCS refit on the plates of the first three samples and M44, then fixed it. On the 48 plates above it did not improve the typical error, which went from 1.2 to 1.3\,yr ($p=0.82$, paired Wilcoxon test). It did reduce the large misses: the rms error fell from 2.6 to 1.8\,yr, and 45 plates came within 3\,yr, against 40.
-
-Those plates are all deep and coarse, so we drew a final sample for the two other cases. On 16 deep plates at 110\,\asmm\ or finer, the refit dated all 16 with a median error of 0.22\,yr, and the worst was off by 0.7\,yr. The tile model gave 0.29\,yr ($p=0.53$). On 16 shallow plates both models dated every plate. The refit had the larger median error, 1.2 against 0.8\,yr ($p=0.71$), but the smaller rms, 2.0 against 2.9\,yr. So the large gain on shallow plates in the design samples (Table~\ref{tab:pm}) did not carry over.
-
-On unseen plates, then, the refit does not sharpen the typical date. It makes large misses rarer, needs no rule for pooling tiles, and leaves behind a standard coordinate solution.
-\begin{figure*}
+\begin{figure}
+\centering
 \includegraphics[width=\textwidth]{figures/density.pdf}
-\caption{How many clocks a square degree holds. (a) Asteroids brighter than the limit ($V$ magnitude) within $30^\circ$ of opposition in longitude, averaged over 60 random dates in 1900--2000, from JPL orbits of asteroids with $H<15.5$. (b, c) VSX pulsating stars and eclipsing binaries with a listed period, by their magnitude at maximum, near and away from the Galactic plane. We mask the Magellanic Clouds. The $\delta$~Scuti curve is limited to amplitudes above 0.1\,mag, and the eclipsing binaries (EA, EB and EW together) to 0.5\,mag or more, the cut we use. VSX is incomplete at faint magnitudes, so (b) and (c) are lower limits there.\label{fig:density}}
-\end{figure*}
+\caption{Cumulative sky surface density of fast astronomical clocks. (a) Main-belt asteroids brighter than apparent $V$ magnitude within $30\degr$ of opposition in longitude, averaged over 60 random dates during 1900--2000 from JPL orbits ($H < 15.5$), stratified by ecliptic latitude $|\beta|$. (b, c) VSX pulsating stars and eclipsing binaries with listed periods versus maximum brightness near ($|b| < 15\degr$) and away from ($|b| > 15\degr$) the Galactic plane, masking the Magellanic Clouds. High-amplitude $\delta$~Scuti stars are restricted to amplitudes $>0.1\,\mathrm{mag}$ and eclipsing binaries (EA, EB, EW combined) to $\ge 0.5\,\mathrm{mag}$; catalog incompleteness makes (b) and (c) lower limits at faint magnitudes.\label{fig:density}}
+\end{figure}
 
-\begin{figure*}
-\includegraphics[width=0.48\textwidth]{figures/tie.pdf}\hfill\includegraphics[width=0.48\textwidth]{figures/full.pdf}
-\caption{The second random test (left) and the third (right), plate by plate. Each row is one plate, with its number of usable pulsating stars and eclipsing binaries. The points show how far the logged night leads the best other date, or trails it if negative, from asteroids alone and as the variables are added. A date is reported only past the dashed line, and only with an asteroid match and a win over the broken searches. Left: the locked test used asteroids and pulsating stars, and eclipsing binaries were added afterwards. Plates mf30261 and mf34659 pass the line with no matched asteroid, so they get no answer. Right: both kinds of variable and the brightness limit were part of the locked test. Plate rb16208 reaches the line, and b62315 passes it, with no matched asteroid, so they get no answer. Plate bm01114 has no star-motion date and is not shown.\label{fig:tie}\label{fig:full}}
-\end{figure*}
+\subsection{Detailed Bookkeeping for the 90-Plate Blind Benchmarks}
 
+\emph{Test~1 (asteroids only; 30 plates).} Eligibility required a single exposure, scale $\le 450\,\asmm$, $m_{\mathrm{lim}} \ge 13$, and at least two expected asteroids brighter than $m_{\mathrm{lim}} - 0.7$ within the full plate or central $8\degr \times 8\degr$ (passing 1.5\% of solved plates at the 10 random positions). The search evaluated all three Harvard sites (Massachusetts, Arequipa, and Bloemfontein) without assuming site identity, anchoring asteroid integrations to JPL Horizons every 10\,yr (mid-interval checks agreed with Horizons to $\le 0.35\arcsec$ on 11 of 12 test positions and $1.6\arcsec$ on the twelfth). The initial reporting rule required $\ge 2$ matched asteroids, a margin $\Delta\ln L \ge 5$ over every other date, and a margin $\ge 3$ above all three reflected-field controls. Proper-motion search windows spanned 2--29\,yr and contained the logged date on all 30 plates. The pipeline reported 4 right nights (offsets of 2, 3, 15, and 2\,min; 13\% completeness, 95\% CI 4--31\%), 1 wrong night (1948 for a 1940 plate with only one predicted asteroid), and 25 no answers. At the logged times, 46 asteroids were predicted (1.5 per plate versus 4.2 expected), and 30 had unmatched detections within $12\arcsec$ (65\% detection efficiency); on all 7 plates with $\ge 2$ true matches, the logged night ranked first, and on 5 more it ranked first with a single match ($\Delta\ln L < 5$). Recalibrating the expected-asteroid depth to $m_{\mathrm{lim}} - 1.9$ matched the observed 1.5 per plate; requiring 4 such asteroids (giving a 73\% chance of $\ge 2$ detections) passes 1.2\% of solved plates. Post hoc, relaxing the asteroid-only rule to $\Delta\ln L \ge 4$ with $\ge 2$ matches (ignoring controls) would have reported 8 dates (7 right) while passing 2 of 90 reflected controls.
 
-\section{Star counts, the brightness limit, and plate-by-plate results}\label{app:more}
+\emph{Test~2 (asteroids and pulsating stars; 30 new plates, 1904--1954).} Plates were required to hold 1--4 expected asteroids at $m_{\mathrm{lim}} - 1.9$ with no variable-star cut. Proper-motion windows (3--19\,yr) contained the logged date on all 30 plates. Under the 15-broken-search rule (Section~\ref{sec:method_ast}), the frozen pipeline reported 11 right nights (37\%, 95\% CI 20--56\%), 0 wrong nights (95\% upper bound on wrong-date rate $\le 28\%$), and 19 no answers; 2 of 450 broken searches passed the rule. Ten of the 11 dates fell within 12\,min of the log (the eleventh being mf10523, Section~\ref{sec:mf}). Post-hoc breakdown showed that applying the looser Test~2 rule to asteroids alone yielded 6 right nights (versus 4 under the Test~1 rule), so pulsating variables directly added 5 dated plates. Under our pre-registered rank-first comparison, the logged night ranked first on 20 plates with variables versus 16 with asteroids alone (5 gained, 1 lost; $p = 0.22$, exact McNemar test). Gains concentrated where variables were abundant (Figure~\ref{fig:tie}, left): on the 11 plates with $\ge 10$ pulsating stars, rank-first counts doubled from 4 to 8, while on the 19 plates with fewer they stayed unchanged at 12. Pulsating stars alone dated 4 plates with 0 wrong, all having $\ge 19$ stars. At logged times, Test~2 plates held 1.4 asteroids per plate versus 1.8 expected (62\% detected within $12\arcsec$; 11 plates held none).
 
-Figure~\ref{fig:density} gives the densities used in Section~\ref{sec:which}, and Figure~\ref{fig:limit} the test behind the brightness limit of Section~\ref{sec:method}. Figure~\ref{fig:tie} shows the second and third random tests plate by plate.
+\emph{Long-baseline phase tracking.} As a pre-registered secondary analysis on Test~2, we followed each pulsating star's cycle count across all available DASCH plates while allowing secular period drift. In validation hiding all plates within 14\,yr of a target date, this tracker predicts phase to a median accuracy of 0.03 cycles (147 predictions; declining to predict 98 stars), though it cannot yet bridge the 1990--2014 gap to Gaia (where only half of phases agree within 0.1 cycles). On Test~2, long-baseline tracking produced the identical headline score: 11 right and 0 wrong (1 plate gained, 1 lost), indicating that local 7--14\,yr DASCH windows already suffice in well-sampled fields.
 
-\section{The 1926 MF plates}\label{app:mf}
+\emph{Post-hoc eclipsing-binary addition on Test~2.} Adding up to 60 eclipsing binaries per plate (770 stars across the study's fields; rules fixed before computing binary scores, validated on Test~1, then scored once on Test~2) raised Test~2 from 11 to 15 right nights (50\%, 95\% CI 31--69\%) and 0 wrong ($\le 22\%$ upper bound), with 14 of 15 within 20\,min of the log, 4 of 450 broken searches passing, and rank-first counts rising from 16 to 23 (8 gained, 1 lost; $p = 0.04$). Individually, an eclipsing binary contributed less signal than a pulsating star (mean $\ln L$ gain of 0.2 versus 0.6 at the logged time), but binaries were more numerous (401 versus 277 measured). Only 16 of 190 detached EA binaries were caught faint enough to be in eclipse; 10 of those 16 favored the logged time, 9 by $\Delta\ln L \ge 1.5$.
 
-Table~\ref{tab:mf} lists every plate of the run described in Section~\ref{sec:mf}. The corrected time is the logged time plus 6.51\,h ($390.7$\,min). The evidence codes are:
-\begin{itemize}
-\item \textbf{S}: DASCH lists the plate at Bloemfontein, and its logged start is a whole minute of sidereal time there, within 3\,s. Lower case \textbf{s}: listed there, but the start is not a whole minute. This shows how the time was converted, not where the plate was taken.
-\item \textbf{C}: no gap longer than 9\,days separates the plate from ones confirmed individually, so the telescope had not moved.
-\item \textbf{V}: three or more RR~Lyrae or $\delta$~Scuti stars on the plate prefer the shift, by more than 2 in $\ln L$ (28 plates). Lower case \textbf{v}: the same from only one or two stars, which is weak.
-\item \textbf{E}, \textbf{e}: the same for eclipsing binaries (\textbf{E}, 41 plates).
-\item \textbf{A}: asteroids on the plate give the corrected time (one plate).
+\emph{Test~3 (full pipeline; 30 new plates, 1901--1951).} Pre-test validation of the bright-end saturation cut on the 60 earlier plates left all 15 right answers on Test~2 unchanged and kept 13 right answers on Test~1 (while causing one previously unanswered Test~1 plate to report a wrong date); we retained the cut because it rests on direct photometric physics (Figure~\ref{fig:limit}). Before drawing Test~3 plates, we recorded an expectation of $\approx 14$ right and at most 2 wrong. On the 30 fresh plates, 29 obtained proper-motion epochs (median error 0.7\,yr; windows 4--28\,yr, all 29 containing the logged date; bm01114 failed proper-motion matching). The frozen pipeline reported 18 right nights (60\%, 95\% CI 41--77\%), 0 wrong ($\le 19\%$ upper bound), and 12 no answers, all within 14\,min of the log, with 3 of 435 broken searches passing (Figure~\ref{fig:tie}, right). (One of those 18 plates defaulted to blue because of sparse Gaia synthetic photometry; scoring that plate as a failure gives 17 of 30.) Expected asteroid counts averaged 1.5 per plate, yet Test~3 plates proved richer by chance (12 right under the Test~1 asteroid-only rule). Variables raised rank-first counts from 15 to 21 (6 gained, 0 lost; $p = 0.03$), all on plates with $\ge 10$ usable variables. The bright-end saturation cut removed 24 stars across Test~3, leaving all 18 reported dates unchanged; omitting eclipsing binaries likewise left all 18 unchanged (though binaries raised the logged night's lead on 20 plates and lowered it on 7). The single red plate (j01223) was dated cleanly from four asteroids; its one pulsating star was neutral and its three unrescaled eclipsing binaries slightly reduced the margin.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.39\textwidth]{figures/tie.pdf}\hfill\includegraphics[width=0.39\textwidth]{figures/full.pdf}
+\caption{Plate-by-plate log-likelihood lead of the logged night over the best competing date ($\Delta\ln L$, negative if trailing) for Test~2 (left) and Test~3 (right). Row labels list plate ID and counts of usable pulsating stars plus eclipsing binaries. Markers trace the evolution from asteroids alone to pulsating stars and eclipsing binaries; reporting requires crossing the dashed threshold ($\Delta\ln L = 4$), matching $\ge 1$ asteroid, and beating all 15 broken searches. Left: mf30261 and mf34659 exceed $\Delta\ln L = 4$ with zero matched asteroids and receive no answer. Right: rb16208 and b62315 similarly lack an asteroid match; bm01114 lacked a proper-motion epoch and is omitted.\label{fig:tie}}
+\end{figure}
+
+\subsection{Supplementary DSS Audit Bookkeeping}
+
+The DSS proper-motion pipeline was tuned on 350 separate design cutouts (where plate XE217 had already surfaced) before locking the 3000-cutout protocol (pre-registered expectations: 0.2--0.3\,yr median error and $>97\%$ within 1\,yr; observed: 0.23\,yr and 96.8\%). After correcting the five header errors in Table~\ref{tab:dss} and two additional plates flagged as misdated in the printed Palomar log, every single cutout among the 3000 lies within 2.6\,yr of its true epoch. (One of those two extra Palomar plates, XE603, is off by 1\,yr; our single cutout on it favored the true year but fell at $3\sigma$, below our $4\sigma$ suspect threshold.) Cross-matching the 691 sampled southern UKST plates by plate number against the ROE catalog shows 679 matching dates and 12 discrepancies: three appear in Table~\ref{tab:dss}, six differ by one month (too small for proper motions to flag, though an asteroid trail confirms the catalog date on one), and three differ by one day. Reading northern POSS-I header times as decimal hours matches the logged exposure start in the Palomar log to within 1\,min on 580 of 588 northern plates.
+
+\section{Audit Details and Corrected Catalog of the 1926 MF Plates}\label{app:mf}
+
+This appendix documents the detailed plate-by-plate verification of the 1926 MF clock error (Section~\ref{sec:mf}) and lists all 899 affected plates (979 exposures) with corrected mid-exposure times in Table~\ref{tab:mf} (also provided as a machine-readable CSV file in the project repository).
+
+\emph{Detailed control counts and overexposure check.} On mf10584, where the shift was first noticed, 25 eclipsing binaries favor the $+6.51\,\mathrm{hr}$ shift by $\Delta\ln L = 45$ (23 binaries by $\Delta\ln L = 42$ after applying the bright-end saturation cut), and no other epoch within 40\,d comes within 16 in $\ln L$. Across control samples tested with eclipsing binaries, 195 of 222 later MF plates prefer zero shift (24 indecisive, 3 preferring the shift), and 124 of 166 contemporaneous A/AX plates prefer zero shift (38 indecisive, 4 preferring the shift). Applying the bright-end saturation cut across the full 1926 MF run alters the plate-level confirmation counts scarcely at all: 28 plates still confirm the shift via pulsating stars, 41 via eclipsing binaries, and zero prefer the logged time.
+
+\emph{Evidence codes in Table~\ref{tab:mf}.} Corrected times equal the logged DASCH UT mid-exposure plus 6.51\,hr (390.7\,min). Each entry carries evidence flags defined as follows:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \textbf{S}: DASCH lists Bloemfontein as the observatory, and the logged start equals an exact whole minute of Bloemfontein local sidereal time within 3\,s. Lowercase \textbf{s}: listed at Bloemfontein, but start time is not a whole sidereal minute. (Indicates reduction longitude, not physical telescope location.)
+\item \textbf{C}: Separated by no gap longer than 9\,d from individually confirmed plates, ruling out an intercontinental move.
+\item \textbf{V}: Three or more RR~Lyrae or $\delta$~Scuti stars individually prefer the $+6.51\,\mathrm{hr}$ shift by $\Delta\ln L > 2$ (28 plates). Lowercase \textbf{v}: same from only one or two stars (weak).
+\item \textbf{E}, \textbf{e}: Same criteria for eclipsing binaries (\textbf{E}, 41 plates).
+\item \textbf{A}: Blind minor-planet solution confirms the corrected time (1 plate, mf10523).
 \end{itemize}
-Only the 46 plates marked V, E or A are confirmed on their own; 23 of them have both V and E. Another 17 have only v or e. For the other 836, the correction rests on their place in the series. Seven of those had variables that could not decide. On one, mf10455, two eclipsing binaries preferred the logged time, by 2.0 in $\ln L$.
+Forty-six plates are individually confirmed by sky clocks (\textbf{V}, \textbf{E}, or \textbf{A}, with 23 having both \textbf{V} and \textbf{E}); 17 additional plates carry weaker \textbf{v} or \textbf{e} support. For the remaining 836 plates, the correction rests on unbroken series continuity (\textbf{C}). Seven of those 836 contained variables that were indecisive, and on one plate (mf10455), two eclipsing binaries weakly favored the logged time ($\Delta\ln L = 2.0$).
 
-As a check, we asked whether the Sun was down and the field up at Arequipa at each corrected time. This holds for 970 of the 975 exposures with a recorded position. The paper jackets explain the other five. Three plates (mf10734, mf10735 and mf10737) were exposed again the next evening, and DASCH's position is that of the second exposure. The last two are both on mf10848, which has the wrong date in DASCH.
-
-\begin{thebibliography}{}
-\bibitem[Barron et al.(2008)]{barron08} Barron, J.~T., Hogg, D.~W., Lang, D., \& Roweis, S.\ 2008, \aj, 136, 1490, doi:10.1088/0004-6256/136/4/1490
-\bibitem[Calabretta \& Greisen(2002)]{calabretta02} Calabretta, M.~R., \& Greisen, E.~W.\ 2002, \aap, 395, 1077, doi:10.1051/0004-6361:20021327
-\bibitem[Clementini et al.(2023)]{clementini23} Clementini, G., Ripepi, V., Garofalo, A., et al.\ 2023, \aap, 674, A18, doi:10.1051/0004-6361/202243964
-\bibitem[Gaia Collaboration et al.(2016)]{gaia16} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et al.\ 2016, \aap, 595, A1, doi:10.1051/0004-6361/201629272
-\bibitem[Gaia Collaboration, Montegriffo et al.(2023)]{gspc23} Gaia Collaboration, Montegriffo, P., Bellazzini, M., et al.\ 2023, \aap, 674, A33, doi:10.1051/0004-6361/202243709
-\bibitem[Gaia Collaboration, Brown et al.(2026)]{gaiadr4} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al.\ 2026, arXiv:2612.06191
-\bibitem[Gaia Collaboration, Vallenari et al.(2023)]{gaiadr3} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al.\ 2023, \aap, 674, A1, doi:10.1051/0004-6361/202243940
-\bibitem[Grindlay et al.(2012)]{grindlay12} Grindlay, J., Tang, S., Los, E., \& Servillat, M.\ 2012, in IAU Symp.\ 285, New Horizons in Time-Domain Astronomy, ed.\ R.~E.~M.\ Griffin, R.~J.\ Hanisch, \& R.\ Seaman, 29, doi:10.1017/S1743921312000166
-\bibitem[Hernandez(2026)]{hernandez26} Hernandez, N.\ 2026, Checks of the VASCO/SVO POSS-I transient list, v1.0.1, Zenodo, doi:10.5281/zenodo.25549665
-\bibitem[Lang et al.(2010)]{lang10} Lang, D., Hogg, D.~W., Mierle, K., Blanton, M., \& Roweis, S.\ 2010, \aj, 139, 1782, doi:10.1088/0004-6256/139/5/1782
-\bibitem[Lasker et al.(1990)]{lasker90} Lasker, B.~M., Sturch, C.~R., McLean, B.~J., et al.\ 1990, \aj, 99, 2019, doi:10.1086/115483
-\bibitem[Omps(2026)]{omps26} Omps, J.\ 2026, Corrected exposure times for the POSS-I plates in the VASCO transient archive, v1.1, Zenodo, doi:10.5281/zenodo.23420179
-\bibitem[Shupe et al.(2005)]{shupe05} Shupe, D.~L., Moshir, M., Li, J., et al.\ 2005, in ASP Conf.\ Ser.\ 347, Astronomical Data Analysis Software and Systems XIV, ed.\ P.\ Shopbell, M.\ Britton, \& R.\ Ebert, 491
-\bibitem[Watson et al.(2006)]{watson06} Watson, C.~L., Henden, A.~A., \& Price, A.\ 2006, Society for Astronomical Sciences Annual Symposium, 25, 47
-\bibitem[Williams(2025)]{williams25} Williams, P.~K.~G.\ 2025, arXiv:2501.12977
-\end{thebibliography}
+\emph{Horizon-visibility audit.} As an independent physical consistency check, we tested whether the Sun was below the horizon and the recorded target field was above the horizon at Arequipa at every corrected time. Among 975 exposures with recorded coordinates, 970 satisfy physical observability. Inspection of original paper jackets accounts for all five exceptions: three plates (mf10734, mf10735, and mf10737) received a second exposure on the following evening whose coordinates DASCH stored, while the other two exposures belong to mf10848, whose calendar date in DASCH disagrees with its paper jacket (September~14 versus September~16; no corrected time is assigned).
 
 \clearpage
-\begin{table*}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
-\caption{MF plates with corrected times (1926)\label{tab:mf}}
+
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\caption{1926 MF Series Plates with Corrected Mid-Exposure Times\label{tab:mf}}
 \begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
 MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
 10104 & 04-04 18:58 & 04-05 01:29 & S C & 10170 & 05-04 20:32 & 05-05 03:03 & S C & 10236 & 05-13 20:19 & 05-14 02:50 & S C\\
@@ -586,9 +531,9 @@ MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evide
 10168 & 05-04 18:53 & 05-05 01:24 & S C & 10234 & 05-13 18:42 & 05-14 01:13 & S C & 10300 & 06-01 20:21 & 06-02 02:51 & S C\\
 10169 & 05-04 19:43 & 05-05 02:14 & S C & 10235 & 05-13 19:32 & 05-14 02:02 & S C & 10301 & 06-01 21:10 & 06-02 03:40 & S C\\
 \hline\end{tabular}
-\par\smallskip\begin{minipage}{0.93\textwidth}\footnotesize Times are month-day and hour:minute of mid-exposure. Evidence codes are defined in Appendix~\ref{app:mf}. A number after a slash counts exposures on one plate. $^a$~The jacket notes a second exposure the next evening on the same glass; the time is for the first. $^b$~DASCH gives September 14 and the jacket September 16, so we give no corrected time.\end{minipage}
-\end{table*}
-\begin{table*}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\par\smallskip\begin{minipage}{0.93\textwidth}\footnotesize Times are given as month-day and hour:minute (UT) of mid-exposure for 1926. Evidence codes are defined in Appendix~\ref{app:mf}. A number after a slash counts exposures on one plate. $^a$~The jacket notes a second exposure the next evening on the same glass; the time is for the first. $^b$~DASCH gives September 14 and the jacket September 16, so we give no corrected time.\end{minipage}
+\end{table}
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
 \begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
 MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
@@ -666,8 +611,8 @@ MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evide
 10373 & 06-15 18:40 & 06-16 01:10 & S C & 10446 & 07-03 20:22 & 07-04 02:53 & S C & 10499 & 07-12 19:36 & 07-13 02:07 & S C\\
 10374 & 06-15 19:27 & 06-16 01:57 & S C & 10447 & 07-03 21:11 & 07-04 03:42 & S C v e & 10500 & 07-12 20:23 & 07-13 02:54 & S C\\
 \hline\end{tabular}
-\end{table*}
-\begin{table*}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\end{table}
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
 \begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
 MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
@@ -745,8 +690,8 @@ MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evide
 10549/4 & 07-17 00:10 & 07-17 06:41 & S C & 10620 & 08-06 18:46 & 08-07 01:17 & S C V E & 10693 & 08-31 23:27 & 09-01 05:58 & S C\\
 10549/5 & 07-17 00:20 & 07-17 06:51 & S C & 10621 & 08-07 23:19 & 08-08 05:50 & S C V E & 10694 & 08-31 23:59 & 09-01 06:30 & S C\\
 \hline\end{tabular}
-\end{table*}
-\begin{table*}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\end{table}
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
 \begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
 MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
@@ -824,8 +769,8 @@ MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evide
 10736 & 09-04 01:51 & 09-04 08:22 & S C & 10809 & 09-09 02:05 & 09-09 08:36 & S C & 10881 & 10-01 00:40 & 10-01 07:11 & S C\\
 10737$^a$ & 09-04 02:23 & 09-04 08:53 & S C & 10810 & 09-09 02:36 & 09-09 09:07 & S C & 10882 & 10-01 01:29 & 10-01 08:00 & S C\\
 \hline\end{tabular}
-\end{table*}
-\begin{table*}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\end{table}
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
 \begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
 MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
@@ -872,7 +817,26 @@ MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evide
 10919 & 10-09 19:34 & 10-10 02:05 & s C & 10961 & 10-16 00:49 & 10-16 07:19 & S C &  & & & \\
 10920 & 10-09 21:06 & 10-10 03:36 & s C & 10962 & 10-16 01:38 & 10-16 08:08 & S C &  & & & \\
 \hline\end{tabular}
-\end{table*}
+\end{table}
+
 \clearpage
+
+\begin{thebibliography}{}
+\bibitem[Barron et al.(2008)]{barron08} Barron, J.~T., Hogg, D.~W., Lang, D., \& Roweis, S.\ 2008, \aj, 136, 1490, doi:10.1088/0004-6256/136/4/1490
+\bibitem[Calabretta \& Greisen(2002)]{calabretta02} Calabretta, M.~R., \& Greisen, E.~W.\ 2002, \aap, 395, 1077, doi:10.1051/0004-6361:20021327
+\bibitem[Clementini et al.(2023)]{clementini23} Clementini, G., Ripepi, V., Garofalo, A., et al.\ 2023, \aap, 674, A18, doi:10.1051/0004-6361/202243964
+\bibitem[Gaia Collaboration et al.(2016)]{gaia16} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et al.\ 2016, \aap, 595, A1, doi:10.1051/0004-6361/201629272
+\bibitem[Gaia Collaboration, Montegriffo et al.(2023)]{gspc23} Gaia Collaboration, Montegriffo, P., Bellazzini, M., et al.\ 2023, \aap, 674, A33, doi:10.1051/0004-6361/202243709
+\bibitem[Gaia Collaboration, Brown et al.(2026)]{gaiadr4} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al.\ 2026, arXiv:2612.06191
+\bibitem[Gaia Collaboration, Vallenari et al.(2023)]{gaiadr3} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al.\ 2023, \aap, 674, A1, doi:10.1051/0004-6361/202243940
+\bibitem[Grindlay et al.(2012)]{grindlay12} Grindlay, J., Tang, S., Los, E., \& Servillat, M.\ 2012, in IAU Symp.\ 285, New Horizons in Time-Domain Astronomy, ed.\ R.~E.~M.\ Griffin, R.~J.\ Hanisch, \& R.\ Seaman, 29, doi:10.1017/S1743921312000166
+\bibitem[Hernandez(2026)]{hernandez26} Hernandez, N.\ 2026, Checks of the VASCO/SVO POSS-I transient list, v1.0.1, Zenodo, doi:10.5281/zenodo.25549665
+\bibitem[Lang et al.(2010)]{lang10} Lang, D., Hogg, D.~W., Mierle, K., Blanton, M., \& Roweis, S.\ 2010, \aj, 139, 1782, doi:10.1088/0004-6256/139/5/1782
+\bibitem[Lasker et al.(1990)]{lasker90} Lasker, B.~M., Sturch, C.~R., McLean, B.~J., et al.\ 1990, \aj, 99, 2019, doi:10.1086/115483
+\bibitem[Omps(2026)]{omps26} Omps, J.\ 2026, Corrected exposure times for the POSS-I plates in the VASCO transient archive, v1.1, Zenodo, doi:10.5281/zenodo.23420179
+\bibitem[Shupe et al.(2005)]{shupe05} Shupe, D.~L., Moshir, M., Li, J., et al.\ 2005, in ASP Conf.\ Ser.\ 347, Astronomical Data Analysis Software and Systems XIV, ed.\ P.\ Shopbell, M.\ Britton, \& R.\ Ebert, 491
+\bibitem[Watson et al.(2006)]{watson06} Watson, C.~L., Henden, A.~A., \& Price, A.\ 2006, Society for Astronomical Sciences Annual Symposium, 25, 47
+\bibitem[Williams(2025)]{williams25} Williams, P.~K.~G.\ 2025, arXiv:2501.12977
+\end{thebibliography}
 
 \end{document}

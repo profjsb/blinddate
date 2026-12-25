@@ -1,0 +1,4 @@
+{('old', 'inconclusive'): 82, ('new', 'inconclusive'): 83, ('old', 'right'): 67, ('new', 'right'): 67, ('old', 'wrong'): 1}
+outcomes changed [('Test 1', 'rh09547', 'wrong', 'inconclusive', 5.52, 0.34, 1)]
+plates 149 ; lead changed at all on 62 ; |change| median 0.000, 95% 1.63, largest (5.642379172031616, 'mf10584'); times of right dates, largest change 0.0 min
+undetected Miras 130 ; share of the range unseen: median 0.05, 0.00-0.49

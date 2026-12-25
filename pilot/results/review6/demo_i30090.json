@@ -1,0 +1,74 @@
+{
+ "mean_minus_log_min": 11.306581869721413,
+ "sd_min": 5.677893238523028,
+ "plate": "i30090",
+ "reported": true,
+ "peak": 13.27271368050095,
+ "lead": 10.86774580932557,
+ "best_broken": 6.107716455438714,
+ "matches": [
+  [
+   "133 Cyrene",
+   13.0,
+   3.3,
+   6.4
+  ],
+  [
+   "360 Carlova",
+   12.7,
+   4.1,
+   6.4
+  ],
+  [
+   "150 Nuwa",
+   13.5,
+   5.9,
+   5.0
+  ],
+  [
+   "380 Fiducia",
+   14.2,
+   223.9,
+   -0.1
+  ]
+ ],
+ "nmatch": 3,
+ "npred": 4,
+ "minus_log_min": 12.37784743309021,
+ "site": 0,
+ "years": 9.165925233703282,
+ "npul": 3,
+ "neb": 11,
+ "stages": {
+  "proper motion": {
+   "days": 2160.8697916666665,
+   "logged_inside": true,
+   "gap_min": 0.7677803188562393,
+   "best_minus_log_min": 238941.7179775983
+  },
+  "night": {
+   "days": 395.78472222222223,
+   "logged_inside": true,
+   "gap_min": 0.7677803188562393,
+   "best_minus_log_min": 279666.71555019915
+  },
+  "pulsating": {
+   "days": 168.13368055555554,
+   "logged_inside": true,
+   "gap_min": 0.7677803188562393,
+   "best_minus_log_min": 374784.20988075435
+  },
+  "variables": {
+   "days": 49.04340277777778,
+   "logged_inside": true,
+   "gap_min": 0.7677803188562393,
+   "best_minus_log_min": -65960.76384879649
+  },
+  "asteroids": {
+   "days": 0.015625,
+   "logged_inside": true,
+   "gap_min": 1.7322195321321487,
+   "best_minus_log_min": 11.732218936085701
+  }
+ }
+}

@@ -1,0 +1,6 @@
+i30090 reported lead 10.9, 3 of 4 asteroids, peak 13.3, best broken 6.1, minus log +12.4 min at the peak, +11.3 +- 5.7 min as the mean, site 0, window 9.2 yr, 3 + 11 variables
+    95% sets (days): proper motion 2.16e+03, night 396, pulsating 168, variables 49, asteroids 0.0156
+mc35264 reported lead 49.9, 8 of 13 asteroids, peak 49.1, best broken -0.7, minus log +13.2 min at the peak, -10.2 +- 6.1 min as the mean, site 0, window 3.4 yr, 3 + 8 variables
+    95% sets (days): proper motion 789, night 158, pulsating 25.8, variables 5.18, asteroids 0.0139 (log outside)
+rh05820 reported lead 42.8, 4 of 6 asteroids, peak 12.6, best broken -20.0, minus log +6.2 min at the peak, -1.7 +- 15.9 min as the mean, site 0, window 19.7 yr, 13 + 22 variables
+    95% sets (days): proper motion 4.64e+03, night 820, pulsating 0.958 (log outside), variables 0.0243, asteroids 0.0208

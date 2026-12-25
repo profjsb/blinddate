@@ -1,0 +1,2 @@
+readings 114 plates 49 ; median |offset| 4.6 min, 95% 3.6-6.3 resampling plates; one value per plate (its median reading): median 3.6, 95% 2.2-5.2 min; largest 26.4; plates with one reading 9, most 7
+scatter within a plate 7.5 min, between plates 6.6 min

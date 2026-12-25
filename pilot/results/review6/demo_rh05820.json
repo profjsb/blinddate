@@ -1,0 +1,86 @@
+{
+ "mean_minus_log_min": -1.6705770045518875,
+ "sd_min": 15.948108652528717,
+ "plate": "rh05820",
+ "reported": true,
+ "peak": 12.612579679356616,
+ "lead": 42.79884378682194,
+ "best_broken": -20.031887029460645,
+ "matches": [
+  [
+   "19 Fortuna",
+   11.8,
+   3.9,
+   8.0
+  ],
+  [
+   "233 Asterope",
+   13.3,
+   1.5,
+   7.3
+  ],
+  [
+   "338 Budrosa",
+   13.5,
+   1.8,
+   6.8
+  ],
+  [
+   "201 Penelope",
+   13.6,
+   1.5,
+   6.6
+  ],
+  [
+   "221 Eos",
+   13.2,
+   414.6,
+   -0.3
+  ],
+  [
+   "18 Melpomene",
+   10.4,
+   866.5,
+   -1.5
+  ]
+ ],
+ "nmatch": 4,
+ "npred": 6,
+ "minus_log_min": 6.1913444101810455,
+ "site": 0,
+ "years": 19.68474803623615,
+ "npul": 13,
+ "neb": 22,
+ "stages": {
+  "proper motion": {
+   "days": 4642.072916666666,
+   "logged_inside": true,
+   "gap_min": 0.9692490845918655,
+   "best_minus_log_min": 1865245.858071819
+  },
+  "night": {
+   "days": 819.609375,
+   "logged_inside": true,
+   "gap_min": 0.9692490845918655,
+   "best_minus_log_min": 1865245.858071819
+  },
+  "pulsating": {
+   "days": 0.9583333333333333,
+   "logged_inside": false,
+   "gap_min": 5.969248786568642,
+   "best_minus_log_min": 1361150.8881182224
+  },
+  "variables": {
+   "days": 0.024305555555555552,
+   "logged_inside": true,
+   "gap_min": 0.9692490845918655,
+   "best_minus_log_min": 8.46924863755703
+  },
+  "asteroids": {
+   "days": 0.020833333333333332,
+   "logged_inside": true,
+   "gap_min": 0.9692490845918655,
+   "best_minus_log_min": 5.969248786568642
+  }
+ }
+}

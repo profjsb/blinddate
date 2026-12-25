@@ -1,0 +1,2 @@
+stars with |pm_dec| over 10 mas/yr: 97 ; motion of the catalog position in declination with the logged date, over the catalog proper motion: median 1.000, 5%-95% 1.000-1.000
+catalog stars the plates can show, in the patches: 312003 ; proper motion over 0.1 arcsec/yr 0.26%, over 0.3 0.021%; median 0.0064

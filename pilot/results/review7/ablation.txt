@@ -1,0 +1,6 @@
+nine controls each, draw 1 : asteroids only 31/0/59 , with variables 39/0/51 ; gained 9 lost 1 ; fields up 8, down 1 of 30, sign-flip p=0.035 {'Test 3': {'inconclusive>right': 3}, 'Test 4': {'inconclusive>right': 2}, 'Test 5': {'inconclusive>right': 4, 'right>inconclusive': 1}}
+nine controls each, draw 2 : asteroids only 31/0/59 , with variables 40/0/50 ; gained 10 lost 1 ; fields up 8, down 0 of 30, sign-flip p=0.008 
+nine controls each, draw 3 : asteroids only 31/0/59 , with variables 40/0/50 ; gained 10 lost 1 ; fields up 8, down 0 of 30, sign-flip p=0.008 
+nine controls each, draw 4 : asteroids only 31/0/59 , with variables 39/0/51 ; gained 9 lost 1 ; fields up 7, down 0 of 30, sign-flip p=0.016 
+nine controls each, draw 5 : asteroids only 31/0/59 , with variables 39/0/51 ; gained 9 lost 1 ; fields up 7, down 0 of 30, sign-flip p=0.016 
+no controls : asteroids only 31/2/57 , with variables 40/0/50 ; gained 10 lost 1 ; fields up 8, down 0 of 30, sign-flip p=0.008 {'Test 3': {'inconclusive>right': 3}, 'Test 4': {'wrong>inconclusive': 2, 'inconclusive>right': 2}, 'Test 5': {'inconclusive>right': 5, 'right>inconclusive': 1}}

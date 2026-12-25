@@ -1,0 +1,19 @@
+Test 1: right/wrong/inconclusive  before 13/1/16  now 13/1/16
+Test 2: right/wrong/inconclusive  before 15/0/15  now 14/0/16
+Test 3: right/wrong/inconclusive  before 18/0/12  now 18/0/12
+Test 4: right/wrong/inconclusive  before 9/0/21  now 9/0/21
+Test 5: right/wrong/inconclusive  before 12/0/18  now 13/0/17
+all tests, before {'inconclusive': 82, 'right': 67, 'wrong': 1} now {'inconclusive': 82, 'right': 67, 'wrong': 1}
+outcomes changed 2
+    Test 2 b70067 right inconclusive (6.63, 2, 0.009) (4.76, 2, 0.002)
+    Test 5 a20487 inconclusive right (3.21, 2, -0.004) (5.89, 2, -0.001)
+plates compared 149 ; best night differs on 10 ; lead changes: median |change| 0.27, 95% 2.41, largest (5.95029686212769, 'rb15763')
+best time of the plates right in both: median |change| 0.00 min, largest (-9.00000013411045, 'rh14925')
+largest change of a predicted magnitude over the cycle, by type: number of star-plates, median, 90%, largest
+    EA     613  0.016  0.101  0.691
+    EB     147  0.007  0.050  0.187
+    EW     621  0.038  0.166  0.402
+    HADS    23  0.219  0.464  1.143
+    M      363  0.000  0.000  0.000
+    RRAB   868  0.027  0.122  0.434
+    RRC    126  0.015  0.070  0.142

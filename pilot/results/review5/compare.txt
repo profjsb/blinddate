@@ -1,0 +1,7 @@
+rh09385 stars, within 6 arcsec of a detection by our map / by DASCH: [409 358  68] | rms 1.07 patches 16
+bm01114 stars, within 6 arcsec of a detection by our map / by DASCH: [235 219  61] | rms 1.8 patches 16
+rh15244 stars, within 6 arcsec of a detection by our map / by DASCH: [415 385 112] | rms 1.65 patches 16
+rh12818 stars, within 6 arcsec of a detection by our map / by DASCH: [926 816 378] | rms 1.06 patches 16
+rb02068 stars, within 6 arcsec of a detection by our map / by DASCH: [189 173  49] | rms 1.73 patches 16
+rb01869 stars, within 6 arcsec of a detection by our map / by DASCH: [561 454 346] | rms 1.53 patches 16
+rh08079 stars, within 6 arcsec of a detection by our map / by DASCH: [432 395 394] | rms 1.38 patches 16

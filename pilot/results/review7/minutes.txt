@@ -1,0 +1,11 @@
+not run bm01114
+1. {'new inconclusive': 82, 'new right': 67, 'new wrong': 1, 'old inconclusive': 82, 'old right': 67, 'old wrong': 1}
+   outcomes changed []
+   plates 149 ; peak changes by more than 0.01 on 19 , largest +0.60; lead by more than 0.01 on 33, largest (-0.7794071332739994, 'rh07044'); best broken search by more than 0.01 on 33, largest +0.18; best night differs on 1
+2. reported plates 68 ; lead over times 1 to 6 hr away below 4 on 1 : (test, plate, outcome, lead inside, hours to the rival, min from the log, lead over other nights)
+     ('Test 2', 'rh08069', 'right', 2.76, -1.0, 19.2, 5.7)
+   right dates 67 ; 95% set within 6 hr: median 22 min, 5%-95% 12-44, longest 83; in more than one piece on 0; contains the logged time on 60 (90%), within 5 min of it on 65, farthest 18 min
+   lead inside the night: median 19.9, below 4 on 1 of 67 right dates
+   demonstration i30090 lead over other nights 10.9, inside the night 25.2 (rival -6.0 hr), 95% set 21 min over 20, log inside False (gap 2 min), best minus log +12 min
+   demonstration rh05820 lead over other nights 42.9, inside the night 18.3 (rival +1.0 hr), 95% set 31 min over 30, log inside True (gap 0 min), best minus log +6 min
+   demonstration mc35264 lead over other nights 49.9, inside the night 58.3 (rival +3.7 hr), 95% set 18 min over 32, log inside False (gap 7 min), best minus log +13 min

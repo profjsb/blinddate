@@ -1,0 +1,5 @@
+115408 exposures; 109935 pass the night limits at their site
+as published: night limits                                 16847 exposures, 28.4 nights each: logged 19, expected 1170, ratio 0.016
+(a) Sun below -18 deg on every night                       16263 exposures, 27.6 nights each: logged 18, expected 1164, ratio 0.015
+(b) nights with a logged exposure of the same series       16278 exposures, 8.7 nights each: logged 18, expected 265, ratio 0.068
+both                                                       15697 exposures, 8.5 nights each: logged 17, expected 263, ratio 0.065

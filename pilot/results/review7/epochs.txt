@@ -1,0 +1,10 @@
+M44 (Barron et al.)  DASCH map   46 dated: median |error| 0.34 yr, rms 0.55; within 1, 2, 3 yr 44, 46, 46; within 1, 2, 3 sigma 89, 100, 100%
+M44 (Barron et al.)  date-free   46 dated: median |error| 0.35 yr, rms 0.55; within 1, 2, 3 yr 44, 46, 46; within 1, 2, 3 sigma 91, 100, 100%
+held out, 48         DASCH map   48 dated: median |error| 1.28 yr, rms 1.78; within 1, 2, 3 yr 19, 38, 45; within 1, 2, 3 sigma 71, 96, 100%
+held out, 48         date-free   48 dated: median |error| 1.28 yr, rms 1.77; within 1, 2, 3 yr 20, 38, 45; within 1, 2, 3 sigma 71, 96, 100%
+held out, 32         DASCH map   32 dated: median |error| 0.40 yr, rms 1.40; within 1, 2, 3 yr 21, 28, 31; within 1, 2, 3 sigma 78, 97, 100%
+held out, 32         date-free   32 dated: median |error| 0.40 yr, rms 1.07; within 1, 2, 3 yr 22, 29, 32; within 1, 2, 3 sigma 84, 100, 100%
+held out, all 80     DASCH map   80 dated: median |error| 1.00 yr, rms 1.64; within 1, 2, 3 yr 40, 66, 76; within 1, 2, 3 sigma 74, 96, 100%
+held out, all 80     date-free   80 dated: median |error| 0.94 yr, rms 1.53; within 1, 2, 3 yr 42, 67, 77; within 1, 2, 3 sigma 76, 98, 100%
+Tests 1-5            DASCH map  149 dated: median |error| 0.70 yr, rms 1.51; within 1, 2, 3 yr 89, 128, 140; within 1, 2, 3 sigma 92, 100, 100%
+Tests 1-5            date-free  150 dated: median |error| 0.68 yr, rms 4.14; within 1, 2, 3 yr 89, 127, 143; within 1, 2, 3 sigma 91, 99, 100%

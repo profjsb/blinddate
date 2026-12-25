@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S,O=sys.argv[1:3]; d=json.load(open(S+'/dens/density.json')); M=np.array(d['M'])
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; d=json.load(open(S+'/dens/density.json')); M=np.array(d['M'])
 plt.rcParams.update({'font.family':'sans-serif','font.size':8.5,'axes.edgecolor':'#999999','axes.labelcolor':'#191919','text.color':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 f,ax=plt.subplots(1,3,figsize=(7.4,3.2),sharey=True); f.subplots_adjust(left=.085,right=.985,bottom=.15,top=.86,wspace=.08)
 seq=['#0b2f5c','#1a5096','#257de0','#6ba6ea','#a9cbf3']; pick=[0,2,4,5]; lab={0:'|β| < 5°',2:'10–15°',4:'20–30°',5:'30–45°'}

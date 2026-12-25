@@ -1,7 +1,8 @@
 """Eclipsing binaries (VSX types EA, EB, EW) in each plate field of the paper, one box query per centre, into eb/cat/. Also delta Scuti stars with a period and |amplitude| usable, for checking the density curve. Never touches dens/. usage: ebget.py"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,subprocess,os,time,sys
 from concurrent.futures import ThreadPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; J={}
+S=bdpaths.DATA; J={}
 for R in('rnd','tb'):
     for q in json.load(open(f'{S}/{R}/fresh/sample.json')): J[(round(q['ra'],2),round(q['dec'],2))]=max(J.get((round(q['ra'],2),round(q['dec'],2)),0),q['w']+.2,q['h']+.2)
 for p,v in json.load(open(S+'/show/plates.json')).items(): J[(round(v[0],2),round(v[1],2))]=12.4

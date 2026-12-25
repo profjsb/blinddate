@@ -1,7 +1,8 @@
 """Exploratory: refit the 35 deep fine-scale plates with extra terms in the per-tile design. Date error against the log for each variant."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,os,types,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; SRC='/Users/jbloom/Projects/blinddate/pilot/epoch_joint.py'
+S=bdpaths.DATA; SRC=bdpaths.PILOT+'/epoch_joint.py'
 f=lambda v:float(v) if v not in('',None) else np.nan
 O=[o for o in json.load(open(S+'/fresh/offaxis.json')) if o[3]>=15.5]
 def root(p,fld): return next(r for r in(f'{S}/rnd/fresh/{fld}',f'{S}/fresh/{fld}') if os.path.exists(f'{r}/bar/tiles/{p}_14.json') or os.path.exists(f'{r}/bar/tiles/{p}_0.json'))

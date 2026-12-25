@@ -1,7 +1,8 @@
 """Star-motion error against the field's distance from the plate centre, all fine-scale plates of the three fresh samples (frozen/pooled results as published)."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,numpy as np
 from scipy.stats import spearmanr
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; f=lambda v:float(v) if v not in('',None) else np.nan; O=[]
+S=bdpaths.DATA; f=lambda v:float(v) if v not in('',None) else np.nan; O=[]
 def meta(root,q): return [x for x in csv.DictReader(json.load(open(f"{root}/{q['field']}/web/exps_m44.json"))) if x['series']+x['platenum'].zfill(5)==q['plate']][0]
 for n,sj in(('res50','sample'),('res30','sample2')):
     Q={q['plate']:q for q in json.load(open(f'{S}/fresh/{sj}.json'))}

@@ -1,6 +1,7 @@
 """Further cutouts from flagged plates: four 30' images 1.6 deg from the plate centre, same survey request, kept only if the header names the same plate. usage: dssconfirm.py DIR FIT.json ID [ID ...]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,os,json,numpy as np
-D0,fit,ids=sys.argv[1],sys.argv[2],sys.argv[3:]; R={r['id']:r for r in json.load(open(fit))}; sys.argv=['x',D0,'1','1']; sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); import dssget as G
+D0,fit,ids=bdpaths.root(sys.argv[1]),bdpaths.root(sys.argv[2]),sys.argv[3:]; R={r['id']:r for r in json.load(open(fit))}; sys.argv=['x',D0,'1','1']; import dssget as G
 from astropy.coordinates import SkyCoord; import astropy.units as u; from concurrent.futures import ThreadPoolExecutor
 Q=[]
 for n,i in enumerate(ids):

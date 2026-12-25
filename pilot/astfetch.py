@@ -1,6 +1,7 @@
+import bdpaths
 import json,csv,subprocess,os,sys,math
 from concurrent.futures import ThreadPoolExecutor
-os.chdir(sys.argv[1]); B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/platephot'
+os.chdir(bdpaths.root(sys.argv[1] if len(sys.argv)>1 else 'web')); B='https://api.starglass.cfa.harvard.edu/public/dasch/dr7/platephot'
 J=[('i30090','Carlova',130.66933,19.19856),('i30090','Cyrene',128.39571,20.15239),('rh05820','Melpomene',122.93408,17.20517),('rh05820','Fortuna',122.27217,18.02847),('rh05820','Penelope',127.38563,16.57294),('rh05820','Eos',123.38475,18.01164),('rh05820','Budrosa',123.38354,15.98589)]
 def go(j):
     p,n,ra,de=j; o=f'ast_{p}_{n}.json'

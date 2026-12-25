@@ -1,7 +1,8 @@
 """Gaia DR4 for one dense field as 36 small cones that cover the 36 star tiles (same columns and G<16 limit), each verified against COUNT(*). usage: gaiatiles.py R field"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,time,json,subprocess,os
 from concurrent.futures import ThreadPoolExecutor
-R,n=sys.argv[1:3]; B=f'{R}/fresh/{n}/bar'; T=json.load(open(B+'/tiles.json')); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'
+R,n=bdpaths.root(sys.argv[1]),sys.argv[2]; B=f'{R}/fresh/{n}/bar'; T=json.load(open(B+'/tiles.json')); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'
 def tap(q,to):
     r=subprocess.run(['curl','-s','-m',str(to),'https://gea.esac.esa.int/tap-server/tap/sync','--data-urlencode','REQUEST=doQuery','--data-urlencode','LANG=ADQL','--data-urlencode','FORMAT=csv','--data-urlencode','MAXREC=500000','--data-urlencode','QUERY='+q],capture_output=True,text=True); return r.stdout.strip().split('\n')
 def go(i):

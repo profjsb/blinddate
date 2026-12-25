@@ -1,8 +1,9 @@
 """Stage 1 by plate, and candidate header errors (PROTOCOL-dss.md): flagged = more than 1 yr and 4 sigma from DATE-OBS. Outside record for POSS-I: VizieR VI/25 (local start time, PST = UT-8 h).
 usage: dssplates.py FIT.json [FIT2.json ...] [-ids: list single-image flags to confirm]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,collections,datetime as dt,numpy as np
-sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); from dssshow import year
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; R=[r for f in sys.argv[1:] if f[0]!='-' for r in json.load(open(f))]
+from dssshow import year
+S=bdpaths.DATA; R=[r for f in sys.argv[1:] if f[0]!='-' for r in json.load(open(bdpaths.root(f)))]
 V={}; BADPOS=[]
 for l in open(S+'/dss/ext/vi25.tsv'):
     x=[v.strip() for v in l.rstrip('\n').split('\t')]

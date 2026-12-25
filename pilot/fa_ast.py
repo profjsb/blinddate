@@ -1,6 +1,7 @@
+import bdpaths
 import json,re,sys,os,subprocess,time,csv,math,numpy as np,warnings; warnings.simplefilter('ignore')
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'daynight_veto.py')).read().split('sr,sd=sun(jd)')[0]; exec(src)
+S=bdpaths.arg(); src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'daynight_veto.py')).read().split('sr,sd=sun(jd)')[0]; exec(src)
 os.makedirs(S+'/fa',exist_ok=True); os.chdir(S+'/fa')
 anyok=np.zeros(len(R),bool)
 for la,lo in sites.values():

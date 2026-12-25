@@ -1,8 +1,9 @@
 """Collect what the paper's figures need from the raw results into data/*.json, so that the drawing scripts need nothing else.
-usage: make_data.py S W     S = data folder of the project, W = folder with the clock readings (clock/), the three-plate stages (stage/), the per-plate shifts (shift/) and the shuffled control of the last 32 plates (null/)"""
+Reads the data folder (BLINDDATE_DATA) and its subfolder figwork/, which holds the clock readings (clock/), the three-plate stages (stage/), the per-plate shifts (shift/) and the shuffled control of the last 32 plates (null/)"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import csv,glob,json,os,re,shutil,sys,numpy as np
 from astropy.time import Time
-S,W=sys.argv[1:3]; HERE=os.path.dirname(os.path.abspath(__file__)); D=HERE+'/data'; RES=os.path.dirname(HERE)+'/results'; SH=390.73/1440     # SH: Bloemfontein minus Arequipa, 97.95 deg of sidereal time
+S,W=bdpaths.DATA,bdpaths.WORK; HERE=os.path.dirname(os.path.abspath(__file__)); D=HERE+'/data'; RES=os.path.dirname(HERE)+'/results'; SH=390.73/1440     # SH: Bloemfontein minus Arequipa, 97.95 deg of sidereal time
 J=lambda f:json.load(open(f'{S}/{f}')); yr=lambda d:float(Time(d.rstrip('Z')).decimalyear)
 def out(n,o): json.dump(o,open(f'{D}/{n}.json','w'),separators=(',',':')); print(n,os.path.getsize(f'{D}/{n}.json')//1024,'kB')
 r2=lambda x,k=3:[round(float(v),k) for v in x]
@@ -47,7 +48,7 @@ out('asteroid_times',A)
 m=json.load(open(W+'/clock/mc35264.json')); out('tracks',dict(exposure=m['exp'],ast=[a for a in m['ast'] if a['name'].split()[-1] in('Themis','Antiope','Kressmannia')]))
 
 # 5b light curves folded on the fitted period (same code as the clocks, overexposed points left out)
-sys.path.insert(0,S+'/code'); import lteb,ltpuls as vc; PL=J('show/plates.json'); PM=J('show/pm.json')
+import lteb,ltpuls as vc; PL=J('show/plates.json'); PM=J('show/pm.json')
 def light(p,n,kind):
     V={v['name']:v for v in J('show/vars.json' if kind=='pulsating' else 'show/ebvars.json')}[n]; pm=PM[p]; s=1.7*max(pm['formal'],pm['jack'])*365.25; mu=2451545+(pm['t']-2000)*365.25; lo,hi=mu-3*s,mu+3*s; tc=.5*(lo+hi)
     r=lteb.curve(n) if kind=='eclipsing' else [x for x in csv.DictReader(J(f"show/lc/{n.replace(' ','_')}.json")) if x['date_jd']]; se=re.match('[a-z]+',p)[0]; no=int(p[len(se):]); tl=Time(PL[p][2].rstrip('Z')).jd; own=[x for x in r if x['series']==se and int(x['plate_number'])==no][0]

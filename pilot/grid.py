@@ -1,6 +1,7 @@
+import bdpaths
 import json,subprocess,os,sys,math
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; os.chdir(S+'/grid'); c=math.cos(math.radians(19.67))
+S=bdpaths.arg(); os.chdir(S+'/grid'); c=math.cos(math.radians(19.67))
 T=[(130.1+(i-2.5)*.34/c,19.67+(j-2.5)*.34) for i in range(6) for j in range(6)]; json.dump(T,open('tiles.json','w'))
 def go(a):
     p,i,(ra,de)=a; o=f't_{p}_{i}.json'

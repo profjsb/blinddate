@@ -1,8 +1,10 @@
 # Blind Date++ pilot code
 
-Exploratory scripts behind the numbers in [../blind-date-plus-plus.md](../blind-date-plus-plus.md). Needs numpy, scipy and astropy. Each script takes a data folder as its first argument, except `asteroid_clock.py`.
+Exploratory scripts behind the numbers in [../blind-date-plus-plus.md](../blind-date-plus-plus.md). 
 
-Inputs that are not included and were fetched separately:
+The scripts read and write their data in the folder named by `BLINDDATE_DATA`; [../data/README.md](../data/README.md) says how to fill it. `bdpaths.py` handles the paths. Folders on the command line are relative to that folder: `.` is the folder itself, `rnd`, `tb` and `nw` are the three random tests. The first scripts (`fetch.py`, `pmfit.py`, `astfetch.py`, `rrl.py`) use its subfolder `web`, and `pmfit_grid.py` uses `grid`, unless told otherwise.
+
+Main inputs of the first scripts, all in the data folder:
 
 - `gaia4.csv`: Gaia DR4 `gaia_source`, 1.5 deg cone at RA 130.1, Dec 19.67, G < 15.5 (source_id, ra, dec, pmra, pmdec, parallax, phot_g_mean_mag, bp_rp)
 - `web/e_<ra>_<dec>.json`: DASCH `queryexps` responses at 16 sky positions, for the veto scripts
@@ -22,7 +24,7 @@ Inputs that are not included and were fetched separately:
 
 ## Barron et al. (2008) comparison and passband fit
 
-These take the data folder as the first argument.
+These take the data folder (`.`) as the first argument.
 
 | Script | What it does |
 |---|---|
@@ -35,11 +37,11 @@ These take the data folder as the first argument.
 | `passband.py` | Effective wavelength per plate; final table in `results/passband.csv` |
 | `figures.py` | `results/barron_and_passband.png` (takes the results folder and output path) |
 
-Extra inputs, fetched separately: the arXiv source of 0805.0759; `bar/g4.csv` (Gaia DR4, G < 17.5, 1.7° cone); `bar/gspc.csv` (Gaia DR3 temperatures and synthetic UBVRI, G < 15.5, 1.6° cone).
+Extra inputs, also in the data folder: the arXiv source of 0805.0759; `bar/g4.csv` (Gaia DR4, G < 17.5, 1.7° cone); `bar/gspc.csv` (Gaia DR3 temperatures and synthetic UBVRI, G < 15.5, 1.6° cone).
 
 ## Fresh-plate test, blind asteroid dates and paper figures (`fresh/`)
 
-Rules were written first, in [../paper/PROTOCOL.md](../paper/PROTOCOL.md). Results are in `results/fresh/`. Most scripts take the data folder as the first argument, and a few contain absolute paths to edit.
+Rules were written first, in [../paper/PROTOCOL.md](../paper/PROTOCOL.md). Results are in `results/fresh/`. Most scripts take the data folder (`.`) or the folder of one test (`rnd`) as the first argument.
 
 | Script | What it does |
 |---|---|

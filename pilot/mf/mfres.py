@@ -1,7 +1,8 @@
 """Save matched residuals (at the logged epoch, frozen design) with detection properties, for every deep fine-scale plate."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); from mfvar import *
+from mfvar import *
 def job(a):
     p,fld=a; from astropy.time import Time
     m=mod(root(p,fld)); L=m.load(p); d=root(p,fld); e=[x for x in csv.DictReader(json.load(open(d+'/web/exps_m44.json'))) if x['series']+x['platenum'].zfill(5)==p][0]; y=Time(e['expdate'].rstrip('Z')).decimalyear; T=m.T; out=[]

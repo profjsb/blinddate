@@ -1,11 +1,12 @@
 """Blind asteroid clock with the night comb, for a plate whose site is not assumed (Massachusetts, Arequipa and Bloemfontein are all tried).
 Matching and score as in astmatch.py; tracks are stored only where an asteroid is on the plate.
 usage: rndmatch.py R plate Vlim [-ctl mirror|flip|rot] [-nocomb] [-site 0]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,glob,numpy as np
-a=sys.argv; R0,p,Vl=a[1],a[2],float(a[3]); CT=a[a.index('-ctl')+1] if '-ctl' in a else ''; COMB='-nocomb' not in a; SITES=[(42.4,-71.3),(-16.4,-71.5),(-29.0,26.4)]
+a=sys.argv; R0,p,Vl=bdpaths.root(a[1]),a[2],float(a[3]); CT=a[a.index('-ctl')+1] if '-ctl' in a else ''; COMB='-nocomb' not in a; SITES=[(42.4,-71.3),(-16.4,-71.5),(-29.0,26.4)]
 if '-site' in a: SITES=[SITES[int(a[a.index('-site')+1])]]
 OUT=a[a.index('-o')+1] if '-o' in a else f'{R0}/show/rm_{p}{"_"+CT if CT else ""}.json'
-sys.path.insert(0,R0+'/code'); import astprop as A
+import astprop as A
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric; from scipy.spatial import cKDTree; from scipy.interpolate import CubicHermiteSpline
 P=json.load(open(R0+'/show/plates.json'))[p]; z=np.load(f'{R0}/show/ref_{p}.npz'); T,R,V,H,G,N=[z[k] for k in('T','R','V','H','G','names')]; D={}; ncat=nf=nb=0
 for f in glob.glob(f'{R0}/show/{p}/*_*.json'):

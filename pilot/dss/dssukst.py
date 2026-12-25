@@ -1,16 +1,17 @@
 """Southern plates against the UK Schmidt Telescope's own plate catalogue (ROE ukst_catalogue.lis): same field, blue J prefix (V for the Quick-V survey).
 usage: dssukst.py FIT.json CATALOGUE"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,collections,datetime as dt,numpy as np
-sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code'); from dssshow import year
+from dssshow import year
 from astropy.time import Time
 C=collections.defaultdict(list)
-for l in open(sys.argv[2],errors='replace'):
+for l in open(bdpaths.root(sys.argv[2]),errors='replace'):
     l=l.rstrip('\n').ljust(64)
     try: d=dt.date(1900+int(l[30:32]) if int(l[30:32])>50 else 2000+int(l[30:32]),int(l[32:34]),int(l[34:36])); f=int(l[15:20])
     except ValueError: continue
     ls=l[36:40]; C[f].append(dict(pre=l[:2].strip(),no=l[2:7].strip(),suf=l[7].strip(),sv=l[8:11].strip(),d=d,lst=int(ls[:2])+int(ls[2:])/60 if ls.strip().isdigit() and len(ls.strip())==4 else None,exp=l[52:56].strip(),grade=l[56:61].strip(),fil=l[46:52].strip()))
 P=collections.defaultdict(list)
-for r in json.load(open(sys.argv[1])):
+for r in json.load(open(bdpaths.root(sys.argv[1]))):
     if r['SURVEY']!='POSSI-E' and 't' in r: P[(r['SURVEY'],r['REGION'],r['PLATEID'],r['DATE-OBS'])].append(r)
 def ut(c):
     "UT of the start from the sidereal time, on the listed date"

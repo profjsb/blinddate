@@ -4,6 +4,7 @@
     and it lies near the prediction, so the cycle count is never guessed;
  3. smooth forward and backward: phase and its error at any date, period changes included.
 usage: import phasetrack; T=phasetrack.track(S,star,skip=(t0,t1) to hide data); ph,err=T.phase(times)"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,sys,numpy as np
 import varclock2 as vc
 Q=(1.0e-7)**2       # variance of the random walk in frequency (cycles/day)^2 per day; about 0.15 cycle of extra drift in 30 yr
@@ -92,7 +93,7 @@ def gaiamax(S,v):
 if __name__=='__main__':
     # hide all plates within w of 1912, 1938 or 1972 and predict the phase there; truth = the hidden plates themselves
     from concurrent.futures import ProcessPoolExecutor
-    S=sys.argv[1]; V=[v for v in json.load(open(S+'/show/vars.json')) if v['type'] in('RRAB','RRC','HADS')]
+    S=bdpaths.root(sys.argv[1]); V=[v for v in json.load(open(S+'/show/vars.json')) if v['type'] in('RRAB','RRC','HADS')]
     def one(v):
         o=[]; F=track(S,v,use_gaia=False)
         if F is None: return v['name'],None,[]

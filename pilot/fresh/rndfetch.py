@@ -1,7 +1,8 @@
 """Star tiles first, then all detections over each plate (or its central 8 deg). Retries; resumable."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,subprocess,os,sys,math,time
 from concurrent.futures import ThreadPoolExecutor
-R=sys.argv[1]; NW=int(sys.argv[2]); Q=json.load(open(R+'/fresh/sample.json'))
+R=bdpaths.root(sys.argv[1]); NW=int(sys.argv[2]); Q=json.load(open(R+'/fresh/sample.json'))
 KEEP='x_image,y_image,ra_deg,dec_deg,ref_number,magcal_magdep,mag_iso,ellipticity,theta_j2000,fwhm_pix,aflags,bflags,limiting_mag_local'.split(',')
 def ok(o):
     try: return isinstance(json.load(open(o)),list)

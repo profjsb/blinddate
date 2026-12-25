@@ -1,7 +1,8 @@
 """Southern series: do logged UTs suit Arequipa or Bloemfontein? For each plate, hour angle of the plate centre and Sun altitude at each site."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,glob,collections,numpy as np
 from astropy.time import Time
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; D={}
+S=bdpaths.DATA; D={}
 for f in glob.glob(S+'/*/exps/*.json')+glob.glob(S+'/web/e_*.json'):
     try: r=list(csv.DictReader(json.load(open(f))))
     except Exception: continue

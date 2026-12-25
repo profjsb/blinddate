@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,csv,numpy as np
 from astropy.time import Time
-R=sys.argv[1]; Q={q['plate']:q for q in json.load(open(R+'/fresh/sample.json'))}; A=[]
+R=bdpaths.root(sys.argv[1]); Q={q['plate']:q for q in json.load(open(R+'/fresh/sample.json'))}; A=[]
 for r in csv.DictReader(open(R+'/show/random.csv')):
     if r['result']=='no answer' and r['why']=='no star date': continue
     m=json.load(open(f"{R}/show/rm_{r['plate']}.json")); q=Q[r['plate']]

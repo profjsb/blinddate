@@ -1,4 +1,5 @@
-import sys,json,numpy as np,collections; S=sys.argv[1]; sys.path.insert(0,S+'/code'); import phasetrack as pt
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
+import sys,json,numpy as np,collections; S=bdpaths.arg(); import phasetrack as pt
 from concurrent.futures import ProcessPoolExecutor
 V=[v for v in json.load(open(S+'/show/vars.json')) if v['type'] in('RRAB','RRC')]
 def one(v):

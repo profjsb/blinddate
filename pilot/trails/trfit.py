@@ -1,12 +1,13 @@
 """Trail length of each identified asteroid, without using the logged exposure time.
 Model: the average image of stars of similar peak on the same cutout, smeared by a straight line of length L along the predicted motion. Free: L, position, brightness, background. Exposure = L / predicted speed.
 Control: the same fit on stars of similar peak that were not used for the average (their true L is 0). usage: trfit.py out.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,glob,os,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from astropy.io import fits; from astropy.wcs import WCS
 from scipy.ndimage import shift,maximum_filter,gaussian_filter,map_coordinates
 from scipy.optimize import least_squares
-S='/private/tmp/claude-501/s/657388081850/scratchpad/trail/'
+S=bdpaths.DATA+'/trail/'
 def one(o):
     f=f"{S}cut/{o['plate']}_{o['name'].split()[0]}.fits"; r=dict(o)
     if not os.path.exists(f): r['fail']='no cutout'; return r
@@ -17,7 +18,7 @@ def one(o):
     c=np.cos(np.radians(o['dec'])); p0=np.array(w.all_world2pix(o['ra'],o['dec'],0)); p1=np.array(w.all_world2pix(o['ra']+o['vra']/3600/c,o['dec']+o['vdec']/3600,0)); v=p1-p0; sp=np.hypot(*v); u=v/sp; asp=np.hypot(o['vra'],o['vdec'])/sp
     r.update(speed=float(sp*asp),pix=float(asp))  # trail lengths up to 2.6 h are tried
     # catalogued stars on the cutout (DASCH detections matched to its star catalogue): masked in every fit
-    cat=[]; root='/private/tmp/claude-501/s/657388081850/scratchpad/'+o['root']
+    cat=[]; root=bdpaths.DATA+'/'+o['root']
     for q in glob.glob(f"{root}/show/{o['plate']}/*_*.json"):
         d=json.load(open(q))
         if isinstance(d,list): cat+=[(float(x[2]),float(x[3])) for x in d if x[2] and x[4] and abs(float(x[3])-o['dec'])<.25 and abs((float(x[2])-o['ra']+180)%360-180)*c<.25]
@@ -84,4 +85,4 @@ def one(o):
 if __name__=='__main__':
     J=[o for f in sorted(glob.glob(S+'pos/*.json')) for o in json.load(open(f))]; J=J[::int(sys.argv[2])] if len(sys.argv)>2 else J
     with ProcessPoolExecutor(7) as ex: Z=list(ex.map(one,J))
-    json.dump(Z,open(sys.argv[1],'w')); print('fitted',sum('t' in z for z in Z),'of',len(Z),'| failed:',[(z['plate'],z['name'],z['fail']) for z in Z if 'fail' in z])
+    json.dump(Z,open(bdpaths.root(sys.argv[1]),'w')); print('fitted',sum('t' in z for z in Z),'of',len(Z),'| failed:',[(z['plate'],z['name'],z['fail']) for z in Z if 'fail' in z])

@@ -1,7 +1,8 @@
 """Assign DASCH plates to Barron et al. figure points. Tries several day->decimal-year conventions, minimises total mismatch."""
+import bdpaths
 import json,csv,sys,numpy as np,datetime as dt
 from scipy.optimize import linear_sum_assignment
-S=sys.argv[1]; F=json.load(open(S+'/barron/fig6.json'))
+S=bdpaths.arg(); F=json.load(open(S+'/barron/fig6.json'))
 R=[r for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))) if r['series']=='mc' and r['expdate'] and '1910'<=r['expdate'][:4]<='1975']
 P={}
 for r in R:

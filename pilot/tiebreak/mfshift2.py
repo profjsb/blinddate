@@ -1,6 +1,7 @@
 """What clock shift do RR Lyrae stars prefer for MF plates before, inside and after the suspect run (mf10134-mf11001)? Templates exclude all MF plates of 1925-1928. Also keeps every plate with its star count. usage: mfshift2.py out.json ROOT..."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,re,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import varclock2 as vc, phasetrack as pt
+S=bdpaths.DATA; import varclock2 as vc, phasetrack as pt
 from concurrent.futures import ProcessPoolExecutor
 GR=[('mf before',lambda s,n,y:s=='mf' and 1924.5<y and n<10104),('mf suspect',lambda s,n,y:s=='mf' and 10104<=n<=11002 and n!=10848),('mf after',lambda s,n,y:s=='mf' and n>11002 and y<1929.5),('ax/a 1926',lambda s,n,y:s in('ax','a') and 1926.29<y<1927)]
 H=np.arange(-12,12,.1); keep0=pt.data
@@ -23,7 +24,7 @@ def one(a):
     return o
 if __name__=='__main__':
     J={}
-    for R in sys.argv[2:]:
+    for R in map(bdpaths.root,sys.argv[2:]):
         for v in json.load(open(R+'/show/vars.json')):
             if v['type'] in('RRAB','RRC','HADS'): J[v['name']]=(R,v)
     with ProcessPoolExecutor(4) as ex: O=[x for o in ex.map(one,J.values(),chunksize=3) for x in o]
@@ -36,4 +37,4 @@ if __name__=='__main__':
         for x in q: pl.setdefault(x[1],[]).append(x[4])
         NS={p:len({x[2] for x in q if x[1]==p}) for p in pl}; ALL={p:[float(np.sum(l,0)[s]-np.sum(l,0)[z]),NS[p],float(H[int(np.argmax(np.sum(l,0)))])] for p,l in pl.items()}; pl={p:np.sum(l,0) for p,l in pl.items() if len(l)>=3}; d=np.array([l[s]-l[z] for l in pl.values()]); print('     plates with 3+ stars %d: prefer +6.51 h %d, prefer 0 h %d (by more than 2 in lnL: %d, %d)'%(len(d),(d>0).sum(),(d<0).sum(),(d>2).sum(),(d<-2).sum())); out[n]=dict(H=H.tolist(),L=L.tolist(),n=len(q),all=ALL,plates={p:float(l[s]-l[z]) for p,l in pl.items()})
         if g==1: print('     ',sorted((int(p[2:]),round(float(l[s]-l[z]),1)) for p,l in pl.items()))
-    json.dump(out,open(sys.argv[1],'w'))
+    json.dump(out,open(bdpaths.root(sys.argv[1]),'w'))

@@ -1,6 +1,7 @@
 """Exposure times from trails against the log. Rule fixed after 8 trial asteroids and before the full run: use an asteroid if stars of like brightness on its image give a median false trail <10 arcsec, the fit rejects a point source by >9 in scaled chi2, and it was matched within 6 arcsec. Error per asteroid = half the 1-sigma range, combined with the median false trail as a floor. usage: trscore.py all.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'; Z=json.load(open(sys.argv[1])); X={q['plate']:float(q['exptime']) for R in('tb','rnd') for q in json.load(open(S+R+'/fresh/sample.json'))}; SC={q['plate']:float(q['scale']) for R in('tb','rnd') for q in json.load(open(S+R+'/fresh/sample.json'))}
+S=bdpaths.DATA+'/'; Z=json.load(open(bdpaths.root(sys.argv[1]))); X={q['plate']:float(q['exptime']) for R in('tb','rnd') for q in json.load(open(S+R+'/fresh/sample.json'))}; SC={q['plate']:float(q['scale']) for R in('tb','rnd') for q in json.load(open(S+R+'/fresh/sample.json'))}
 TRY={q['plate']+q['name'] for q in json.load(open(S+'trail/test.json'))}; pl={}; use=[]
 for z in Z:
     if 't' not in z: continue

@@ -1,5 +1,6 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); D=[]
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); D=[]
 for q in Q:
     d=json.load(open(f"{R}/show/tb_{q['plate']}.json")); d['null']=[x for c in('mirror','flip','rot') for x in json.load(open(f"{R}/show/tb_{q['plate']}_{c}.json"))['null']]; d['ctl']=[json.load(open(f"{R}/show/tb_{q['plate']}_{c}.json")) for c in('mirror','flip','rot')]; D.append(d)
 print('both clocks: M=margin, C=lead over the best broken search'); 

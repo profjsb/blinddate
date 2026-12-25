@@ -1,7 +1,8 @@
 """Successive fitting of one plate: proper motion -> night comb -> variables -> asteroids, each multiplying the posterior on a 5-min grid.
 usage: stages.py S plate Vlim_asteroids"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,io,contextlib,numpy as np
-S,p,Vl=sys.argv[1],sys.argv[2],sys.argv[3]; sys.path.insert(0,S+'/code'); import varclock
+S,p,Vl=bdpaths.root(sys.argv[1]),sys.argv[2],sys.argv[3]; import varclock
 from astropy.time import Time
 P=json.load(open(S+'/show/plates.json'))[p]; pm=json.load(open(S+'/show/pm.json'))[p]; tru=Time(P[2].rstrip('Z')).jd
 s=1.7*max(pm['formal'],pm['jack'])*365.25; mu=2451545+(pm['t']-2000)*365.25; dt=1/288.; tg=np.arange(mu-3*s,mu+3*s,dt); ra,de=np.radians(P[0]),np.radians(P[1])
@@ -21,8 +22,8 @@ for t in ('M','RRAB','RRC','HADS'):
     for n,(l,ty) in V.items():
         if ty==t: L=L+l
 out.append(summ('variables',L)); Lv=L.copy()
-ns={}; av=sys.argv; sys.argv=['x',S,p,Vl]
-with contextlib.redirect_stdout(io.StringIO()): exec(open(S+'/code/astmatch.py').read().split('# candidate instants')[0],ns)
+ns={'__file__':__file__}; av=sys.argv; sys.argv=['x',S,p,Vl]
+with contextlib.redirect_stdout(io.StringIO()): exec(open(bdpaths.code('astmatch.py')).read().split('# candidate instants')[0],ns)
 sys.argv=av; a=np.full(len(tg),-50.); m=np.where(comb&(tg>ns['tg'][0])&(tg<ns['tg'][-1]))[0]; a[m]=[ns['score'](tg[i]) for i in m]; L=Lv+a; out.append(summ('asteroids',L)); summ('ast, no var.',Lc+a)
 b=tg[int(np.argmax(L))]; f=ns['score'](b,True); print('   asteroids predicted %d, matched:'%len(f[1]),[(str(q[0]),q[1],q[2]) for q in f[1] if q[2]<12]); print('   unmatched:',[(str(q[0]),q[1]) for q in f[1] if q[2]>=12][:12])
 # posterior in minutes around the best time

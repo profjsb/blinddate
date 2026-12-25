@@ -1,9 +1,10 @@
 """Score the tie-breaker test exactly as PROTOCOL-tiebreak.md says. usage: tbscore.py R [tb|pt]
 Answer rule: >=1 asteroid matched, margin >=4 over any date >0.25 d away, score >= best of the 15 broken searches. Right = within 0.5 d of the log.
 Old rule (asteroids only): margin >=5, 3 above the best reflected search, >=2 matches."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,numpy as np
 from scipy.stats import beta,binomtest
-R=sys.argv[1]; K=sys.argv[2] if len(sys.argv)>2 else 'tb'; Q=json.load(open(R+'/fresh/sample.json')); G=lambda p,c='':json.load(open(f'{R}/show/{K}_{p}{c}.json')); C3=('mirror','flip','rot')
+R=bdpaths.root(sys.argv[1]); K=sys.argv[2] if len(sys.argv)>2 else 'tb'; Q=json.load(open(R+'/fresh/sample.json')); G=lambda p,c='':json.load(open(f'{R}/show/{K}_{p}{c}.json')); C3=('mirror','flip','rot')
 def cp(k,n): return (0. if k==0 else beta.ppf(.025,k,n-k+1),1. if k==n else beta.ppf(.975,k+1,n-k)) if n else (0,1)
 T={'both':[0,0],'ast':[0,0],'var':[0,0]}; rk=[]; rows=[]; nb=fb=0; miss=[]
 print('plate      yrs nvar npred | rank of logged night: ast both | BOTH peak margin match minus-log(d) | best broken | verdict | ast-only | var-only')

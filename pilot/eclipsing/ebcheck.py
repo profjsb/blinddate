@@ -1,8 +1,9 @@
 """What each eclipsing binary says about the logged time. gain = lnL(logged) - ln(mean L over the window). For the design plates (R=rnd) while tuning.
 usage: ebcheck.py R [plate...]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,time,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); R=S+'/'+sys.argv[1]
+S=bdpaths.DATA; R=S+'/'+sys.argv[1]
 def one(p):
     import ebclock
     from astropy.time import Time

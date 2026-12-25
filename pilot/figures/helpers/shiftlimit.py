@@ -1,7 +1,8 @@
 """Does the 1926 shift survive the 6-mag brightness limit? Same code as platecurves.py (mfshift2.one, ebshift.one unchanged), but every measurement on a plate whose local limit is more than 6 mag fainter than the star is dropped first, both from the plates under test and from the light curves.
 usage: shiftlimit.py rr|eb"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
 import sys,json,types,csv,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; ME='/private/tmp/claude-501/s/614807069942/scratchpad/shift'; sys.path.insert(0,S+'/code'); K=sys.argv[1]
+S=bdpaths.DATA; ME=bdpaths.WORK+'/shift'; K=sys.argv[1]
 from concurrent.futures import ProcessPoolExecutor
 if K=='rr': import mfshift2 as M
 else: import ebshift as M

@@ -1,6 +1,7 @@
 """Final counts for the DSS-I run: asteroid day verdict against the printed Palomar log, plate errors after correcting proven header errors, intervals."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,io,contextlib,collections,numpy as np
-sys.argv=['x','/private/tmp/claude-501/s/657388081850/scratchpad/dss/main.json']; sys.path.insert(0,'/private/tmp/claude-501/s/657388081850/scratchpad/code')
+sys.argv=['x',bdpaths.DATA+'/dss/main.json']; 
 with contextlib.redirect_stdout(io.StringIO()): import dssplates as Q
 from scipy.stats import beta; import datetime as dt; S=Q.S+'/dss/'
 ci=lambda k,n:(round(100*k/n,1),round(100*beta.ppf(.025,k,n-k+1),1) if k else 0,round(100*beta.ppf(.975,k+1,n-k),1) if k<n else 100)

@@ -1,6 +1,7 @@
+import bdpaths
 import json,csv,glob,sys,re,numpy as np,collections
 from astropy.time import Time
-S=sys.argv[1]; al={}
+S=bdpaths.arg(); al={}
 for f in glob.glob(S+'/web/e_*.json'):
     for x in csv.DictReader(json.load(open(f))):
         if x['solnum'] not in(None,'-1','') and x['expdate'] and x['wcssource']=='imwcs': al[(x['series'],x['platenum'],x['mosnum'],x['solnum'],x['expnum'])]=x

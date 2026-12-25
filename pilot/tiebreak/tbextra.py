@@ -1,7 +1,8 @@
 """After-the-fact checks on the scored test (not in the protocol): the same answer rule with asteroids only; expected against predicted asteroids; lead of the logged night with and without variables. usage: tbextra.py R"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np
 from scipy.stats import binomtest
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); C3=('mirror','flip','rot'); out=[]; pr=[]; ex=[]; mt=[]
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); C3=('mirror','flip','rot'); out=[]; pr=[]; ex=[]; mt=[]
 K=sys.argv[2] if len(sys.argv)>2 else 'tb'; G=lambda p,c='':json.load(open(f'{R}/show/{K}_{p}{c}.json'))
 lead=lambda r:r['margin'] if abs(r.get('minus_log',99))<=.5 else (r['best_that_night']-r['peak'] if r.get('best_that_night') is not None else None)
 for q in Q:

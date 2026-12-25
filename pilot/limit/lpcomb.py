@@ -1,9 +1,10 @@
 """Tie-breaker: asteroid score + variable-star score at every time the night comb allows. The asteroid part is rndmatch.py's own code and the
 variable part is varclock2.py's, for the filter fitted to the plate. The logged date is used only for the scoring fields (and to drop the plate's own night from the light curves).
 usage: tbcomb.py R plate Vlim [-ctl mirror|flip|rot]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,time,os,numpy as np
-_t0=time.time(); R0,p=sys.argv[1],sys.argv[2]; CT=sys.argv[sys.argv.index('-ctl')+1] if '-ctl' in sys.argv else ''
-src=open(R0+'/code/rndmatch.py').read().split("cand=[]; mean=[]")[0]; exec(src)
+_t0=time.time(); R0,p=bdpaths.root(sys.argv[1]),sys.argv[2]; CT=sys.argv[sys.argv.index('-ctl')+1] if '-ctl' in sys.argv else ''
+src=open(bdpaths.code('rndmatch.py')).read().split("cand=[]; mean=[]")[0]; exec(src)
 import ltpuls
 BD=json.load(open(R0+'/show/band.json')).get(p,{}); lam=BD.get('syn',430.); lam=lam if BD.get('syn_err',99)<30 else 430.      # filter first; a poorly measured one is taken as blue, the archive's usual plate
 ST=10/1440.; tf=np.arange(tg[0]+ST,tg[-1]-ST,ST); vf=f'{R0}/show/ltp_{p}.npz'      # fine grid; the variable score is shared by the controls

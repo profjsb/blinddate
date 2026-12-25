@@ -2,9 +2,10 @@
 Per 20' tile: affine + magnitude (linear, quadratic) + colour, separately in x and y. Shared: the date.
 Noise floor depends on magnitude and is measured from the plate itself. Catalogue: Gaia DR4 to G=17.5.
 The starting epoch comes from a scan over 1850-2030 using only the plate positions. The logged date is read only for the printout."""
+import bdpaths
 import json,csv,sys,os,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S=sys.argv[1]; T=json.load(open(S+'/bar/tiles.json')); REF=2017.5
+S=bdpaths.root(sys.argv[1]); T=json.load(open(S+'/bar/tiles.json')); REF=2017.5
 f=lambda v:float(v) if v not in('','null',None) else np.nan
 G=np.array([[f(r[k]) for k in('ra','dec','pmra','pmdec','phot_g_mean_mag','bp_rp','ruwe')] for r in csv.DictReader(open(S+'/bar/g4.csv'))]); G=G[np.isfinite(G[:,2])]; G[:,5]=np.where(np.isfinite(G[:,5]),G[:,5],.9)
 BOX=None; PIX='-sky' not in sys.argv; LEAK=[]; MODE=[a[5:] for a in sys.argv if a.startswith('-mode')]; MODE=MODE[0] if MODE else 'A'
@@ -103,4 +104,4 @@ if __name__=='__main__':
         if not o: print(p,'%.2f'%y,'too few stars'); continue
         o['log']=y; d=o['t']-y; D.append(d); Z.append(d/max(o['formal'],o['jack'])); print(f"{p:9s} {y:8.2f} {o['t']:8.2f} {d:+6.2f}  formal {o['formal']:.2f} jack {o['jack']:.2f}  sig {o['sig']:.2f}\" n {o['n']:5d} tiles {o['tiles']} start {o['start']:.0f}")
     D=np.array(D); Z=np.array(Z); print('N %d mean %+.2f median %+.2f med|d| %.2f rms %.2f within 1yr %d  rms(z) %.2f'%(len(D),D.mean(),np.median(D),np.median(abs(D)),np.sqrt((D**2).mean()),(abs(D)<1).sum(),np.sqrt((Z**2).mean())))
-    json.dump(O,open(sys.argv[2],'w'))
+    json.dump(O,open(bdpaths.root(sys.argv[2]),'w'))

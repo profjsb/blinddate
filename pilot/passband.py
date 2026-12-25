@@ -3,9 +3,10 @@ For each trial wavelength, predict every star's magnitude there, fit a smooth mo
 (plate instrumental magnitude vs predicted magnitude, plus per-tile zero points), and keep the wavelength with least scatter.
 Two star models: 'syn' = Gaia XP synthetic UBVRI interpolated in 1/wavelength; 'teff' = blackbody at the Gaia temperature, scaled to G.
 Uses no filter label, no DASCH colour term, no DASCH calibrated magnitude."""
+import bdpaths
 import json,csv,sys,os,glob,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S=sys.argv[1]; T=json.load(open(S+'/bar/tiles.json'))
+S=bdpaths.root(sys.argv[1]); T=json.load(open(S+'/bar/tiles.json'))
 f=lambda v:float(v) if v not in('','null',None) else np.nan
 g=[r for r in csv.DictReader(open(S+'/bar/gspc.csv'))]
 A=np.array([[f(r[k]) for k in('ra','dec','phot_g_mean_mag','teff_gspphot','u_jkc_mag','b_jkc_mag','v_jkc_mag','r_jkc_mag','i_jkc_mag','ruwe')] for r in g])

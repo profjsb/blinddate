@@ -1,6 +1,7 @@
 """Random-plate asteroid test: (a) offset of the best time from the log against its margin over the next-best date; (b) asteroids expected by two counting rules against those predicted at the logged time."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import csv,json,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R,O=sys.argv[1:3]; q=[r for r in csv.DictReader(open(R+'/show/random.csv')) if r['margin']]; Q={x['plate']:x for x in json.load(open(R+'/fresh/sample.json'))}
+R,O=bdpaths.root(sys.argv[1]),sys.argv[2]; q=[r for r in csv.DictReader(open(R+'/show/random.csv')) if r['margin']]; Q={x['plate']:x for x in json.load(open(R+'/fresh/sample.json'))}
 plt.rcParams.update({'font.family':'sans-serif','font.size':7.6,'axes.edgecolor':'#999999','text.color':'#191919','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 f,(a,b)=plt.subplots(1,2,figsize=(7.1,3.0),width_ratios=[1.25,1]); C={'right':('#257de0','o','Reported, right'),'wrong':('#f47230','s','Reported, wrong'),'no answer':('#8a8a8a','o','No answer')}
 for k,(c,m,l) in C.items():

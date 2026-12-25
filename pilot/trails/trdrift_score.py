@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,numpy as np
 from scipy.stats import spearmanr
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'; Z=[z for z in json.load(open(S+'trail/drift.json')) if 'T3' in z]; A={z['plate']+z['name']:z for z in json.load(open(S+'trail/angles.json')) if 'best' in z}; X={z['plate']+z['name']:z['exp'] for z in json.load(open(S+'trail/score.json'))['asteroids'] if 'exp' in z}
+S=bdpaths.DATA+'/'; Z=[z for z in json.load(open(S+'trail/drift.json')) if 'T3' in z]; A={z['plate']+z['name']:z for z in json.load(open(S+'trail/angles.json')) if 'best' in z}; X={z['plate']+z['name']:z['exp'] for z in json.load(open(S+'trail/score.json'))['asteroids'] if 'exp' in z}
 pl={}
 for z in Z: pl.setdefault(z['plate'],[]).append(z)
 for q in pl.values():      # the sign of d is arbitrary in each fit: align it within the plate

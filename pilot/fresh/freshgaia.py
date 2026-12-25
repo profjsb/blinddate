@@ -1,8 +1,9 @@
 """Gaia DR4 astrometry for each fresh field, in declination strips; each strip's row count is checked with a COUNT query."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import subprocess,sys,os,json,time
 from concurrent.futures import ThreadPoolExecutor
 from astropy.coordinates import SkyCoord
-S=sys.argv[1]; F=sys.argv[2:] or sorted({q['field'] for q in json.load(open(S+'/fresh/sample.json'))})
+S=bdpaths.root(sys.argv[1]); F=sys.argv[2:] or sorted({q['field'] for q in json.load(open(S+'/fresh/sample.json'))})
 def tap(q,o,to):
     if os.path.exists(o): os.remove(o)
     subprocess.run(['curl','-s','-m',str(to),'-o',o,'https://gea.esac.esa.int/tap-server/tap/sync','--data-urlencode','REQUEST=doQuery','--data-urlencode','LANG=ADQL','--data-urlencode','FORMAT=csv','--data-urlencode','MAXREC=500000','--data-urlencode','QUERY='+q])

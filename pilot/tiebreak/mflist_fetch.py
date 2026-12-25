@@ -1,7 +1,8 @@
 """DASCH plate records (time, length, centre, listed site) for a run of plate numbers; resumable. usage: mflist_fetch.py out.json series first last [workers]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,subprocess,sys,os,time
 from concurrent.futures import ThreadPoolExecutor
-O,ser,a,b=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); W=int(sys.argv[5]) if len(sys.argv)>5 else 8; D=json.load(open(O)) if os.path.exists(O) else {}
+O,ser,a,b=bdpaths.root(sys.argv[1]),sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); W=int(sys.argv[5]) if len(sys.argv)>5 else 8; D=json.load(open(O)) if os.path.exists(O) else {}
 def go(n):
     p=f'{ser}{n:05d}'
     if p in D: return p,D[p]

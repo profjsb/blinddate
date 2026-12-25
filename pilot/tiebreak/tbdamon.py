@@ -1,6 +1,7 @@
 """Direct test of the filter step: date Damon yellow/red plates from RR Lyrae stars alone in a 6-yr window, with the plate treated as blue and with its own filter."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,sys,os,glob,collections,numpy as np
-S=sys.argv[1]; sys.path.insert(0,S+'/code'); import varclock2 as vc
+S=bdpaths.arg(); import varclock2 as vc
 from concurrent.futures import ProcessPoolExecutor
 R=S+'/damon'; LAM={'dny':556.,'dsy':556.,'dnr':626.,'dsr':626.}
 def setup():

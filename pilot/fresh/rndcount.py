@@ -1,7 +1,8 @@
 """Post hoc: does the flow chart's asteroid count agree with what was on the random plates, and how many plates pass each rule? usage: rndcount.py R"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,numpy as np
 from scipy.stats import poisson
-R=sys.argv[1]; sys.argv=['x',R]; src=open(R+'/code/pickrnd.py').read().split('def draw')[0]; exec(src.replace('S=sys.argv[1]','S=R'))
+R=bdpaths.root(sys.argv[1]); sys.argv=['x',R]; src=open(bdpaths.code('pickrnd.py')).read().split('def draw')[0]; exec(src)
 Q={q['plate']:q for q in json.load(open(R+'/fresh/sample.json'))}; a=[];b=[];c=[];d=[]
 for r in csv.DictReader(open(R+'/show/random.csv')):
     if r['at_log_predicted']=='' : continue

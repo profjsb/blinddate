@@ -1,6 +1,7 @@
+import bdpaths
 import json,csv,sys,numpy as np
 from scipy.optimize import minimize
-S=sys.argv[1]
+S=bdpaths.root(sys.argv[1] if len(sys.argv)>1 else 'web')
 for name,P0 in (('SUDra',0.66042001),('RRGem',0.39731060)):
     r=[x for x in csv.DictReader(json.load(open(f'{S}/lc_{name}.json'))) if x['magcal_magdep'] and x['time_accuracy_days']]
     t=np.array([float(x['date_jd']) for x in r]); m=np.array([float(x['magcal_magdep']) for x in r]); ta=np.array([float(x['time_accuracy_days']) for x in r])

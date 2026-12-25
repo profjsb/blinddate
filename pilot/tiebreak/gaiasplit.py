@@ -1,8 +1,9 @@
 """One faint strip in narrow magnitude slices (same cone, columns and limits as freshgaia.py); each slice is checked against COUNT(*).
 usage: gaiasplit.py R field k lo hi nslices"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,os,time,subprocess
 from concurrent.futures import ThreadPoolExecutor
-R,n,k=sys.argv[1:4]; lo,hi=map(float,sys.argv[4:6]); m=int(sys.argv[6]); ra,de=map(float,n.split('_')); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'; o=f'{R}/fresh/{n}/bar/part_4_{k}.csv'
+R,n,k=bdpaths.root(sys.argv[1]),*sys.argv[2:4]; lo,hi=map(float,sys.argv[4:6]); m=int(sys.argv[6]); ra,de=map(float,n.split('_')); H='source_id,ra,dec,pmra,pmdec,parallax,ruwe,phot_g_mean_mag,bp_rp'; o=f'{R}/fresh/{n}/bar/part_4_{k}.csv'
 def tap(q,to): return subprocess.run(['curl','-s','-m',str(to),'https://gea.esac.esa.int/tap-server/tap/sync','--data-urlencode','REQUEST=doQuery','--data-urlencode','LANG=ADQL','--data-urlencode','FORMAT=csv','--data-urlencode','MAXREC=500000','--data-urlencode','QUERY='+q],capture_output=True,text=True).stdout.strip().split('\n')
 W=lambda a,b:f"FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',{ra},{de},1.55)) AND g.phot_g_mean_mag>={a} AND g.phot_g_mean_mag<{b}"
 E=[round(lo+(hi-lo)*i/m,4) for i in range(m+1)]

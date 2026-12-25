@@ -1,7 +1,8 @@
 """Second test of the WCS refit (PROTOCOL-wcs2.md): refit and tile-by-tile with pooling, same plates."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,os,re,csv,subprocess,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; R=S+'/w2'; sys.path[:0]=['/Users/jbloom/Projects/blinddate/pilot',S+'/code']; import wcsfit as W
+S=bdpaths.DATA; R=S+'/w2'; import wcsfit as W
 Q=json.load(open(R+'/fresh/sample.json'))
 def refit(a):
     q,null=a; from astropy.time import Time
@@ -11,7 +12,7 @@ if __name__=='__main__':
     from astropy.time import Time
     for q in Q:
         for i in range(36): json.load(open(f"{R}/fresh/{q['field']}/bar/tiles/{q['plate']}_{i}.json"))
-    p=subprocess.run([S+'/env/bin/python',S+'/code/pool.py',R],capture_output=True,text=True); T={}
+    p=subprocess.run([sys.executable,bdpaths.code('pool.py'),R],capture_output=True,text=True); T={}
     for l in p.stdout.split('\n'):
         m=re.match(r'(\S+) (9|4) (.*)',l)
         if m: v=m[3].split(); T[m[1]]=float(v[3]) if 'too few' not in m[3] and len(v)>4 else None

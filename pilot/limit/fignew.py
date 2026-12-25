@@ -1,6 +1,7 @@
 """Third random test: lead of the logged night over every other date, asteroids alone, with pulsating stars, and with the full method. usage: fignew.py R OUT"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R,O=sys.argv[1:3]; Q=json.load(open(R+'/fresh/sample.json')); C3=('mirror','flip','rot'); D=[]
+R,O=bdpaths.root(sys.argv[1]),sys.argv[2]; Q=json.load(open(R+'/fresh/sample.json')); C3=('mirror','flip','rot'); D=[]
 def lead(d): return d['margin'] if d.get('rank_log',-9)==0 else max(d['best_that_night']-d['peak'],-14) if 'best_that_night' in d else -14
 for q in Q:
     p=q['plate']

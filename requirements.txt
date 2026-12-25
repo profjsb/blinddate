@@ -1,0 +1,7 @@
+# versions used for the paper, with Python 3.13; data/download.py needs none of them
+astropy==8.0.3
+matplotlib==3.11.2
+numba==0.68.1
+numpy==2.5.5
+scipy==1.18.1
+sep==1.4.1

@@ -1,7 +1,8 @@
 """Star tiles for the fresh plates, with retries on rate limits."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,subprocess,os,sys,time
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; P=json.load(open(S+'/fresh/sample.json'))
+S=bdpaths.arg(); P=json.load(open(S+'/fresh/sample.json'))
 def ok(o):
     try: return isinstance(json.load(open(o)),list)
     except Exception: return False

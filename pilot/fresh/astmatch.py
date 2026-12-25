@@ -1,8 +1,9 @@
 """Blind asteroid clock. At every instant of the proper-motion window, compare the predicted positions of all bright asteroids with the
 plate's uncatalogued detections; rank instants by log likelihood ratio (asteroids at time t) / (chance specks only).
 usage: astmatch.py S plate Vlim [mirror|flip|rot]    controls: reflect the detections in x, in y, or both, about the plate centre"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,glob,csv,numpy as np
-S,p,Vl=sys.argv[1],sys.argv[2],float(sys.argv[3]); ctl=len(sys.argv)>4; sys.path.insert(0,S+'/code'); import astprop as A
+S,p,Vl=bdpaths.root(sys.argv[1]),sys.argv[2],float(sys.argv[3]); ctl=len(sys.argv)>4; import astprop as A
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric; from scipy.spatial import cKDTree
 P=json.load(open(S+'/show/plates.json'))[p]; z=np.load(f'{S}/show/ref_{p}.npz'); T,R,V,H,G,N=[z[k] for k in('T','R','V','H','G','names')]
 D={}; ncat=0

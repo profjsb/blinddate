@@ -1,7 +1,8 @@
 """Is each trail along the predicted motion? Refit with the direction free (every 10 deg, all lengths allowed), on a round patch so that no direction is favoured. usage: trang.py out.json"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad/'
-src=open(S+'code/trfit.py').read().split("if __name__=='__main__':")[0]
+S=bdpaths.DATA+'/'
+src=open(bdpaths.code('trfit.py')).read().split("if __name__=='__main__':")[0]
 i=src.index("    ctl=[]\n"); src=src[:i]+'''
     if d0<=9: r['fail']='no clear trail'; return r
     x,y=p0; t=stamp(x,y)-sky; m=np.hypot(GX,GY)<min(HW,(11+.65*L*asp)/asp)
@@ -33,7 +34,7 @@ import multiprocessing as mp
 if __name__=='__main__':
     mp.set_start_method('fork'); J=[o for f in sorted(glob.glob(S+'pos/*.json')) for o in json.load(open(f))]; J=[o for o in J if o['off']<6]
     with mp.Pool(7) as p: Z=p.map(one,J,chunksize=1)
-    json.dump(Z,open(sys.argv[1],'w')); G=[z for z in Z if 'best' in z]; w180=lambda a:(np.asarray(a)+90)%180-90
+    json.dump(Z,open(bdpaths.root(sys.argv[1]),'w')); G=[z for z in Z if 'best' in z]; w180=lambda a:(np.asarray(a)+90)%180-90
     for z in sorted(G,key=lambda z:-z['chi_worst']): print('%-8s %-18s %3.0f"/h len %5.1f fwhm %4.1f | PA predicted %5.0f fitted %5.0f diff %+4.0f | chi2: predicted %4.1f worst direction %4.0f'%(z['plate'],z['name'][:18],z['speed'],z['L'],z['fwhm'],z['pred'],z['best'],w180(z['best']-z['pred']),z['chi_pred'],z['chi_worst']))
     for n,q in(('all with a trail',G),('direction well measured (worst >25)',[z for z in G if z['chi_worst']>25]),('well measured and >=25"/h',[z for z in G if z['chi_worst']>25 and z['speed']>=25])):
         P=np.array([z['pred'] for z in q]); B=np.array([z['best'] for z in q]); f=lambda e:'median |diff| %.0f, within 15 deg %d, median signed %+.1f'%(np.median(abs(e)),(abs(e)<=15).sum(),np.median(e))

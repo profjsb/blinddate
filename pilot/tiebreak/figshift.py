@@ -1,6 +1,7 @@
 """The mf clock error: (a) hour angle of mf plates at Arequipa from the logged UT, against date; (b) which clock shift the RR Lyrae stars prefer, before, inside and after the run. usage: figshift.py S OUT"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,glob,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from astropy.time import Time
-S,O=sys.argv[1:3]; D={}
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; D={}
 for f in glob.glob(S+'/*/exps/*.json')+glob.glob(S+'/web/e_*.json'):
     try: r=list(csv.DictReader(json.load(open(f))))
     except Exception: continue

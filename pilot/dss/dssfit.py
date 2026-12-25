@@ -1,8 +1,9 @@
 """Date DSS-I cutouts from star motions with the paper's own fit (wcsfit.Fit): full WCS refit, magnitude and colour shifts, date free. Gaia DR3 positions (epoch 2016).
 Never reads DATE-OBS for the fit; it is copied to the output for scoring. usage: dssfit.py DIR OUT.json [-top N] [-shuffle] [ids...]"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,os,json,glob,types,numpy as np
-sys.path.insert(0,'/Users/jbloom/Projects/blinddate/pilot'); import wcsfit as F
-F.REF=2016.0; D=sys.argv[1]; TOP=int(sys.argv[sys.argv.index('-top')+1]) if '-top' in sys.argv else 5; SH=5 if '-shuffle' in sys.argv else None
+import wcsfit as F
+F.REF=2016.0; D=bdpaths.root(sys.argv[1]); TOP=int(sys.argv[sys.argv.index('-top')+1]) if '-top' in sys.argv else 5; SH=5 if '-shuffle' in sys.argv else None
 def stars(k):
     o=[]
     for l in open(f'{D}/gaia/{k}.tsv'):
@@ -30,4 +31,4 @@ if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
     a=[x for x in sys.argv[3:] if x[:1].isdigit() and len(x)>3]; P=a or sorted(os.path.basename(f)[:-4] for f in glob.glob(D+'/det/*.npz') if os.path.exists(f"{D}/gaia/{os.path.basename(f)[:-4]}.tsv"))
     with ProcessPoolExecutor(10) as ex: R=list(ex.map(job,P,chunksize=4))
-    json.dump(R,open(sys.argv[2],'w')); print(len(R),'images, dated',sum('t' in r for r in R))
+    json.dump(R,open(bdpaths.root(sys.argv[2]),'w')); print(len(R),'images, dated',sum('t' in r for r in R))

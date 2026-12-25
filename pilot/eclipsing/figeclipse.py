@@ -1,7 +1,8 @@
 """Eclipses caught on the three example plates: light curves from other DASCH plates folded on the fitted period, the fitted dip, and the plate's own measurement at its logged time. usage: figeclipse.py S OUT"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,re,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from astropy.time import Time
-S,O=sys.argv[1:3]; sys.path.insert(0,S+'/code'); import ebclock as eb, varclock2 as vc
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; import ebclock as eb, varclock2 as vc
 EX=[('i30090','RU Cnc'),('rh05820','AB Cnc'),('rh05820','UZ Cnc'),('mc35264','S Cnc')]; V={v['name']:v for v in json.load(open(S+'/show/ebvars.json'))}; PL=json.load(open(S+'/show/plates.json')); PM=json.load(open(S+'/show/pm.json'))
 plt.rcParams.update({'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'axes.edgecolor':'#999999','text.color':'#191919','xtick.color':'#666666','ytick.color':'#666666'})
 f,ax=plt.subplots(1,4,figsize=(7.2,2.25))

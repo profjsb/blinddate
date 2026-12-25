@@ -1,7 +1,8 @@
 """Clock objects per square degree vs limiting magnitude: asteroids (JPL orbits, two-body, many random dates, field near opposition),
 variables from AAVSO VSX. Asteroids also vs ecliptic latitude."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,csv,numpy as np
-S=sys.argv[1]; sys.path.insert(0,S+'/code'); import astprop as A
+S=bdpaths.arg(); import astprop as A
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric
 E,N=A.elements(S,15.5); rg=np.random.default_rng(5); M=np.arange(10,17.51,.5); BB=[0,5,10,15,20,30,45,90]; EPS=A.EPS
 cnt=np.zeros((len(BB)-1,len(M))); T=Time(2415020.5+rg.uniform(0,36525,60),format='jd',scale='tdb'); half=30.   # within 30 deg of opposition longitude

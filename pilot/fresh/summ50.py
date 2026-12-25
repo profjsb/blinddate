@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,csv,numpy as np
 from astropy.time import Time
-S=sys.argv[1]; W=sys.argv[2]; sm=sys.argv[3] if len(sys.argv)>3 else 'sample'; Q=json.load(open(f'{S}/fresh/{sm}.json')); suf='' if sm=='sample' else '2'; rows=[]
+S=bdpaths.root(sys.argv[1]); W=bdpaths.root(sys.argv[2]); sm=sys.argv[3] if len(sys.argv)>3 else 'sample'; Q=json.load(open(f'{S}/fresh/{sm}.json')); suf='' if sm=='sample' else '2'; rows=[]
 for q in Q:
     p=q['plate']; o=json.load(open(f"{S}/fresh/{q['field']}/out{suf}.json"))[p]; y=float(Time(q['date'].replace(':60',':59')).decimalyear); nl=json.load(open(f"{S}/fresh/{q['field']}/out{suf}_null.json")).get(p); lv=json.load(open(f'{S}/fresh/pool{suf}/levels.json'))[p]
     po=o if lv==36 else json.load(open(f'{S}/fresh/pool{suf}/{p}/out.json'))[p]; g=lambda a:(a['t'],a['t']-y,1.7*max(a['formal'],a['jack']),a['n']) if a else (None,)*4

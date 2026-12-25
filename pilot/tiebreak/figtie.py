@@ -1,6 +1,7 @@
 """Tie-breaker test: lead of the logged night over every other date, asteroids alone and with variables. usage: figtie.py R OUT"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R,O=sys.argv[1:3]; D=json.load(open(R+'/show/lead_eb.json')); OLD={o['p']:o for o in json.load(open(R+'/show/lead.json'))}; D.sort(key=lambda o:(o['nv'],o['b'] if o['b'] is not None else -99)); cl=lambda v:np.nan if v is None else max(v,-14)
+R,O=bdpaths.root(sys.argv[1]),sys.argv[2]; D=json.load(open(R+'/show/lead_eb.json')); OLD={o['p']:o for o in json.load(open(R+'/show/lead.json'))}; D.sort(key=lambda o:(o['nv'],o['b'] if o['b'] is not None else -99)); cl=lambda v:np.nan if v is None else max(v,-14)
 plt.rcParams.update({'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'pdf.fonttype':42,'axes.edgecolor':'#999999','text.color':'#191919','xtick.color':'#666666','ytick.color':'#444444'})
 f,ax=plt.subplots(figsize=(3.45,5.3)); ax.axvspan(4,46,color='#257de0',alpha=.07,lw=0); ax.axvline(0,color='#999999',lw=.8); ax.axvline(4,color='#257de0',lw=.8,ls=(0,(4,2)))
 for i,o in enumerate(D):

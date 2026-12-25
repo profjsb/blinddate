@@ -1,7 +1,8 @@
 """Plate labels (telescope name, class, comment) from Starglass, for held-out checking of the passband fit."""
+import bdpaths
 import json,csv,subprocess,sys,os,time
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; os.makedirs(S+'/bar/meta',exist_ok=True)
+S=bdpaths.arg(); os.makedirs(S+'/bar/meta',exist_ok=True)
 R=[r for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))) if r['medianColortermApass'] and r['series'] in('mc','ma','mb')]
 P=sorted({r['series']+r['platenum'].zfill(5) for r in R}|set(json.load(open(S+'/bar/filt.json'))))
 def go(p):

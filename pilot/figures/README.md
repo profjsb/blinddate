@@ -33,9 +33,8 @@ Needs numpy, matplotlib and astropy.
 
 ## Where the data come from
 
-`make_data.py S W` collects `data/` from the raw results. `S` is the working folder of the project, and `W` is the folder
-the scripts in `helpers/` wrote to. Both were temporary folders, so `data/` is the lasting copy. The helpers still have
-those two paths written in them; change them before running one again.
+`make_data.py` collects `data/` from the raw results in the folder named by `BLINDDATE_DATA`
+([how to fill it](../../data/README.md)). The scripts in `helpers/` write to its subfolder `figwork/`.
 
 | Helper | What it computes | Used in |
 |---|---|---|

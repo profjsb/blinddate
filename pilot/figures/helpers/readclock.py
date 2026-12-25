@@ -1,9 +1,10 @@
 """Each matched asteroid read as its own clock: the time at which its predicted track passes the detection. Also the asteroids predicted and matched at the logged time.
 Uses the matching code of rndmatch.py unchanged, up to the point where it would start searching; writes only to this session's folder.
 usage: readclock.py ROOT plate Vlim"""
-import sys,json,os; S='/private/tmp/claude-501/s/657388081850/scratchpad'; ME='/private/tmp/claude-501/s/614807069942/scratchpad/clock'
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
+import sys,json,os; S=bdpaths.DATA; ME=bdpaths.WORK+'/clock'
 sys.dont_write_bytecode=True; RT_,PL_,VC_=sys.argv[1:4]; sys.argv=['x',S if RT_=='.' else f'{S}/{RT_}',PL_,VC_]
-exec(open(S+'/code/rndmatch.py').read().split("cand=[]; mean=[]")[0])
+exec(open(bdpaths.code('rndmatch.py')).read().split("cand=[]; mean=[]")[0])
 tru=Time(P[2].rstrip('Z')).jd; NM={str(n):i for i,n in enumerate(N)}
 if RT_=='.': best,site=tru,0; m=json.load(open(f'{S}/show/match_{PL_}.json')); best=m['best']
 else: b=json.load(open(f'{S}/{RT_}/show/lt_{PL_}.json'))['both']; best,site=b['best'],b['site']

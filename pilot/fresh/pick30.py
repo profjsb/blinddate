@@ -1,6 +1,7 @@
 """Draw the 50 fresh plates by the rules in PROTOCOL.md, and lay out one data folder per field for the unmodified model code."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,glob,random,sys,os,math
-S=sys.argv[1]; sc=json.load(open(S+'/fresh/scales.json')); rg=random.Random(20261224)
+S=bdpaths.arg(); sc=json.load(open(S+'/fresh/scales.json')); rg=random.Random(20261224)
 grp=lambda s:'fine' if s<=205 else 'medium' if s<=450 else 'patrol'
 E={'fine':{},'medium':{},'patrol':{}}
 for f in sorted(glob.glob(S+'/web/e_*.json')):

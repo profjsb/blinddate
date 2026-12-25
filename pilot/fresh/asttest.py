@@ -1,6 +1,7 @@
 """Check the propagator against JPL Horizons a century back."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,subprocess,numpy as np,time,re
-S=sys.argv[1]; sys.path.insert(0,S+'/code'); import astprop as A
+S=bdpaths.arg(); import astprop as A
 E,N=A.elements(S,9.5); pick=[i for i,n in enumerate(N) if n.split()[0] in('18','19','201','221','360','133')]
 from astropy.time import Time; from astropy.coordinates import get_body_barycentric
 t0=time.time(); out=A.run((E[pick],np.arange(len(pick)),180.,0.,181.,30.,2416170.,2416171.,2.)); print('rows',len(out),round(time.time()-t0,1),'s')

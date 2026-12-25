@@ -1,8 +1,9 @@
 """Star motions against the log. (a) fitted against logged date for Barron's 46 plates and all 80 unseen plates, with the shuffled-motion control; (b) share of plates within a given error."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../pilot')); import bdpaths
 from common import *; import json,csv; from astropy.time import Time
 yr=lambda d:Time(d.rstrip('Z')).decimalyear; J=lambda f:json.load(open(f'{S}/{f}'))
 old=J('mf/wall_old.json'); ex={r['series']+r['platenum'].zfill(5):r['expdate'] for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))) if r['expdate']}
-B=list(csv.DictReader(open('/Users/jbloom/Projects/blinddate/pilot/results/barron_comparison.csv'))); G={'m44':[(yr(ex[r['plate']]),old[r['plate']]['err']) for r in B],'fine':[],'rest':[]}; barron=np.array([abs(float(r['barron'])) for r in B])
+B=list(csv.DictReader(open(bdpaths.PILOT+'/results/barron_comparison.csv'))); G={'m44':[(yr(ex[r['plate']]),old[r['plate']]['err']) for r in B],'fine':[],'rest':[]}; barron=np.array([abs(float(r['barron'])) for r in B])
 for f,s in(('mf/wall_new.json','mf/fresh/sample.json'),('w2/wall.json','w2/fresh/sample.json')):
     Q={q['plate']:q for q in J(s)}
     for p,v in J(f).items(): G['fine' if v['group']=='Fine deep' else 'rest'].append((yr(Q[p]['date']),v['err']))

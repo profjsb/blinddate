@@ -1,7 +1,8 @@
 """(a) The chain: filter first, star motions set the window, asteroids and variables are scored together. (b) Field-size/depth plane: lines where a typical field holds two matched asteroids or three RR Lyrae stars; Harvard series on top."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch,Polygon
-S,O=sys.argv[1:3]; d=json.load(open(S+'/dens/density.json')); se=json.load(open(S+'/dens/series.json')); M=np.array(d['M'])
+S,O=bdpaths.root(sys.argv[1]),sys.argv[2]; d=json.load(open(S+'/dens/density.json')); se=json.load(open(S+'/dens/series.json')); M=np.array(d['M'])
 plt.rcParams.update({'font.family':'sans-serif','font.size':7.6,'axes.edgecolor':'#999999','text.color':'#191919','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 f=plt.figure(figsize=(7.4,5.6)); a=f.add_axes([.005,.01,.60,.95]); a.set_xlim(0,100); a.set_ylim(0,100); a.axis('off')
 def box(x,y,w,h,t,ec='#999999',fc='white',b=None):

@@ -1,6 +1,7 @@
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]
+S=bdpaths.arg()
 J={'M':'M','DCEP':'DCEP*','CEP':'CEP*','CW':'CW*','RRAB':'RRAB*','RRC':'RRC*','RR':'RR','HADS':'HADS*','SXPHE':'SXPHE*','DSCT':'DSCT*','EA':'EA*'}
 def go(k):
     o=f'{S}/dens/v_{k}.tsv'

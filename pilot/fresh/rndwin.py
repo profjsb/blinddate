@@ -1,7 +1,8 @@
 """Star-motion windows for the random sample: +-3 x 1.7 x max(formal, jackknife), cut to 1880-1995. Never reads the logged date except for the printout."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,os,sys,math
 from astropy.time import Time
-R=sys.argv[1]; Q=json.load(open(R+'/fresh/sample.json')); L=json.load(open(R+'/fresh/pool/levels.json')); W={}; pm={}; JD=lambda y:2451545+(y-2000)*365.25; n=0
+R=bdpaths.root(sys.argv[1]); Q=json.load(open(R+'/fresh/sample.json')); L=json.load(open(R+'/fresh/pool/levels.json')); W={}; pm={}; JD=lambda y:2451545+(y-2000)*365.25; n=0
 for q in Q:
     p=q['plate']; f=f"{R}/fresh/{q['field']}/out.json" if L[p]==36 else f'{R}/fresh/pool/{p}/out.json'; o=(json.load(open(f)) if os.path.exists(f) else {}).get(p); y=Time(q['date']).decimalyear
     if not o: print(p,'level',L[p],'NO DATE'); pm[p]=None; continue

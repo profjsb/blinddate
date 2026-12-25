@@ -1,6 +1,7 @@
 """mf10594: 19 eclipsing binaries cannot choose between the logged time and +6.51 h. Is the date wrong? Score every 10 min within 40 d of the log, against mf10584 (same night-run, known good shift) as a control."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import sys,json,numpy as np
-S='/private/tmp/claude-501/s/657388081850/scratchpad'; sys.path.insert(0,S+'/code'); import ebclock as eb, varclock2 as vc
+S=bdpaths.DATA; import ebclock as eb, varclock2 as vc
 from concurrent.futures import ProcessPoolExecutor
 H=np.arange(-40*24,40*24,1/6.); T0=2424733.; D=json.load(open(S+'/mfl/a.json'))
 def one(a):

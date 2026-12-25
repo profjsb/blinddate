@@ -9,6 +9,7 @@ Fit.cv() scores each order on held-out stars, as a check.
 The date must be free: a WCS refit at a wrong epoch absorbs part of the star motions.
 
 Usage: wcsfit.py ROOT OUT.json [-orderN] [-fits DIR] plates...    (ROOT laid out as for epoch_joint.py)"""
+import bdpaths
 import sys,json,csv,os,types,numpy as np
 from scipy.spatial import cKDTree
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'epoch_joint.py'); REF=2017.5; ORDERS=(1,2,3,4,5,6,7)
@@ -169,7 +170,7 @@ def job(a):
     return p,dict({k:r[k] for k in('t','formal','jack','n','tiles','sig','order','start')},cv={str(k):v for k,v in (O or {}).items()},magcolour=r['B'][len(powers(r['order'])):][:9].tolist(),sip_error=e[0],inverse_error_px=e[1])
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
-    a=sys.argv[1:]; root,out=a[:2]; order=next((int(x[6:]) for x in a if x.startswith('-order')),None); d=a[a.index('-fits')+1] if '-fits' in a else None; ps=[x for x in a[2:] if x[0]!='-' and x!=d]
+    a=sys.argv[1:]; root,out=map(bdpaths.root,a[:2]); order=next((int(x[6:]) for x in a if x.startswith('-order')),None); d=a[a.index('-fits')+1] if '-fits' in a else None; ps=[x for x in a[2:] if x[0]!='-' and x!=d]
     with ProcessPoolExecutor(8) as ex: R=dict(ex.map(job,[(root,p,order,d) for p in ps]))
     for p,r in R.items(): print(p,'no date' if not r else f"{r['t']:.2f} +- {1.7*max(r['formal'],r['jack']):.2f}  order {r['order']}  n {r['n']}  rms {r['sig']:.2f}\"  SIP vs fit {r['sip_error']*1000:.3f} mas  inverse {r['inverse_error_px']:.3f} px")
     json.dump(R,open(out,'w'))

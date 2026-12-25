@@ -1,7 +1,8 @@
 """The same three patches of sky on other plates of the field (public DASCH cutout service, the one the project already uses)."""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); import bdpaths
 import json,subprocess,base64,gzip,io,os,time
 from astropy.io import fits
-O='/private/tmp/claude-501/s/614807069942/scratchpad/cut2/'; L=[q for q in json.load(open('/private/tmp/claude-501/s/657388081850/scratchpad/show/cut/list.json')) if q[0]=='mc35264']
+O=bdpaths.WORK+'/cut2/'; L=[q for q in json.load(open(bdpaths.DATA+'/show/cut/list.json')) if q[0]=='mc35264']
 for p in('mc36280','mc36225'):
     for q in L:
         o=f'{O}{p}_{q[1]}.fits'; e=''

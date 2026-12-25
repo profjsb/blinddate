@@ -1,8 +1,9 @@
 """Star-motion windows from the WCS refit: date +-3 x 1.7 x max(formal, jackknife), cut to 1880-1995. The logged date is used only in the printout. usage: tbwin.py R"""
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,math,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from astropy.time import Time
-R=sys.argv[1]; sys.path.insert(0,'/Users/jbloom/Projects/blinddate/pilot'); import wcsfit as F
+R=bdpaths.root(sys.argv[1]); import wcsfit as F
 def job(q):
     try: s,z,_=F.date(f"{R}/fresh/{q['field']}",q['plate'])
     except np.linalg.LinAlgError: z=None

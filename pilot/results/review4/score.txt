@@ -1,0 +1,23 @@
+plates 149
+2. unmatched detections in 20 arcmin cells, variance over mean: median 2.7, 5%-95% 1.1-18.2 (1 for a random scatter)
+   peak score, displaced minus reflected: medians of a plate, over plates median -0.00 (5%-95% -1.03 to +1.12), Wilcoxon p=0.96; highest of 15, median -0.28, p=0.02
+   same for the more uneven half of the plates +0.03, the more even half -0.02; correlation of the difference with unevenness 0.10
+   pass a lead of 4 with a match: reflected 54 of 2235 (2.42%), displaced 76 of 4470 (1.70%)
+    15 reflected {'inconclusive': 81, 'right': 67, 'wrong': 1}
+    15 displaced {'inconclusive': 82, 'right': 66, 'wrong': 1}
+    30 displaced {'inconclusive': 82, 'right': 66, 'wrong': 1}
+    reflected and displaced, 45 {'inconclusive': 82, 'right': 66, 'wrong': 1}
+    changed with 15 displaced: [('Test 5', 'rb15763', 'right', 'inconclusive', 'lead 4.5 peak -15.1, best reflected -19.9, displaced -15.0')]
+3. asteroids predicted at the logged time, every dated plate
+   all plates 149
+       more than 1 mag brighter    82 predicted,  59 seen, chance matches 0.50; seen after correction 72% (95% 62-81%), expected 71%
+       0.5 to 1 mag brighter       33 predicted,  26 seen, chance matches 0.00; seen after correction 79% (95% 64-93%), expected 43%
+       within 0.5 mag             168 predicted, 113 seen, chance matches 0.33; seen after correction 67% (95% 59-74%), expected 12%
+   reported right 67
+       more than 1 mag brighter    62 predicted,  48 seen, chance matches 0.33; seen after correction 77% (95% 68-87%), expected 71%
+       0.5 to 1 mag brighter       30 predicted,  23 seen, chance matches 0.00; seen after correction 77% (95% 61-92%), expected 44%
+       within 0.5 mag             120 predicted,  90 seen, chance matches 0.00; seen after correction 75% (95% 67-82%), expected 11%
+   all others 82
+       more than 1 mag brighter    20 predicted,  11 seen, chance matches 0.17; seen after correction 55% (95% 30-79%), expected 72%
+       0.5 to 1 mag brighter        3 predicted,   3 seen, chance matches 0.00; seen after correction 100% (95% 100-100%), expected 34%
+       within 0.5 mag              48 predicted,  23 seen, chance matches 0.33; seen after correction 48% (95% 31-64%), expected 12%

@@ -1,0 +1,11 @@
+predicted: Arequipa 6.512 h, Chuquicamata 6.338 h
+as published         101 plates 111 stars  914 measurements | shift +6.507 +- 0.025 h | lnL(Arequipa)-lnL(Chuquicamata) = +30.2
+saturation cut       101 plates 107 stars  846 measurements | shift +6.504 +- 0.026 h | lnL(Arequipa)-lnL(Chuquicamata) = +28.3
+exposures averaged   101 plates 115 stars  955 measurements | shift +6.524 +- 0.029 h | lnL(Arequipa)-lnL(Chuquicamata) = +34.7
+both                 101 plates 111 stars  887 measurements | shift +6.521 +- 0.031 h | lnL(Arequipa)-lnL(Chuquicamata) = +32.6
+stars with refitted templates 111 ; refits kept per star, median 40.0
+resampling plates    shift +6.500 (95% +6.480 to +6.580), scatter 0.030 h | prefers Arequipa in 100.00%; A-C 95% 16.9 to 47.4
+resampling stars     shift +6.500 (95% +6.460 to +6.600), scatter 0.030 h | prefers Arequipa in 99.70%; A-C 95% 8.3 to 55.9
+resampling templates shift +6.500 (95% +6.460 to +6.620), scatter 0.030 h | prefers Arequipa in 100.00%; A-C 95% 13.6 to 46.7
+resampling all       shift +6.520 (95% +6.380 to +6.660), scatter 0.059 h | prefers Arequipa in 94.15%; A-C 95% -9.0 to 77.2
+86 s

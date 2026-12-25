@@ -1,0 +1,68 @@
+all runs finished
+rh09385  1939-12-16 lim 15.8 | without: inconclusive lead   0.8 match 2/4 minus log +2142.8523 d, true night rank -1, peak 6.4 best broken 13.8, stars 2+0
+                             | with:    inconclusive lead   0.7 match 2/4 minus log +2142.8523 d, true night rank -1, peak 6.4 best broken 13.8, stars 2+0 | Moon score at the log 0.01, at the leading dates [0.0, 0.0, 0.0, 0.0]
+ma06668  1937-10-26 lim 15.8 | without: inconclusive lead   0.4 match 1/1 minus log +363.9795 d, true night rank 3, peak 6.6 best broken 6.7, stars 1+1
+                             | with:    inconclusive lead   0.7 match 1/1 minus log +363.9795 d, true night rank 2, peak 6.6 best broken 6.7, stars 1+1 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, -0.35, 0.0]
+rl04235  1944-12-15 lim 15.7 | without: inconclusive lead   1.3 match 1/1 minus log +0.0001 d, true night rank 0, peak 2.8 best broken 2.0, stars 2+5
+                             | with:    inconclusive lead   3.3 match 1/1 minus log +0.0001 d, true night rank 0, peak 2.8 best broken 0.9, stars 2+5 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mc25795  1931-12-09 lim 16.3 | without: inconclusive lead   1.7 match 2/2 minus log +706.7865 d, true night rank 1, peak 9.7 best broken 8.2, stars 1+4
+                             | with:    inconclusive lead   1.7 match 2/2 minus log +706.7865 d, true night rank 1, peak 9.7 best broken 6.7, stars 1+4 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+rh07854  1937-11-07 lim 15.8 | without: inconclusive lead   3.4 match 1/2 minus log +384.8216 d, true night rank 11, peak 6.1 best broken 6.1, stars 2+4
+                             | with:    inconclusive lead   3.3 match 1/2 minus log +384.8216 d, true night rank 9, peak 6.0 best broken 5.7, stars 2+4 | Moon score at the log 0.0, at the leading dates [-0.09, 0.0, 0.0, 0.0]
+mc28477  1936-09-14 lim 17.6 | without: inconclusive lead   5.1 match 2/2 minus log -0.0179 d, true night rank 0, peak 7.2 best broken 7.3, stars 1+4
+                             | with:    right        lead   5.1 match 2/2 minus log -0.0179 d, true night rank 0, peak 7.2 best broken 6.7, stars 1+4 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]   <<< CHANGED
+rh08659  1938-12-16 lim 15.5 | without: right        lead   8.9 match 2/4 minus log -0.0014 d, true night rank 0, peak 7.2 best broken 1.3, stars 6+11
+                             | with:    right        lead   8.9 match 2/4 minus log -0.0014 d, true night rank 0, peak 7.2 best broken 1.3, stars 6+11 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mc18314  1922-01-06 lim 17.3 | without: inconclusive lead   0.7 match 1/2 minus log +12.0045 d, true night rank 1, peak 3.5 best broken 3.4, stars 5+3
+                             | with:    inconclusive lead   1.3 match 2/3 minus log -0.0018 d, true night rank 0, peak 2.5 best broken 3.4, stars 5+3 | Moon score at the log 0.0, at the leading dates [-0.32, 0.0, -0.86, -2.14]
+rh14925  1949-02-28 lim 15.7 | without: right        lead   5.4 match 1/2 minus log +0.0028 d, true night rank 0, peak 0.0 best broken -4.0, stars 5+14
+                             | with:    right        lead   5.4 match 1/2 minus log +0.0028 d, true night rank 0, peak 0.0 best broken -4.0, stars 5+14 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+rh08079  1938-02-02 lim 16.0 | without: right        lead  11.8 match 3/3 minus log -0.0119 d, true night rank 0, peak 14.0 best broken 5.3, stars 4+6
+                             | with:    right        lead  14.4 match 3/3 minus log -0.0119 d, true night rank 0, peak 14.0 best broken 4.4, stars 4+6 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+ir04393  1940-12-04 lim 17.0 | without: inconclusive lead   1.8 match 1/5 minus log -1402.4257 d, true night rank 4, peak 3.1 best broken 4.0, stars 3+5
+                             | with:    inconclusive lead   0.2 match 1/2 minus log -245.0875 d, true night rank 3, peak 1.3 best broken 4.0, stars 3+5 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+rh09602  1940-03-02 lim 15.7 | without: inconclusive lead   1.8 match 1/1 minus log +692.1880 d, true night rank -1, peak 2.3 best broken 3.8, stars 4+6
+                             | with:    inconclusive lead   1.8 match 1/1 minus log +692.1880 d, true night rank -1, peak 2.3 best broken 3.8, stars 4+6 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mc21206  1924-12-26 lim 15.7 | without: right        lead   8.1 match 2/2 minus log -0.0012 d, true night rank 0, peak 12.7 best broken 7.3, stars 0+5
+                             | with:    right        lead   8.5 match 2/2 minus log -0.0012 d, true night rank 0, peak 12.7 best broken 7.1, stars 0+5 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+b27505   1901-05-30 lim 15.5 | without: inconclusive lead   0.2 match 1/3 minus log +520.3446 d, true night rank 1, peak 6.7 best broken 7.2, stars 1+2
+                             | with:    inconclusive lead   1.6 match 1/3 minus log +520.3446 d, true night rank 4, peak 6.7 best broken 6.8, stars 1+2 | Moon score at the log -2.05, at the leading dates [0.0, 0.0, 0.0, 0.0]
+rh09461  1940-01-10 lim 15.7 | without: inconclusive lead   0.8 match 1/3 minus log +122.7942 d, true night rank -1, peak 0.3 best broken 4.8, stars 5+4
+                             | with:    inconclusive lead   1.0 match 1/3 minus log +122.7942 d, true night rank 20, peak 0.3 best broken 4.5, stars 5+4 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, -0.21, 0.0]
+rb15096  1947-05-21 lim 16.6 | without: right        lead  20.0 match 2/2 minus log +0.0009 d, true night rank 0, peak -1.2 best broken -16.2, stars 23+7
+                             | with:    right        lead  22.1 match 2/2 minus log +0.0009 d, true night rank 0, peak -1.2 best broken -18.3, stars 23+7 | Moon score at the log 0.0, at the leading dates [0.0, -1.71, 0.0, 0.0]
+b59896   1935-06-20 lim 16.3 | without: right        lead  27.9 match 4/6 minus log -0.0032 d, true night rank 0, peak 18.0 best broken -7.0, stars 9+10
+                             | with:    right        lead  29.4 match 4/6 minus log -0.0032 d, true night rank 0, peak 18.0 best broken -8.3, stars 9+10 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, -0.0, 0.0]
+rb03186  1932-07-21 lim 15.4 | without: inconclusive lead   0.7 match 0/0 minus log +897.5354 d, true night rank 1, peak -3.4 best broken -2.5, stars 9+8
+                             | with:    inconclusive lead   0.7 match 0/0 minus log +897.5354 d, true night rank 1, peak -3.4 best broken -3.4, stars 9+8 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+b27267   1901-04-25 lim 15.1 | without: inconclusive lead   0.1 match 1/2 minus log +844.9113 d, true night rank -1, peak -0.8 best broken 2.9, stars 8+2
+                             | with:    inconclusive lead   0.1 match 1/2 minus log +844.9113 d, true night rank -1, peak -0.8 best broken 0.7, stars 8+2 | Moon score at the log -0.02, at the leading dates [0.0, 0.0, -0.97, 0.0]
+mf31625  1943-06-06 lim 16.7 | without: right        lead  62.3 match 5/5 minus log +0.0035 d, true night rank 0, peak 12.7 best broken -60.7, stars 30+20
+                             | with:    right        lead  62.3 match 5/5 minus log +0.0035 d, true night rank 0, peak 12.6 best broken -60.7, stars 30+20 | Moon score at the log -0.03, at the leading dates [-0.03, 0.0, 0.0, 0.0]
+b59776   1935-05-30 lim 16.1 | without: right        lead  21.6 match 1/2 minus log -0.0006 d, true night rank 0, peak -19.4 best broken -35.5, stars 23+11
+                             | with:    right        lead  21.6 match 1/2 minus log -0.0006 d, true night rank 0, peak -19.4 best broken -35.5, stars 23+11 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mf34362  1945-07-09 lim 17.7 | without: right        lead  49.2 match 7/8 minus log +0.0035 d, true night rank 0, peak 28.4 best broken -15.3, stars 21+9
+                             | with:    right        lead  49.2 match 7/8 minus log +0.0035 d, true night rank 0, peak 28.4 best broken -18.6, stars 21+9 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+b62286   1937-07-29 lim 16.1 | without: inconclusive lead   0.1 match 1/1 minus log +729.2656 d, true night rank -1, peak 4.7 best broken 7.1, stars 2+3
+                             | with:    inconclusive lead   0.4 match 1/1 minus log -2978.6733 d, true night rank -1, peak 4.7 best broken 7.1, stars 2+3 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mc34582  1946-05-02 lim 17.3 | without: right        lead  13.9 match 3/3 minus log +0.0054 d, true night rank 0, peak 11.7 best broken -0.6, stars 8+1
+                             | with:    right        lead  13.9 match 3/3 minus log +0.0054 d, true night rank 0, peak 11.7 best broken -0.6, stars 8+1 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+rb16466  1949-08-25 lim 16.7 | without: right        lead  20.2 match 2/2 minus log +0.0037 d, true night rank 0, peak 4.5 best broken -12.3, stars 16+9
+                             | with:    right        lead  20.2 match 2/2 minus log +0.0037 d, true night rank 0, peak 4.5 best broken -12.3, stars 16+9 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, -0.07]
+rb15763  1948-06-30 lim 16.9 | without: right        lead   4.5 match 1/2 minus log -0.0025 d, true night rank 0, peak -15.1 best broken -19.9, stars 18+10
+                             | with:    right        lead   4.5 match 1/2 minus log -0.0046 d, true night rank 0, peak -15.1 best broken -21.4, stars 18+10 | Moon score at the log -0.17, at the leading dates [0.0, 0.0, 0.0, 0.0]
+a20487   1938-09-21 lim 18.1 | without: inconclusive lead   3.2 match 2/3 minus log -0.0039 d, true night rank 0, peak -10.4 best broken -12.0, stars 17+7
+                             | with:    inconclusive lead   3.2 match 2/3 minus log -0.0039 d, true night rank 0, peak -10.4 best broken -13.1, stars 17+7 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+ir00061  1934-08-18 lim 16.4 | without: inconclusive lead   0.9 match 0/0 minus log -714.4150 d, true night rank 1, peak -8.8 best broken -7.4, stars 13+10
+                             | with:    inconclusive lead   0.9 match 0/0 minus log -714.4150 d, true night rank 1, peak -8.8 best broken -7.4, stars 13+10 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mf39120  1950-07-11 lim 17.2 | without: inconclusive lead   1.1 match 0/1 minus log -601.2202 d, true night rank 1, peak -11.4 best broken -9.3, stars 13+9
+                             | with:    inconclusive lead   0.4 match 0/0 minus log +0.0090 d, true night rank 0, peak -12.5 best broken -9.3, stars 13+9 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, 0.0]
+mc37682  1953-08-16 lim 17.2 | without: inconclusive lead   1.6 match 0/1 minus log -27.3817 d, true night rank -1, peak -2.5 best broken 0.7, stars 7+6
+                             | with:    inconclusive lead   0.8 match 0/2 minus log +70.7502 d, true night rank -1, peak -4.1 best broken 0.7, stars 7+6 | Moon score at the log 0.0, at the leading dates [0.0, 0.0, 0.0, -2.8]
+no Moon score    right 12 wrong 0 inconclusive 18 | 40% (23-59%) wrong up to 26% of reports | true night first 15 | broken searches passing 3 | changes []
+REAL MOON        right 13 wrong 0 inconclusive 17 | 43% (25-63%) wrong up to 25% of reports | true night first 17 | broken searches passing 4 | changes [('mc28477', 'inconclusive -> right')]
+Moon moved 5 d   right 12 wrong 0 inconclusive 18 | 40% (23-59%) wrong up to 26% of reports | true night first 15 | broken searches passing 4 | changes []
+Moon moved 10 d  right 11 wrong 0 inconclusive 19 | 37% (20-56%) wrong up to 28% of reports | true night first 14 | broken searches passing 5 | changes [('rh14925', 'right -> inconclusive')]
+Moon moved 15 d  right 9 wrong 0 inconclusive 21 | 30% (15-49%) wrong up to 34% of reports | true night first 16 | broken searches passing 5 | changes [('rh14925', 'right -> inconclusive'), ('mc21206', 'right -> inconclusive'), ('rb15763', 'right -> inconclusive')]
+Moon moved 20 d  right 13 wrong 0 inconclusive 17 | 43% (25-63%) wrong up to 25% of reports | true night first 18 | broken searches passing 5 | changes [('a20487', 'inconclusive -> right')]
+Moon moved 25 d  right 12 wrong 0 inconclusive 18 | 40% (23-59%) wrong up to 26% of reports | true night first 16 | broken searches passing 4 | changes [('mc28477', 'inconclusive -> right'), ('rb15763', 'right -> inconclusive')]

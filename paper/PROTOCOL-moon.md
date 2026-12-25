@@ -27,3 +27,5 @@ The full method with strictly blind light curves, in the order and with the code
 - **A weakness of the control.** 25 sidereal days is only about 2.4 days short of a full turn of the Moon around the sky, so that Moon stands near the real one. It is kept, and reported, but it is not a fair "wrong Moon". The rule above is not changed.
 - **Overlap.** 10 of the 30 plates were among the 16,847 exposures of the fit. Without them the score changes by at most 0.004.
 - **Prediction.** The success model of Figure 7 of the paper gives **14.8 ± 2.6 right** without the Moon score. The old plates suggest **0 to 2 more** with it. Wrong dates: zero to two.
+
+**Outcome, scored once (2026-12-25, 08:47-08:50 PST).** Without the Moon score 12 right, 0 wrong, 18 inconclusive; with it 13, 0 and 17. One plate changed (mc28477). The moved Moons gave 12, 11, 9, 13 and 12 right. By the rule above the gain is undecided. Every plate is listed in `pilot/results/moon/score.txt`.

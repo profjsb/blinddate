@@ -4,8 +4,8 @@ D=load('star_motions'); G={k:np.array([q[1:] for q in D[k]]) for k in('m44','fin
 f,(a,b)=plt.subplots(1,2,figsize=(7.1,3.0),gridspec_kw=dict(width_ratios=[1,1.0])); col={'m44':BLUE,'fine':TEAL,'rest':ORANGE}; lab={'m44':'Barron et al. (46)','fine':'New, fine and deep (16)','rest':'New, other (64)'}
 a.plot([1885,1985],[1885,1985],color=AXIS,lw=.8,zorder=1); a.plot(nul[:,0],nul.sum(1),'o',ms=3.8,mfc='white',mec=GRAY,mew=.8,zorder=2)
 for k in('m44','rest','fine'): a.plot(G[k][:,0],G[k].sum(1),'o',ms=4.4,color=col[k],mec='white',mew=.5,zorder=3)
-a.set_xlim(1885,1985); a.set_ylim(1885,2058); a.set_xticks([1900,1920,1940,1960,1980]); a.set_yticks([1900,1940,1980,2020]); a.set_xlabel('Logged date'); a.set_ylabel('Date from star motions'); a.set_title('(a) Fitted against logged date')
-a.text(1887,2055,f'Control: motions shuffled ({len(nul)}). No date\nis left; the fit returns the catalog epoch',fontsize=6.8,va='top',linespacing=1.25)
+a.set_xlim(1885,1985); a.set_ylim(1885,2071); a.set_xticks([1900,1920,1940,1960,1980]); a.set_yticks([1900,1940,1980,2020]); a.set_xlabel('Logged date'); a.set_ylabel('Date from star motions'); a.set_title('(a) Fitted against logged date')
+a.text(1887,2069,f'Control ({len(nul)}): each star given another star’s\nmotion. The fit then lands near 2017.5,\nGaia’s own date, whatever the plate’s date',fontsize=6.8,va='top',linespacing=1.25)
 a.legend(handles=[plt.Line2D([],[],ls='',marker='o',ms=4.6,color=col[k],mec='white',mew=.5,label=lab[k]) for k in('m44','fine','rest')],loc='lower right',bbox_to_anchor=(1.02,-.01),handletextpad=.1,labelspacing=.35,fontsize=6.8)
 R=[(barron,GRAY,'Barron et al. (2008),\ntheir 46 plates'),(abs(G['m44'][:,1]),BLUE,'This work,\nthe same 46 plates'),(abs(G['fine'][:,1]),TEAL,'This work, 16 new plates,\nfine and deep'),(abs(G['rest'][:,1]),ORANGE,'This work, 64 new plates,\ncoarser or shallower'),(abs(nul[:,1]),'#c4c4c4','Control,\nmotions shuffled')]; rg=np.random.default_rng(2)
 for i,(e,c,t) in enumerate(R):

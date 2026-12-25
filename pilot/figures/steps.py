@@ -1,6 +1,6 @@
 """The order of the steps, one column wide."""
 from common import *; from matplotlib.patches import FancyBboxPatch,Polygon
-f=plt.figure(figsize=(3.4,5.55)); a=f.add_axes([0,0,1,1]); a.set_xlim(0,100); a.set_ylim(5.6,169); a.axis('off'); LINE='#666666'
+f=plt.figure(figsize=(3.4,5.68)); a=f.add_axes([0,0,1,1]); a.set_xlim(0,100); a.set_ylim(1.8,169); a.axis('off'); LINE='#666666'
 def box(x,y,w,h,b,t,ec=AXIS):
     """x center, y top"""
     a.add_patch(FancyBboxPatch((x-w/2,y-h),w,h,boxstyle='round,pad=0,rounding_size=1.8',fc='white',ec=ec,lw=1.1)); a.text(x,y-3.9,b,ha='center',va='center',fontsize=7.3,fontweight='bold'); a.text(x,y-7.1,t,ha='center',va='top',fontsize=6.3,linespacing=1.24)
@@ -18,5 +18,5 @@ box(50,77.4,84,11.6,'4  Night','Sun down, field up at the telescope: about 18% o
 box(25.2,58.8,48,24.2,'5a  Asteroids','Known orbits against\ndetections that match\nno star. Gives the\ntime to minutes',TEAL); box(74.8,58.8,48,24.2,'5b  Variables','Pulsating stars and eclipsing\nbinaries. Phases from other\ndated plates. Overexposed\nstars left out',ORANGE)
 for x in(25,75): ln([x,x],[34.6,31.6])
 ln([25,75],[31.6,31.6]); ar(50,31.6,27.6)
-box(50,27.6,98,21.4,'6  Add the scores','Report the best date only if\n(1) at least one asteroid matches,\n(2) it leads every other date by 4 in ln L, and\n(3) it does as well as 15 broken searches of the same plate')
+box(50,27.6,98,25.2,'6  Combine the likelihoods','ln L = ln L(asteroids) + ln L(variables)\nReport the best date only if\n(1) at least one asteroid matches,\n(2) it leads every other date by 4 in ln L, and\n(3) it does as well as 15 broken searches of the same plate')
 save(f,'steps')

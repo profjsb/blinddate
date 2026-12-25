@@ -1,4 +1,4 @@
-"""Three plates with known dates: what each clock leaves. Left: probability by date. Middle: asteroid score around the logged time. Right: cutouts at three of the matched asteroids."""
+"""Three plates with known dates: what each clock leaves. Left: probability by date. Middle: asteroid log-likelihood ratio around the logged time. Right: cutouts at three of the matched asteroids."""
 from common import *; from astropy.io import fits; from astropy.time import Time
 T=load('three_plates'); C=[BLUE,GRAY,ORANGE,TEAL]; N=['Star motions','+ night','+ variables','+ asteroids']; R=[('i30090','1903, 8-inch (163″/mm), 13 min'),('rh05820','1934, 3-inch (390″/mm), 63 min'),('mc35264','1947, 16-inch (98″/mm), 60 min')]
 def dur(d): return f'{d/365.25:.1f} yr' if d>365 else f'{d:.0f} d' if d>=10 else f'{d:.1f} d' if d>=1 else f'{d*1440:.0f} min'
@@ -12,7 +12,7 @@ for r,(p,ti) in enumerate(R):
         x.set_xlim(t[0],t[-1]); x.set_ylim(0,1.08); x.set_yticks([]); x.spines['left'].set_visible(False); x.text(-.012,.5,N[k],transform=x.transAxes,ha='right',va='center',fontsize=7); x.text(.995,.8,dur(d['stages'][ks]['days95']),transform=x.transAxes,ha='right',va='center',fontsize=7.5,fontweight='bold',bbox=dict(fc='white',ec='none',pad=.8,alpha=.85))
         if k<3: x.set_xticks([])
         else: x.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5,integer=True)); x.xaxis.set_major_formatter('{x:.0f}')
-    x=f.add_subplot(g[1]); x.plot(d['minutes'],d['score'],color=TEAL,lw=1.6); x.axvline(0,color=INK,lw=.8,ls=(0,(3,2))); x.set_xlim(-240,240); x.set_xticks([-180,0,180]); x.set_xlabel('Minutes from the logged time',fontsize=7.2); x.tick_params(labelsize=7); x.set_ylabel('Asteroid score, ln L',fontsize=7.2,labelpad=2); m=round(d['final']); x.set_title(f'{abs(m)} min {"after" if m>0 else "before"} the log',fontsize=7.4,loc='center',pad=4)
+    x=f.add_subplot(g[1]); x.plot(d['minutes'],d['score'],color=TEAL,lw=1.6); x.axvline(0,color=INK,lw=.8,ls=(0,(3,2))); x.set_xlim(-240,240); x.set_xticks([-180,0,180]); x.set_xlabel('Minutes from the logged time',fontsize=7.2); x.tick_params(labelsize=7); x.set_ylabel('Asteroid ln L',fontsize=7.2,labelpad=2); m=round(d['final']); x.set_title(f'{abs(m)} min {"after" if m>0 else "before"} the log',fontsize=7.4,loc='center',pad=4)
     b=g[2].subgridspec(1,3,wspace=.1)
     for k,q in enumerate(d['cut']):
         fn=f'{DATA}/cutouts/{p}_{q[1]}.fits'; im=fits.getdata(fn).astype(float); n=im.shape[0]//2; hw=int(150/3600/abs(fits.getheader(fn)['CD1_1'])); c=im[n-hw:n+hw+1,n-hw:n+hw+1]; lo,hi=np.percentile(im[n-3*hw:n+3*hw,n-3*hw:n+3*hw],[2,99.7]); x=f.add_subplot(b[k]); inv=np.median(im)>(lo+hi)/2

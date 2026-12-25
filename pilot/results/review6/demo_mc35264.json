@@ -1,0 +1,98 @@
+{
+ "mean_minus_log_min": -10.229843258857727,
+ "sd_min": 6.0759620706423,
+ "plate": "mc35264",
+ "reported": true,
+ "peak": 49.07252217595267,
+ "lead": 49.860716779770804,
+ "best_broken": -0.7467125304455813,
+ "matches": [
+  [
+   "1653 Yakhontovia",
+   14.4,
+   1.5,
+   8.2
+  ],
+  [
+   "3816 Chugainov",
+   14.5,
+   1.4,
+   8.2
+  ],
+  [
+   "24 Themis",
+   11.0,
+   6.0,
+   7.4
+  ],
+  [
+   "90 Antiope",
+   13.6,
+   6.2,
+   7.3
+  ],
+  [
+   "800 Kressmannia",
+   14.7,
+   5.9,
+   6.9
+  ],
+  [
+   "2026 Cottrell",
+   15.5,
+   3.6,
+   6.2
+  ],
+  [
+   "1805 Dirikis",
+   15.3,
+   6.1,
+   6.0
+  ],
+  [
+   "1331 Solvejg",
+   15.7,
+   9.5,
+   3.4
+  ]
+ ],
+ "nmatch": 8,
+ "npred": 13,
+ "minus_log_min": 13.206332847476006,
+ "site": 0,
+ "years": 3.356205820123181,
+ "npul": 3,
+ "neb": 8,
+ "stages": {
+  "proper motion": {
+   "days": 788.7621527777777,
+   "logged_inside": true,
+   "gap_min": 1.1493419855833054,
+   "best_minus_log_min": 32581.147400066257
+  },
+  "night": {
+   "days": 158.0659722222222,
+   "logged_inside": true,
+   "gap_min": 1.1493419855833054,
+   "best_minus_log_min": 32781.14738814533
+  },
+  "pulsating": {
+   "days": 25.793402777777775,
+   "logged_inside": true,
+   "gap_min": 1.1493419855833054,
+   "best_minus_log_min": 7223.648911491036
+  },
+  "variables": {
+   "days": 5.184027777777778,
+   "logged_inside": true,
+   "gap_min": 1.1493419855833054,
+   "best_minus_log_min": 18901.148215457797
+  },
+  "asteroids": {
+   "days": 0.013888888888888888,
+   "logged_inside": false,
+   "gap_min": 6.350657567381859,
+   "best_minus_log_min": 13.649341240525246
+  }
+ }
+}

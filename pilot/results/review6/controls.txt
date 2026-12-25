@@ -1,0 +1,6 @@
+plates 149 ; real asteroids detected at the logged time 202 on 97 plates; meet their own displaced detection: {'5': 0, '-5': 3, '10': 0, '-10': 1, '15': 0, '-15': 0} = 4 of 1212 (0.3%), on 3 plates
+peaks, real detections removed minus kept: median of a plate, over plates median +0.000 (5%-95% +0.00 to +0.00); highest of 15, median +0.00; plates changed at all 52
+cleaned displaced minus reflected: median -0.001, Wilcoxon p=0.97
+lead of 4 with a match: kept 76, removed 76 of 4470
+{('displaced', 'inconclusive'): 82, ('displaced', 'right'): 66, ('displaced', 'wrong'): 1, ('displaced, cleaned', 'inconclusive'): 82, ('displaced, cleaned', 'right'): 66, ('displaced, cleaned', 'wrong'): 1, ('reflected', 'inconclusive'): 81, ('reflected', 'right'): 67, ('reflected', 'wrong'): 1}
+differ: [('Test 5', 'rb15763', 'right', 'inconclusive', 'inconclusive')]

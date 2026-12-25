@@ -1,13 +1,13 @@
 """The random-plate tests. (a) what the chain reported; (b) error of every plate from star motions alone, and of the dates reported once asteroids and variables are added."""
 from common import *
-D=load('random_tests'); t3=lambda c:(c['right'],c['wrong'],c['none']); f,(a,b)=plt.subplots(1,2,figsize=(7.2,2.95),gridspec_kw=dict(width_ratios=[1,1.12]))
-B=[('Test 1: asteroids only',t3(D['locked']['first']),''),('Test 2: + pulsating stars',t3(D['locked']['second']),''),('Test 2 again: + eclipsing\nbinaries and brightness limit',t3(D['afterwards']['second']),'after\nthe fact'),('Test 3: the full method',t3(D['locked']['third']),'')]
+D=load('random_tests'); t3=lambda c:(c['right'],c['wrong'],c['none']); f,(a,b)=plt.subplots(1,2,figsize=(7.2,3.3),gridspec_kw=dict(width_ratios=[1,1.12]))
+B=[('Test 1: asteroids only',t3(D['locked']['first']),''),('Test 2: + pulsating stars',t3(D['locked']['second']),''),('Test 2 again: + eclipsing\nbinaries and brightness limit',t3(D['afterwards']['second']),'after\nthe fact'),('Test 3: the full method',t3(D['locked']['third']),''),('Test 4: the full method, no\nasteroids required',t3(D['locked']['fourth']),'')]
 for i,(t,c,note) in enumerate(B):
     x=0
     for n,k,ink in zip(c,(BLUE,ORANGE,NONE),('white','white','#444444')):
         if n: a.barh(-i,n-.12,left=x+.06,height=.56,color=k,lw=0,alpha=.55 if note and k==BLUE else 1); a.text(x+n/2,-i,str(n),ha='center',va='center',fontsize=7.6,color=ink,fontweight='bold') if n>1 else a.text(x+n/2,-i+.36,str(n),ha='center',va='bottom',fontsize=7); x+=n
     a.text(30.4,-i,note,fontsize=6.4,va='center',color='#444444')
-a.set_yticks([-i for i in range(len(B))],[r[0] for r in B],fontsize=7.2); a.tick_params(axis='y',length=0,labelcolor=INK); a.set_xlim(0,30); a.set_xticks([0,10,20,30]); a.set_ylim(-3.5,.95); a.spines['left'].set_visible(False); a.set_xlabel('Plates (30 drawn at random in each test)'); a.set_title('(a) What the chain reported',x=-.62,pad=19)
+a.set_yticks([-i for i in range(len(B))],[r[0] for r in B],fontsize=7.2); a.tick_params(axis='y',length=0,labelcolor=INK); a.set_xlim(0,30); a.set_xticks([0,10,20,30]); a.set_ylim(-4.5,.95); a.spines['left'].set_visible(False); a.set_xlabel('Plates (30 drawn at random in each test)'); a.set_title('(a) What the chain reported',x=-.62,pad=19)
 a.legend(handles=[plt.Rectangle((0,0),1,1,color=k,label=l) for k,l in((BLUE,'Right night'),(ORANGE,'Wrong'),(NONE,'Inconclusive'))],loc='lower left',bbox_to_anchor=(-.02,.985),ncol=3,fontsize=6.8,handlelength=.9,handletextpad=.4,columnspacing=1.)
 DAY=1440.; YR=365.25*DAY; rg=np.random.default_rng(4); star=np.array([s[2] for s in D['stars']])*YR; H=6.51*60
 def dates(T): return [(p['plate'],p['outcome'],abs(p['minus_log'])*DAY) for p in D['plates'] if p['test'] in T and p['outcome']!='none']

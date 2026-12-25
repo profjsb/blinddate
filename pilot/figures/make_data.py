@@ -68,7 +68,8 @@ def count(R,k):
     c=dict(right=0,wrong=0,none=0)
     for p in H(R): c[verdict(R,k,p)[0] if os.path.exists(f'{S}/{R}/show/{k}_{p}.json') else 'none']+=1
     return c
-out('random_tests',dict(plates=O,stars=stars,locked=dict(first=dict(right=4,wrong=1,none=25),second=count('tb','tb'),third=count('nw','lt')),afterwards=dict(first=count('rnd','lt'),second=count('tb','lt')),expected={R:{q['plate']:q.get('nfaint' if R=='rnd' else 'nexp') for q in J(f'{R}/fresh/sample.json')} for R in('rnd','tb','nw')}))
+out('random_tests',dict(plates=O,stars=stars,locked=dict(first=dict(right=4,wrong=1,none=25),second=count('tb','tb'),third=count('nw','lt'),fourth=dict(right=9,wrong=0,none=21)),      # fourth: pilot/review/nascore.py
+    afterwards=dict(first=count('rnd','lt'),second=count('tb','lt')),expected={R:{q['plate']:q.get('nfaint' if R=='rnd' else 'nexp') for q in J(f'{R}/fresh/sample.json')} for R in('rnd','tb','nw')}))
 d=J('dens/density.json'); out('density',dict(M=d['M'],ast=d['ast'],var={k:v for k,v in d['var'].items()})); out('series',{k:dict(n=v['n'],area=v['area'],scale=v['scale'],lim=v['lim']) for k,v in J('dens/series.json').items()})
 
 # 8 the clock error: one plate star by star, every plate, all together

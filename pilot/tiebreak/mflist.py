@@ -1,12 +1,12 @@
 """List of 1926 MF plates logged with the wrong longitude: logged and corrected mid-exposure, and the evidence for each. usage: mflist.py records.json shift.json outdir
-Evidence: S DASCH lists Bloemfontein, and the logged start is a whole minute of sidereal time there; s only the listed site; C no gap over 9 d separates the plate from individually confirmed ones;
+Evidence: S DASCH lists Bloemfontein, and the logged start is a whole minute of sidereal time there; s only the listed site; J a Julian date written on the paper jacket gives the corrected time; C no gap over 9 d separates the plate from individually confirmed ones;
 E, e as V, v but eclipsing binaries; V three or more RR Lyrae or delta Scuti stars prefer the shift by more than 2 in lnL; v the same from one or two stars; A asteroids give the corrected time.
-Notes from the paper jackets: x the glass was exposed again the next evening (DASCH's position is that of the second exposure); d DASCH's date (Sep 14) disagrees with the jacket (Sep 16), so no corrected time is given."""
+Notes from the paper jackets: x the glass was exposed again the next evening (DASCH's position is that of the second exposure); d DASCH lists a second exposure (Sep 14) that is not on the jacket, so no corrected time is given; c after the gap of November 1926, when the telescope may have been at Chuquicamata, which would make the time 10.4 min earlier."""
 import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,sys,csv,collections,numpy as np
 from astropy.time import Time
 from astropy.coordinates import get_sun
-R,SH,O=map(bdpaths.root,sys.argv[1:4]); D=json.load(open(R)); V=json.load(open(SH))['mf suspect']['all']; AST={'mf10523'}; EB=json.load(open(bdpaths.DATA+'/eb/shift.json'))['mf suspect']['plates']; NOTE=dict(mf10734='x',mf10735='x',mf10737='x',mf10848='d')
+R,SH,O=map(bdpaths.root,sys.argv[1:4]); D=json.load(open(R)); V=json.load(open(SH))['mf suspect']['all']; AST={'mf10523'}; JAC={'mf10536','mf10587','mf10609','mf10775','mf10776','mf10778','mf10815'}; EB=json.load(open(bdpaths.DATA+'/eb/shift.json'))['mf suspect']['plates']; NOTE=dict(mf10734='x',mf10735='x',mf10737='x',mf10848='d',**{'mf%d'%n:'c' for n in range(10993,11003)})
 LA,BL=(-71.55,-16.375),(26.4042,-29.0383); DG=(BL[0]-LA[0])/15; K=sorted(D,key=lambda p:int(p[2:]))
 def st(jd): return (280.46061837+360.98564736629*(np.asarray(jd)-2451545.))%360
 def alt(jd,ra,de,s): h=np.radians((st(jd)+s[0]-ra)%360); a,b=np.radians(s[1]),np.radians(de); return np.degrees(np.arcsin(np.sin(a)*np.sin(b)+np.cos(a)*np.cos(b)*np.cos(h)))
@@ -19,6 +19,7 @@ for p in K:
     for e in (d['catalog'] or []): E[e.get('exposure_num')]=[e.get('datetime'),e.get('exposure_length'),e.get('ctr_ra'),e.get('ctr_dec'),False]
     for e in (d['exposures'] or []):
         n=e.get('exposure_num')
+        n=next((k for k,c in E.items() if c[0]==e.get('datetime')),n)      # on plates with several exposures the solved list repeats one number: go by the time
         if e.get('solution_num') in(0,None) and e.get('datetime'): E[n]=[e['datetime'],e.get('exposure'),e.get('ctr_ra'),e.get('ctr_dec'),True]
     if not E: rows.append([p,None,d['location'].get('name'),None,None,None,None,False]); continue
     for n,(t,x,ra,de,s) in sorted(E.items(),key=lambda o:o[0] or 0): rows.append([p,n,d['location'].get('name'),t,x,ra,de,s])
@@ -47,16 +48,17 @@ for r,j in run:
     b=EB.get(p)
     if b and b[0]>2: e+='E' if b[1]>=3 else 'e'
     if p in AST: e+='A'
+    if p in JAC: e+='J'
     o=bool(ok(c,ra,de,LA)) if ra is not None else None; chk[o]+=1; chk['logged possible at Arequipa',bool(ok(j,ra,de,LA)) if ra is not None else None]+=1
-    if p=='mf10848': c=None
+    if p=='mf10848' and n==1: c=None
     if o is False: bad.append((p,n,NOTE.get(p)))
-    out.append(dict(plate=p,exposure=n,n_exp=0,logged_mid_ut=t.rstrip('Z')[:19],corrected_mid_ut=Time(c,format='jd').isot[:19] if c else '',exptime_min=x_,ra=ra,dec=de,solved=sol,evidence=e,note=NOTE.get(p,''),n_variables=v[1] if v else 0,dlnL_shift=round(v[0],1) if v else '',n_eclipsing=b[1] if b else 0,dlnL_shift_eclipsing=round(b[0],1) if b else '',night_and_up_at_arequipa_corrected=o))
+    out.append(dict(plate=p,exposure=n,n_exp=0,logged_mid_ut=t.rstrip('Z')[:19],corrected_mid_ut=Time(c,format='jd').isot[:19] if c else '',exptime_min=x_,ra=ra,dec=de,solved=sol,evidence=e,note='' if p=='mf10848' and n==0 else NOTE.get(p,''),n_variables=v[1] if v else 0,dlnL_shift=round(v[0],1) if v else '',n_eclipsing=b[1] if b else 0,dlnL_shift_eclipsing=round(b[0],1) if b else '',night_and_up_at_arequipa_corrected=o))
 cnt=collections.Counter(o['plate'] for o in out)
 for o in out: o['n_exp']=cnt[o['plate']]
 w=csv.DictWriter(open(O+'/mf1926_corrected_times.csv','w'),fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
 print('\nplates',len(cnt),'exposures',len(out),'with several',sum(c>1 for c in cnt.values()),'unsolved exposures',sum(not o['solved'] for o in out)); print('evidence by exposure',collections.Counter(o['evidence'] for o in out)); pe={o['plate']:o['evidence'] for o in out}; print('by plate',collections.Counter(pe.values()))
 print('possible at Arequipa at the corrected time',dict(chk)); print('not possible:',bad[:20])
-ind=lambda q:any(c in q for c in 'VEA'); wk=lambda q:not ind(q) and any(c in q for c in 've'); print('individually confirmed',sum(ind(q) for q in pe.values()),'V and E both',sum('V' in q and 'E' in q for q in pe.values()),'E',sum('E' in q for q in pe.values()),'V',sum('V' in q for q in pe.values()),'weak only',sum(wk(q) for q in pe.values()),'series or site only',sum(not ind(q) and not wk(q) for q in pe.values()),'of which no C',[p for p,q in pe.items() if not ind(q) and not wk(q) and 'C' not in q],'| confirmed among last ten',[(p,q) for p,q in pe.items() if int(p[2:])>10992]); print('eclipsing undecided or against',[(p,q) for p,q in EB.items() if q[0]<=2]); cd=[o['logged_mid_ut'] for o in out if ind(o['evidence'])]; print('first and last confirmed',min(cd),max(cd)); cj=np.sort(Time(cd).jd); print('longest gap between confirmed plates %.1f d'%np.diff(cj).max())
+ind=lambda q:any(c in q for c in 'VEAJ'); wk=lambda q:not ind(q) and any(c in q for c in 've'); print('individually confirmed',sum(ind(q) for q in pe.values()),'V and E both',sum('V' in q and 'E' in q for q in pe.values()),'E',sum('E' in q for q in pe.values()),'V',sum('V' in q for q in pe.values()),'weak only',sum(wk(q) for q in pe.values()),'series or site only',sum(not ind(q) and not wk(q) for q in pe.values()),'of which no C',[p for p,q in pe.items() if not ind(q) and not wk(q) and 'C' not in q],'| confirmed among last ten',[(p,q) for p,q in pe.items() if int(p[2:])>10992]); print('eclipsing undecided or against',[(p,q) for p,q in EB.items() if q[0]<=2]); cd=[o['logged_mid_ut'] for o in out if ind(o['evidence'])]; print('first and last confirmed',min(cd),max(cd)); cj=np.sort(Time(cd).jd); print('longest gap between confirmed plates %.1f d'%np.diff(cj).max())
 print('tested but undecided',[(p,q[:2]) for p,q in V.items() if q[0]<=2]); print(out[0],out[-1])
 
 from datetime import datetime,timedelta
@@ -64,7 +66,7 @@ def hm(t):
     if not t: return '---'
     q=datetime.fromisoformat(t)+timedelta(seconds=30); return q.strftime('%m-%d %H:%M')
 cell=[]
-for o in out: cell.append('%s%s%s & %s & %s & %s'%(o['plate'][2:],'/%d'%(int(o['exposure'])+1) if o['n_exp']>1 else '',{'x':'$^a$','d':'$^b$','':''}[o['note']],hm(o['logged_mid_ut']),hm(o['corrected_mid_ut']),' '.join(o['evidence'])))
+for o in out: cell.append('%s%s%s & %s & %s & %s'%(o['plate'][2:],'/%d'%(int(o['exposure'])+1) if o['n_exp']>1 else '',{'x':'$^a$','d':'$^b$','c':'$^c$','':''}[o['note']],hm(o['logged_mid_ut']),hm(o['corrected_mid_ut']),' '.join(o['evidence'])))
 NR,B=73,3; F=66*B; pg=[cell[:F]]+[cell[i:i+NR*B] for i in range(F,len(cell),NR*B)]; L=[]
 for k,c in enumerate(pg):
     n=min(NR,-(-len(c)//B)); L.append('\\begin{table*}[p]\\centering\\scriptsize\\renewcommand{\\arraystretch}{0.93}\\setlength{\\tabcolsep}{2.6pt}'); L.append('\\caption{MF plates with corrected times (1926)\\label{tab:mf}}' if k==0 else '{\\normalsize\\textbf{Table \\ref{tab:mf}} \\emph{(continued)}}\\\\[4pt]')

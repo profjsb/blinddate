@@ -1,9 +1,9 @@
-"""Two checks of the star-motion fit asked for by the referee, on every plate dated with it (46 Barron, 48 + 32 held-out, 90 random).
+"""Two checks of the star-motion fit asked for by the referee, on every plate dated with it (46 Barron, 48 + 32 held-out, 150 random).
 1. Information: the share of the stars' motion that the coordinate solution and the magnitude and colour terms cannot absorb (weighted sum of squares of the
    motions after projecting out all other columns, over the same after removing only the weighted mean), and the date error.
 2. Starting map: the fit starts from DASCH's approximate positions, whose reduction may have used the logged date. Refit with that map shifted as if the
    archive had taken a date 50 yr later or earlier, and with only a straight-line map from it.
-usage: epochcheck.py OUT.json [workers]"""
+usage: epochcheck.py OUT.json [workers] [-new]   (-new: only the plates of Tests 4 and 5)"""
 import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import json,csv,numpy as np
 from concurrent.futures import ProcessPoolExecutor
@@ -22,7 +22,8 @@ def go(a):
 if __name__=='__main__':
     yr={r['series']+r['platenum'].zfill(5):r['expdate'].rstrip('Z') for r in csv.DictReader(json.load(open(S+'/web/exps_m44.json'))) if r['expdate']}
     J=[('barron',r['plate'],S,yr[r['plate']]) for r in csv.DictReader(open(S+'/bar/barron_comparison.csv'))]
-    for g,d in(('held-out 48','mf'),('held-out 32','w2'),('test 1','rnd'),('test 2','tb'),('test 3','nw')): J+=[(g,q['plate'],f"{S}/{d}/fresh/{q['field']}",q['date']) for q in json.load(open(f'{S}/{d}/fresh/sample.json'))]
+    for g,d in(('held-out 48','mf'),('held-out 32','w2'),('test 1','rnd'),('test 2','tb'),('test 3','nw'),('test 4','na'),('test 5','mo')): J+=[(g,q['plate'],f"{S}/{d}/fresh/{q['field']}",q['date']) for q in json.load(open(f'{S}/{d}/fresh/sample.json'))]
+    if '-new' in sys.argv: J=[j for j in J if j[0] in('test 4','test 5')]; sys.argv.remove('-new')
     with ProcessPoolExecutor(int(sys.argv[2]) if len(sys.argv)>2 else 8) as ex: R=list(ex.map(go,J))
     json.dump({p:o for p,o in R},open(sys.argv[1],'w')); ok=[o for _,o in R if o['dated']]; k=np.array([o['kept'] for o in ok]); s=np.array([o['sig'] for o in ok]); print('plates',len(R),'dated',len(ok),'| share of motion kept: min %.2f, 5%% %.2f, median %.2f'%(k.min(),np.quantile(k,.05),np.median(k)),'| date error: median %.2f, max %.2f yr'%(np.median(s),s.max()))
     for g in dict.fromkeys(o['group'] for o in ok): q=[o for o in ok if o['group']==g]; print('  %-12s n %2d kept min %.2f median %.2f, sigma max %.1f, |err|/sigma>3: %d'%(g,len(q),min(o['kept'] for o in q),np.median([o['kept'] for o in q]),max(o['sig'] for o in q),sum(abs(o['err'])>3*o['sig'] for o in q)))

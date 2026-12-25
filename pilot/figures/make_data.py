@@ -1,5 +1,5 @@
 """Collect what the paper's figures need from the raw results into data/*.json, so that the drawing scripts need nothing else.
-Reads the data folder (BLINDDATE_DATA) and its subfolder figwork/, which holds the clock readings (clock/), the three-plate stages (stage/), the per-plate shifts (shift/) and the shuffled control of the last 32 plates (null/)"""
+Reads the data folder (BLINDDATE_DATA) and its subfolder figwork/, which holds the clock readings (clock/), the per-plate shifts (shift/) and the shuffled control of the last 32 plates (null/), and rv2/stage/, the three plates step by step with strictly blind light curves (../review/r2demo.py)"""
 import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import bdpaths
 import csv,glob,json,os,re,shutil,sys,numpy as np
 from astropy.time import Time
@@ -11,7 +11,7 @@ r2=lambda x,k=3:[round(float(v),k) for v in x]
 # 1 three plates: posteriors by day after each clock, asteroid score by minute, cutout list
 L=J('show/cut/list.json'); T={}
 for p in('i30090','rh05820','mc35264'):
-    d=json.load(open(f'{W}/stage/stage_{p}.json')); s=json.load(open(f'{W}/stage/score_{p}.json'))
+    d=json.load(open(f'{S}/rv2/stage/stage_{p}.json')); s=json.load(open(f'{S}/rv2/stage/score_{p}.json'))
     T[p]=dict(day0=d['day0'],logged=d['logged'],daily=[[float('%.4g'%v) for v in q] for q in d['daily']],stages=d['stages'],final=d['final_minus_logged_min'],final_sd=d['final_sd_min'],minutes=r2(s['minutes'],1),score=r2(s['score']),npul=s['npul'],neb=s['neb'],pul=s['pul'],eb=s['eb'],cut=[q for q in L if q[0]==p][:3],matches=d['matches'])
     for q in T[p]['cut']: shutil.copy(f'{S}/show/cut/{p}_{q[1]}.fits',D+'/cutouts/')
 out('three_plates',T)
@@ -52,7 +52,7 @@ import lteb,ltpuls as vc; PL=J('show/plates.json'); PM=J('show/pm.json')
 def light(p,n,kind):
     V={v['name']:v for v in J('show/vars.json' if kind=='pulsating' else 'show/ebvars.json')}[n]; pm=PM[p]; s=1.7*max(pm['formal'],pm['jack'])*365.25; mu=2451545+(pm['t']-2000)*365.25; lo,hi=mu-3*s,mu+3*s; tc=.5*(lo+hi)
     r=lteb.curve(n) if kind=='eclipsing' else [x for x in csv.DictReader(J(f"show/lc/{n.replace(' ','_')}.json")) if x['date_jd']]; se=re.match('[a-z]+',p)[0]; no=int(p[len(se):]); tl=Time(PL[p][2].rstrip('Z')).jd; own=[x for x in r if x['series']==se and int(x['plate_number'])==no][0]
-    r=[x for x in r if x['series'] not in vc.NONBLUE and not(x['series']==se and int(x['plate_number'])==no) and abs(float(x['date_jd'])-tl)>.5]; t,m,e,dt,lim=(vc.arr(r,c) for c in('date_jd','magcal_magdep','magcal_local_rms','time_accuracy_days','limiting_mag_local'))
+    r=[x for x in r if x['series'] not in vc.NONBLUE and not(x['series']==se and int(x['plate_number'])==no)]; t,m,e,dt,lim=(vc.arr(r,c) for c in('date_jd','magcal_magdep','magcal_local_rms','time_accuracy_days','limiting_mag_local'))
     g=np.isfinite(m)&(np.nan_to_num(e,nan=.5)<.4)&(np.nan_to_num(dt,nan=1)<=.02)&(t>lo-5000)&(t<hi+5000)&(m>V['max']-1.5)&(m<V['max']+V['amp']+1.5); g=vc.shallow(m,lim,g); t,m=t[g],m[g]
     if kind=='eclipsing': fr,Gm,sd,_=lteb.template(V,t,m,tc)
     else:

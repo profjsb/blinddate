@@ -20,4 +20,6 @@ The number in a file name is the left-hand page.
 
 `pilot/review/logbook.py` fetches the 56 pages into the data folder (`BLINDDATE_DATA/mfl/logbook`) and compares them with `SHA256SUMS`.
 
+`audit.csv` holds a second set of readings, with the night and the exposure length as well: 40 plates drawn at random from all 899, the ten of December 1926, and three plates that a reviewer asked about (`paper/PROTOCOL-review2.md`, part 7; compared by `pilot/review/r2log.py`).
+
 This folder holds only the checksums and our own readings.

@@ -8,7 +8,7 @@ for i,(t,c,note) in enumerate(B):
         if n: a.barh(-i,n-.12,left=x+.06,height=.56,color=k,lw=0,alpha=.55 if note and k==BLUE else 1); a.text(x+n/2,-i,str(n),ha='center',va='center',fontsize=7.6,color=ink,fontweight='bold') if n>1 else a.text(x+n/2,-i+.36,str(n),ha='center',va='bottom',fontsize=7); x+=n
     a.text(30.4,-i,note,fontsize=6.4,va='center',color='#444444')
 a.set_yticks([-i for i in range(len(B))],[r[0] for r in B],fontsize=7.2); a.tick_params(axis='y',length=0,labelcolor=INK); a.set_xlim(0,30); a.set_xticks([0,10,20,30]); a.set_ylim(-3.5,.95); a.spines['left'].set_visible(False); a.set_xlabel('Plates (30 drawn at random in each test)'); a.set_title('(a) What the chain reported',x=-.62,pad=19)
-a.legend(handles=[plt.Rectangle((0,0),1,1,color=k,label=l) for k,l in((BLUE,'Right night'),(ORANGE,'Wrong'),(NONE,'No answer'))],loc='lower left',bbox_to_anchor=(-.02,.985),ncol=3,fontsize=6.8,handlelength=.9,handletextpad=.4,columnspacing=1.)
+a.legend(handles=[plt.Rectangle((0,0),1,1,color=k,label=l) for k,l in((BLUE,'Right night'),(ORANGE,'Wrong'),(NONE,'Inconclusive'))],loc='lower left',bbox_to_anchor=(-.02,.985),ncol=3,fontsize=6.8,handlelength=.9,handletextpad=.4,columnspacing=1.)
 DAY=1440.; YR=365.25*DAY; rg=np.random.default_rng(4); star=np.array([s[2] for s in D['stars']])*YR; H=6.51*60
 def dates(T): return [(p['plate'],p['outcome'],abs(p['minus_log'])*DAY) for p in D['plates'] if p['test'] in T and p['outcome']!='none']
 b.plot(star,2+rg.uniform(-.2,.2,len(star)),'o',ms=3.8,color=BLUE,mec='white',mew=.4); early,last=dates((1,2)),dates((3,)); med=[]

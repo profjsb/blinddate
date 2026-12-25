@@ -1,0 +1,16 @@
+3. NIGHT LIMITS
+exposures of plate scale and depth as in the tests: 16952 ; series with an unsettled hemisphere: {np.str_('c'): (1, (1, 0)), np.str_('ma'): (177, (268, 6)), np.str_('ro'): (7, (14, 0))}
+   Sun below -12, field above 20 deg: outside at all three sites 59 of 16952, 0.35% (0.27-0.45) ; outside at their own 92 of 16767, 0.55% (0.44-0.67)
+   Sun below -6, field above 10 deg: outside at all three sites 31 of 16952, 0.18% (0.12-0.26) ; outside at their own 53 of 16767, 0.32% (0.24-0.41)
+   Sun below -0, field above 0 deg: outside at all three sites 27 of 16952, 0.16% (0.10-0.23) ; outside at their own 43 of 16767, 0.26% (0.19-0.35)
+   own site, by series: {np.str_('b'): '0.3% of 3899', np.str_('rb'): '0.0% of 3328', np.str_('mf'): '0.7% of 2755', np.str_('rh'): '0.3% of 1814', np.str_('i'): '1.2% of 1398', np.str_('mc'): '1.8% of 766', np.str_('rl'): '0.2% of 592', np.str_('bm'): '0.0% of 577', np.str_('ir'): '1.2% of 575', np.str_('a'): '0.8% of 482', np.str_('md'): '1.5% of 274', np.str_('j'): '3.9% of 127'}
+5. SKY SURVEY
+POSS-I plates: (asteroids say +days, printed log says +days): {(0, 0): 8, (1, 1): 33}
+disagree []
+   plates used in tuning 249 , also in the test 221
+   all, header dates                            3000 cutouts, 1279 plates: median |error| 0.227 yr, within 1 yr 96.8%, within 1 sigma 70.3%, 2 sigma 95.7%, 3 sigma 99.3%
+   plates not used in tuning, header dates      2446 cutouts, 1058 plates: median |error| 0.229 yr, within 1 yr 96.6%, within 1 sigma 69.7%, 2 sigma 95.6%, 3 sigma 99.3%
+   plates also used in tuning, header dates      554 cutouts,  221 plates: median |error| 0.224 yr, within 1 yr 97.7%, within 1 sigma 72.6%, 2 sigma 96.2%, 3 sigma 99.3%
+   all, corrected dates                         3000 cutouts, 1279 plates: median |error| 0.226 yr, within 1 yr 97.3%, within 1 sigma 70.8%, 2 sigma 96.2%, 3 sigma 99.8%
+   plates not used in tuning, corrected dates   2446 cutouts, 1058 plates: median |error| 0.226 yr, within 1 yr 97.1%, within 1 sigma 70.2%, 2 sigma 96.1%, 3 sigma 99.8%
+   plates also used in tuning, corrected dates   554 cutouts,  221 plates: median |error| 0.222 yr, within 1 yr 98.4%, within 1 sigma 73.1%, 2 sigma 96.8%, 3 sigma 100.0%

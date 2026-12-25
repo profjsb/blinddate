@@ -1,0 +1,13 @@
+Test 1: right/wrong/inconclusive  before 13/1/16  now 15/0/15
+Test 2: right/wrong/inconclusive  before 15/0/15  now 15/0/15
+   only one run has bm01114 False True
+Test 3: right/wrong/inconclusive  before 18/0/12  now 18/0/12
+Test 4: right/wrong/inconclusive  before 9/0/21  now 9/0/21
+Test 5: right/wrong/inconclusive  before 12/0/18  now 12/0/18
+all tests, before {'inconclusive': 82, 'right': 67, 'wrong': 1} now {'inconclusive': 81, 'right': 69}
+outcomes changed 3
+    Test 1 rh10257 inconclusive right (3.89, 1, -0.002) (4.01, 1, -0.003)
+    Test 1 rh09547 wrong inconclusive (5.52, 1, 1148.844) (3.33, 1, 1148.844)
+    Test 1 rb13981 inconclusive right (13.97, 0, 0.001) (13.65, 1, -0.013)
+plates compared 149 ; best night differs on 5 ; lead changes: median |change| 0.00, 95% 0.85, largest (4.763867858447576, 'rh08069')
+best time of the plates right in both: median |change| 0.00 min, largest (-2.9996994137763977, 'rh08069')

@@ -1,0 +1,12 @@
+i30090 unchanged peak 13.9 lead 11.4, 3 of 4 asteroids, best minus log +11 min, mean +10.4 +- 5.7
+i30090 exact     peak 13.9 lead 11.3, 3 of 4 asteroids, best minus log +10 min, mean +10.2 +- 5.7
+i30090 near12    peak 13.9 lead 11.4, 3 of 4 asteroids, best minus log +11 min, mean +10.4 +- 5.7
+i30090 all       peak 14.0 lead 11.8, 3 of 4 asteroids, best minus log +10 min, mean +10.2 +- 5.7
+mc35264 unchanged peak 49.1 lead 49.8, 8 of 13 asteroids, best minus log +13 min, mean -10.2 +- 5.8
+mc35264 exact     peak 49.1 lead 49.9, 8 of 13 asteroids, best minus log +13 min, mean -10.2 +- 5.7
+mc35264 near12    peak 49.1 lead 49.8, 8 of 13 asteroids, best minus log +13 min, mean -10.2 +- 5.8
+mc35264 all       peak 51.0 lead 49.2, 8 of 13 asteroids, best minus log -11 min, mean -10.2 +- 5.7
+rh05820 unchanged peak 12.6 lead 42.8, 4 of 6 asteroids, best minus log +3 min, mean -4.3 +- 15.9
+rh05820 exact     peak 12.6 lead 42.8, 4 of 6 asteroids, best minus log +3 min, mean -4.5 +- 16.0
+rh05820 near12    peak 14.4 lead 44.6, 4 of 6 asteroids, best minus log +3 min, mean -4.3 +- 15.9
+rh05820 all       peak 14.2 lead 38.2, 4 of 6 asteroids, best minus log +8 min, mean -4.5 +- 15.9

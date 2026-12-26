@@ -1,0 +1,3 @@
+Test 3 by field [2, 1, 3, 0, 1, 2, 3, 2, 2, 2] 18 ; Test 5 [0, 0, 2, 1, 1, 2, 2, 2, 2, 0] 12
+pooled 30 of 60: 95% interval by whole fields 37-62% ; Test 5 alone 20-57% ; Tests 3 against 5, fields exchanged: p=0.23
+intraclass correlation over the 20 fields 0.08

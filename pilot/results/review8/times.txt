@@ -1,0 +1,4 @@
+right dates 67 ; 95% set in more than one piece on 0; length median 22 min, over 60 min on 1: [(83, 82.99999511241913, 'rh08069')]
+demonstration i30090 95% set 21 min within 21
+demonstration rh05820 95% set 31 min within 31
+demonstration mc35264 95% set 18 min within 33

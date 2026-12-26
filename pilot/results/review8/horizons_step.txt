@@ -1,0 +1,26 @@
+closest  1981 Midas                 rh08659   0.03 au  exact 39.63  interpolated 44.24 arcsec from Horizons
+closest  159857                     rh14401   0.07 au  exact 23.20  interpolated 16.35 arcsec from Horizons
+closest  2201 Oljato                rb14238   0.10 au  exact 7.52  interpolated 10.50 arcsec from Horizons
+closest  90075                      rb06332   0.12 au  exact 5.79  interpolated 7.56 arcsec from Horizons
+closest  89830                      mf40736   0.14 au  exact 4.80  interpolated 3.16 arcsec from Horizons
+closest  1627 Ivar                  rb03370   0.17 au  exact 1.30  interpolated 4.19 arcsec from Horizons
+closest  4179 Toutatis              ma05884   0.19 au  exact 3.92  interpolated 1.94 arcsec from Horizons
+closest  1620 Geographos            mf36147   0.19 au  exact 2.67  interpolated 2.18 arcsec from Horizons
+closest  242450                     rl00647   0.20 au  exact 3.50  interpolated 2.25 arcsec from Horizons
+closest  11405                      rb08174   0.21 au  exact 1.59  interpolated 2.17 arcsec from Horizons
+closest  3752 Camillo               rl01427   0.21 au  exact 4.98  interpolated 7.46 arcsec from Horizons
+closest  4183 Cuno                  rb06248   0.22 au  exact 3.63  interpolated 4.53 arcsec from Horizons
+next     3691 Bede                  ir04393   0.53 au  exact 0.68  interpolated 1.22 arcsec from Horizons
+next     7505 Furusho               rh04768   0.79 au  exact 0.15  interpolated 0.20 arcsec from Horizons
+next     1656 Suomi                 b65424    0.79 au  exact 0.50  interpolated 0.69 arcsec from Horizons
+next     1866 Sisyphus              bm01725   0.35 au  exact 3.05  interpolated 3.67 arcsec from Horizons
+next     30825                      ma11649   0.45 au  exact 4.00  interpolated 4.21 arcsec from Horizons
+next     3122 Florence              b62286    0.30 au  exact 2.59  interpolated 2.59 arcsec from Horizons
+next     8567                       mf10523   0.32 au  exact 1.52  interpolated 2.12 arcsec from Horizons
+next     6455                       rb12700   0.36 au  exact 2.35  interpolated 2.99 arcsec from Horizons
+next     5587                       rb06852   0.57 au  exact 0.64  interpolated 0.77 arcsec from Horizons
+next     1622 Chacornac             b66391    0.88 au  exact 0.31  interpolated 0.50 arcsec from Horizons
+next     1747 Wright                rb15632   0.51 au  exact 0.71  interpolated 1.31 arcsec from Horizons
+next     937 Bethgea                rb14041   0.81 au  exact 0.12  interpolated 0.16 arcsec from Horizons
+closest 12 cases: exact median 4.36, largest 39.63; interpolated median 4.36, largest 44.24
+next 12 cases: exact median 0.69, largest 4.00; interpolated median 1.26, largest 4.21

@@ -1,0 +1,1 @@
+templates [2665, 2582] ; in both 2546 ; scatter median 0.154 -> 0.155 mag; ratio median 1.000, 5%-95% 0.902-1.101; measurements kept 92.4% in total, below 80% on 338 templates

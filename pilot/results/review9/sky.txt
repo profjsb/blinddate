@@ -1,0 +1,2 @@
+exposures 16767 ; fail at their own site 92 (0.55%) ; of these pass at another site 40 (0.24%), at none 52
+shift of an asteroid at 1.5 au from the nearest allowed wrong site: median 5.4 arcsec, 3.1 to 8.5; above 4 arcsec on 38

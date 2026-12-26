@@ -1,0 +1,2 @@
+plates 899 exposures 979 ; plates with more than one exposure 20 holding 100
+sampled plates 40 ; exposures read 40 (all the first); sampled plates with more than one: [('mf10891', 2)]

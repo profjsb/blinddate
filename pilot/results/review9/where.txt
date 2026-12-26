@@ -1,0 +1,10 @@
+fields 4000 ; asteroids brighter than 18: two-body place off by 113.1 arcmin in the median (90% 497); on the 20 earliest dates 229.8
+two-body   2 asteroids: 4000 fields; ground error median 46.8 km, 90% 150 km, below 10 km 0.2%; short and long axis 8 and 46 km
+two-body   3 asteroids: 4000 fields; ground error median 28.4 km, 90% 64 km, below 10 km 0.9%; short and long axis 7 and 28 km
+two-body   5 asteroids: 4000 fields; ground error median 18.8 km, 90% 34 km, below 10 km 4.4%; short and long axis 5 and 18 km
+integrated 2 asteroids: 4000 fields; ground error median 47.0 km, 90% 146 km, below 10 km 0.3%; short and long axis 8 and 46 km
+integrated 3 asteroids: 4000 fields; ground error median 28.6 km, 90% 64 km, below 10 km 1.2%; short and long axis 7 and 28 km
+integrated 5 asteroids: 4000 fields; ground error median 18.7 km, 90% 34 km, below 10 km 4.9%; short and long axis 5 and 18 km
+2 asteroids: ratio of the medians, integrated over two-body 1.004 (95% 0.965-1.042)
+3 asteroids: ratio of the medians, integrated over two-body 1.006 (95% 0.979-1.030)
+5 asteroids: ratio of the medians, integrated over two-body 0.994 (95% 0.975-1.012)

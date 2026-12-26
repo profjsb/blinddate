@@ -34,10 +34,10 @@ if __name__=='__main__':
         s=np.array([x[:2] for x in R]); print('right dates',len(R),'; 95%% set in more than one piece on %d; length median %.0f min, over 60 min on %d: %s'%((s[:,1]>s[:,0]+1).sum(),np.median(s[:,0]),(s[:,0]>60).sum(),[x for x in R if x[0]>60]))
         for p in('i30090','rh05820','mc35264'): m=L(f'{D}/rv7/min/demo/{p}.json'); print('demonstration',p,'95%% set %d min within %.0f'%(m['set_min'],m['span_min']))
     if M=='table':
-        t=open(bdpaths.PAPER+'/blinddate.tex').read(); t=t[t.index('\\label{tab:mf}'):]; W=re.findall(r'(1[01]\d{3})(?:/(\d))?(?:\$\^([abc])\$)? & (\d\d)-(\d\d) (\d\d):(\d\d) & (?:(\d\d)-(\d\d) (\d\d):(\d\d)|([^&]*)) & ([^&\\]*)',t); d=[]; dec=[]
+        t=open(bdpaths.PAPER+'/blinddate.tex').read(); t=t[t.index('\\label{tab:mf}'):]; W=re.findall(r'(1[01]\d{3})(?:/(\d))?(?:\$\^\{\\(\w+)\}\$)? & (\d\d)-(\d\d) (\d\d):(\d\d) & (?:(\d\d)-(\d\d) (\d\d):(\d\d)|([^&]*)) & ([^&\\]*)',t); d=[]; dec=[]
         for w in W:
             if w[7]: a,b=(datetime.datetime(1926,*map(int,w[i:i+4])) for i in(3,7)); d.append(((b-a).total_seconds()/60,w[0]))
             if w[3]=='12': dec.append((w[0],w[2],w[12].strip()))
-        print(len(W),'rows,',len(d),'with a corrected time; difference in minutes:',dict(collections.Counter(x[0] for x in d)),'; rows named by the review:',[(p,x) for x,p in d if p in('10277','10370','10740')]); print('December plates',len(dec),'marked c on',sum(x[1]=='c' for x in dec),dec)
+        print(len(W),'rows,',len(d),'with a corrected time; difference in minutes:',dict(collections.Counter(x[0] for x in d)),'; rows named by the review:',[(p,x) for x,p in d if p in('10277','10370','10740')]); print('December plates',len(dec),'marked on',sum(x[1]=='ddagger' for x in dec),dec)
     if M=='audit':
         A=[x for x in csv.DictReader(open(bdpaths.RESULTS+'/mf/logbook/audit.csv')) if x['group']=='random']; C=list(csv.DictReader(open(bdpaths.RESULTS+'/mf/mf1926_corrected_times.csv'))); k=[c for c in C[0] if 'plate' in c.lower()][0]; n=collections.Counter(re.sub(r'\D','',x[k])[:5] for x in C); print('plates',len(n),'exposures',sum(n.values()),'; plates with more than one exposure',sum(v>1 for v in n.values()),'holding',sum(v for v in n.values() if v>1)); print('sampled plates',len(A),'; exposures read',[x['exposure'] for x in A].count('1'),'(all the first); sampled plates with more than one:',[(x['plate'],n[x['plate'][2:]]) for x in A if n[x['plate'][2:]]>1])

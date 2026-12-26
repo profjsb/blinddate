@@ -1,0 +1,2 @@
+979 rows, 978 with a corrected time; difference in minutes: {391.0: 738, 390.0: 240} ; rows named by the review: [('10277', 391.0), ('10370', 391.0), ('10740', 391.0)]
+December plates 10 marked on 10 [('10993', 'ddagger', 'S C'), ('10994', 'ddagger', 'S C E'), ('10995', 'ddagger', 'S C'), ('10996', 'ddagger', 'S C'), ('10997', 'ddagger', 'S C'), ('10998', 'ddagger', 'S C'), ('10999', 'ddagger', 'S C'), ('11000', 'ddagger', 'S C'), ('11001', 'ddagger', 'S C v E'), ('11002', 'ddagger', 'S C')]

@@ -1,0 +1,14 @@
+design samples: 24 fields away from M44
+held-out 80: 80 plates in 23 fields, 23 of these fields also in a design sample; nearest design field at 0.0 deg or more
+   all              80 plates in 23 fields, 80 dated; median error 1.00 yr (0.51-1.46, whole fields redrawn), 76 within 3 yr, largest 5.2
+   <=110, deep      16 plates in 16 fields, 16 dated; median error 0.22 yr (0.13-0.36, whole fields redrawn), 16 within 3 yr, largest 0.7
+   110-205, deep    48 plates in  6 fields, 48 dated; median error 1.28 yr (0.91-1.88, whole fields redrawn), 45 within 3 yr, largest 4.8
+   <=205, shallow   16 plates in 16 fields, 16 dated; median error 1.22 yr (0.99-2.01, whole fields redrawn), 15 within 3 yr, largest 5.2
+   errors over 3 sigma: 0
+Tests 2-5: 120 plates in 40 fields, 0 of these fields also in a design sample; nearest design field at 7.6 deg or more
+   all             120 plates in 40 fields, 119 dated; median error 0.65 yr (0.50-0.91, whole fields redrawn), 111 within 3 yr, largest 7.7
+   <=110, deep      12 plates in 11 fields, 12 dated; median error 0.22 yr (0.10-0.65, whole fields redrawn), 12 within 3 yr, largest 1.0
+   110-205, deep    35 plates in 20 fields, 35 dated; median error 0.46 yr (0.34-0.63, whole fields redrawn), 35 within 3 yr, largest 1.9
+   <=205, shallow   13 plates in 13 fields, 13 dated; median error 0.91 yr (0.27-1.69, whole fields redrawn), 12 within 3 yr, largest 3.3
+   205-450          60 plates in 32 fields, 59 dated; median error 1.05 yr (0.67-1.49, whole fields redrawn), 52 within 3 yr, largest 7.7
+   errors over 3 sigma: 0

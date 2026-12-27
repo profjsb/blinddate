@@ -1,0 +1,8 @@
+cutouts 3000 plates 1279 ; plates with two or more 875
+correlation of the errors within a plate -0.020 (95% -0.074 to 0.033)
+   XE217: 2 cutouts, combined epoch minus true +0.17 +- 0.23 yr; 0.33 if the errors were fully correlated
+   S673: 2 cutouts, combined epoch minus true +0.39 +- 0.24 yr; 0.30 if the errors were fully correlated
+   S390: 5 cutouts, combined epoch minus true -0.12 +- 0.28 yr; 0.61 if the errors were fully correlated
+   S075: 2 cutouts, combined epoch minus true +0.00 +- 0.16 yr; 0.23 if the errors were fully correlated
+   S402: 3 cutouts, combined epoch minus true +0.05 +- 0.16 yr; 0.28 if the errors were fully correlated
+combined epochs (weighted mean; error the larger of the inverse-variance error and the scatter of the cutouts): rms 0.89 of the quoted error, within 1 sigma 75%, within 2 sigma 97%

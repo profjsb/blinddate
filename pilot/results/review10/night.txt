@@ -1,0 +1,1 @@
+67 right dates; share of the probability of the whole window within 6 hr of the best time: smallest 0.854, median 1.00000; under 0.95 on 2: [(0.8537246874695741, 'md11701', 4.161927504553553), (0.8730001998174922, 'ir00257', 5.6971464760100154)]

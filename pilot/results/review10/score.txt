@@ -1,0 +1,12 @@
+no run bm01114
+base reproduces the saved peaks on all plates
+saved   67 right, 1 wrong, 82 inconclusive
+base    67 right, 1 wrong, 82 inconclusive; by test {'Test 1': '13/1/16', 'Test 2': '15/0/15', 'Test 3': '18/0/12', 'Test 4': '9/0/21', 'Test 5': '12/0/18'} ; lead changes by over 1 on 0 plates, largest +0.0 (rh12818); times of right dates by at most 0 min (rl01427)
+strict  67 right, 1 wrong, 82 inconclusive; by test {'Test 1': '13/1/16', 'Test 2': '15/0/15', 'Test 3': '18/0/12', 'Test 4': '9/0/21', 'Test 5': '12/0/18'} ; lead changes by over 1 on 15 plates, largest -4.6 (mf29218); times of right dates by at most 5 min (mf36147)
+id1     67 right, 1 wrong, 82 inconclusive; by test {'Test 1': '13/1/16', 'Test 2': '15/0/15', 'Test 3': '18/0/12', 'Test 4': '9/0/21', 'Test 5': '12/0/18'} ; lead changes by over 1 on 5 plates, largest -3.8 (mf36147); times of right dates by at most 0 min (rl01427)
+id4     66 right, 1 wrong, 83 inconclusive; by test {'Test 1': '13/1/16', 'Test 2': '14/0/16', 'Test 3': '18/0/12', 'Test 4': '9/0/21', 'Test 5': '12/0/18'} ; lead changes by over 1 on 18 plates, largest -5.0 (ir01636); times of right dates by at most 0 min (rl01427)
+changed outcomes:
+   ('id4', 'Test 2', 'ir01636', 'right', 'inconclusive', 'lead 7.8 -> 2.8, peak 7.9, best broken 3.7, matches 2 -> 2')
+id1: detections that lose their star, median 59 per plate (at most 492), 0.25% of those assigned; the background grows by 2.4% in the median
+id4: detections that lose their star, median 240 per plate (at most 1994), 1.04% of those assigned; the background grows by 10.0% in the median
+variable stars used: 1560 ; with a proper motion in DASCH: 1560 ; over 0.1 arcsec/yr: 3; median 8.4, largest 118 mas/yr (AH_Vir)

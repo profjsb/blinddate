@@ -1,0 +1,3 @@
+mc35264 with S Cnc kept, variables  95% set 1.615 d, best minus logged +8.9171 d
+mc35264 with S Cnc kept, asteroids  95% set 0.010 d, best minus logged +0.0109 d
+   mean of the asteroid posterior minus logged -5.0 min

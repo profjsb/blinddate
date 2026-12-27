@@ -21,7 +21,7 @@
 \affiliation{Valency Systems Inc., Berkeley, CA 94704, USA}
 
 \begin{abstract}
-Archival images are only as useful as their recorded times and filters, and those records contain errors. The imaging itself can be useful for recovery of such records: stars move over decades, periodic variable stars pulsate and eclipse over hours to years, nighttime and seasons decide which fields are visible, and asteroid patterns effectively never repeat. Each alone is a coarse or ambiguous clock, but combined they can date an image and reveal its passband. Extending \citet{barron08}, we present Color Blind Date$^{++}$, which recovers the passband and time of an image from the sky it records. The relative brightnesses of stars, compared with Gaia spectra, give the passband, matching records on 76 of 77 Harvard plates of M44 and 19 of 21 classifiable plates elsewhere. Proper motions give the epoch, with a median difference from the recorded date of 0.22\,yr on unseen deep, fine-scale plates and 0.23\,yr on 3000 random cutouts from the Digitized Sky Survey (DSS). Night and season, periodic variable stars, and asteroids then narrow the time to minutes. In tests on random near-ecliptic plates, the full method dated 30 of 60 expected to show one to four asteroids and 9 of 30 drawn without regard to asteroids, all within 17\,min of the log and none wrongly. This work also exposed errors in both archives: 899 Harvard plates from 1926 are logged 6.51\,hr early, because the longitude of South Africa was used for a telescope still in Peru, and five DSS plates carry the wrong year. The metadata of astronomical images can, and should, be checked against the images themselves.
+Archival images are only as useful as their recorded times and filters, and those records contain errors. The imaging itself can be useful for recovery of such records: stars move over decades, periodic variable stars pulsate and eclipse over hours to years, nighttime and seasons decide which fields are visible, and asteroid patterns effectively never repeat. Each alone is a coarse or ambiguous clock, but combined they can date an image and reveal its passband. Extending \citet{barron08}, we present Color Blind Date$^{++}$, which recovers the passband and time of an image from the sky it records. The relative brightnesses of stars, compared with Gaia spectra, give the passband, matching records on 76 of 77 Harvard plates of M44 and 19 of 21 classifiable plates elsewhere. Proper motions give the epoch, with a median absolute difference from the recorded date of 0.22\,yr on unseen deep, fine-scale plates and 0.23\,yr on 3000 random cutouts from the Digitized Sky Survey (DSS). Night and season, periodic variable stars, and asteroids then narrow the time to minutes. In tests on random near-ecliptic plates, the full method dated 30 of 60 expected to show one to four asteroids and 9 of 30 drawn without regard to asteroids, all within 17\,min of the log and none wrongly. This work also exposed errors in both archives: 899 Harvard plates from 1926 are logged 6.51\,hr early, because the longitude of South Africa was used for a telescope still in Peru, and five DSS plates carry the wrong year. The metadata of astronomical images can, and should, be checked against the images themselves.
 \end{abstract}
 
 \keywords{Astrometry (80) --- Proper motions (1295) --- Asteroids (72) --- Astronomy data analysis (1858) --- Photographic astrometry (1227)}
@@ -30,7 +30,7 @@ Archival images are only as useful as their recorded times and filters, and thos
 
 Historical glass plates and photographic sky surveys preserve more than a century of time-domain astrophysics, yet every inference drawn from archival imagery is only as reliable as its metadata. Observing dates, mid-exposure times, telescope assignments, and filter designations originated as handwritten entries in observatory logbooks or on paper plate jackets before being transcribed into digital catalogs decades later. Along that chain, transcription mistakes, sidereal-to-Universal-Time conversion errors, unrecorded glass filters, and even physically swapped plates inevitably enter the archive. In searches for rare historical transients or vanishing stars \citep[e.g.,][]{villarroel20,solano22}---some candidates for which have been attributed to emulsion defects \citep{hambly24}---a corrupted timestamp is not a minor nuisance: it can mimic genuine astrophysical change or invalidate satellite and minor-planet vetoes \citep[e.g.,][]{omps26,hernandez26}. How tightly can an archival image verify its own photometric passband and observing epoch directly from the sky?
 
-\citet{barron08} established the foundational concept in ``Blind Date'': because stars drift across the sky over time, the tightest astrometric match between a historical image and a modern proper-motion catalog occurs at the epoch when the image was exposed. Applying this principle to 47 Harvard photographic plates of the open cluster M44 (Praesepe), they recovered the observing epochs of most science-quality exposures to within a few years. Stellar proper motions have likewise been used to date ancient star catalogs \citep[e.g.,][]{baiget26}, and in a related spirit \citet{lang12} fitted the orbit of comet 17P/Holmes to web-sourced images while marginalizing over unknown timestamps, finding only $\sim 70\%$ of recorded dates to be accurate. Two developments since 2008 have changed what archival imagery can yield. First, the Gaia mission \citep{gaia16,gaiadr3,gaiadr4} delivers sub-milliarcsecond proper motions across the entire sky, removing reference-catalog error as a limiting systematic while supplying low-resolution spectrophotometry that predicts synthetic magnitudes across standard passbands \citep{gspc23}. Second, the Digital Access to a Sky Century at Harvard \citep[DASCH;][]{grindlay12,williams25} project has digitized and calibrated hundreds of thousands of Harvard plates, providing both an extensive set of plates with known dates and an archive to audit.
+\citet{barron08} established the foundational concept in ``Blind Date'': because stars drift across the sky over time, the tightest astrometric match between a historical image and a modern proper-motion catalog occurs at the epoch when the image was exposed. Applying this principle to 47 Harvard photographic plates of the open cluster M44 (Praesepe), they recovered the observing epochs of most science-quality exposures to within a few years. Stellar proper motions have likewise been used to date ancient star catalogs \citep[e.g.,][]{baiget26}, and in a related spirit \citet{lang12} fitted the orbit of comet 17P/Holmes to web-sourced images while marginalizing over unknown timestamps, finding only $\sim 70\%$ of recorded dates to be accurate. Two developments since 2008 have changed what archival imagery can yield. First, the Gaia mission \citep{gaia16,gaiadr3,gaiadr4} delivers proper motions across the entire sky, with median uncertainties in DR3 of 0.07\,mas\,yr$^{-1}$ at $G = 17$ and 0.5\,mas\,yr$^{-1}$ at $G = 20$. For the stars that most plates record, the reference catalog no longer limits the date. Gaia also supplies low-resolution spectrophotometry that predicts synthetic magnitudes across standard passbands \citep{gspc23}. Second, the Digital Access to a Sky Century at Harvard \citep[DASCH;][]{grindlay12,williams25} project has digitized and calibrated hundreds of thousands of Harvard plates, providing both an extensive set of plates with known dates and an archive to audit.
 
 On photographic glass, stellar proper motions alone encounter an accuracy floor of months to years set by per-star centroid scatter on the emulsion. The sky, however, hosts faster clocks that run on vastly different timescales. Ground-based optical exposures require darkness and sufficient target elevation at the observing site, tying the observation to both the hour of the night and the season of the year; observers also avoid bright moonlight, imposing a weaker lunar-month preference. Periodic variable stars---both pulsating stars and eclipsing binaries---encode the observing time modulo their pulsation or orbital periods, spanning hours to years. Finally, main-belt asteroids move near $\sim 25\arcsec\,\mathrm{hr}^{-1}$ at opposition and trace configurations across a field that effectively never repeat; even photographic astrometry good to a few arcseconds fixes the mid-exposure time to within $\sim10\,\mathrm{min}$. Taken individually, none of these rapid clocks can date a century-old plate blindly, because each admits thousands of plausible aliases across decades. Because their timescales are incommensurate, however, the clocks beat against one another: an erroneous trial date that satisfies one clock rarely satisfies the rest. Once proper motions narrow the observing epoch to a few years or better, cascading the faster clocks eliminates the remaining aliases until minor planets isolate the night, hour, and minute.
 
@@ -42,7 +42,7 @@ In this paper, we present Color Blind Date$^{++}$, a hierarchical inference pipe
 \caption{Blind dating of three Harvard plates of the M44 field without consulting their logged dates. Left: normalized posterior probability as a function of time as each clock is added sequentially, scaled to its own peak; bold labels give the cumulative duration contained in the 95\% highest-posterior-density credible set, and the inverted triangle marks the logged mid-exposure epoch. Center: asteroid log-likelihood ratio ($\ln L$) near the recovered epoch. Right: $5\arcmin$ cutouts centered on detections matched to three predicted asteroids, annotated with predicted $V$ magnitude and angular offset from the ephemeris. Section~\ref{sec:three} and Table~\ref{tab:three} give full details; a second end-to-end run using no DASCH sky positions finds the same nights (Appendix~\ref{app:robust_ast}).\label{fig:show}}
 \end{figure}
 
-Section~\ref{sec:method} defines our conventions and formulates the passband solver and each clock. Section~\ref{sec:cal} measures how well passbands and proper-motion epochs are recovered. Section~\ref{sec:results} follows three plates through every step, reports five prospective blind tests on 150 random near-ecliptic plates, and maps which images can be dated to minutes. Section~\ref{sec:mf} presents a systematic 6.51\,hr clock error in 899 Harvard plates from 1926, and Section~\ref{sec:dss} applies the proper-motion and asteroid clocks to an independent archive, the first-generation Digitized Sky Survey (DSS). We discuss geographic localization and the limitations of the method in Section~\ref{sec:discussion}, and conclude in Section~\ref{sec:conclusions}. The details are in the appendices: Appendix~\ref{app:pm} on the proper-motion model, Appendix~\ref{app:tests} on settings, blind-test bookkeeping, and robustness checks, and Appendix~\ref{app:mf} on the 1926 plates, with their corrected times. All analysis code, pre-registered test protocols, figure scripts, and manifest-verified scripts for downloading the raw archival inputs are publicly available at \url{https://github.com/profjsb/blinddate}.
+Section~\ref{sec:method} defines our conventions and formulates the passband solver and each clock. Section~\ref{sec:cal} measures how well passbands and proper-motion epochs are recovered. Section~\ref{sec:results} follows three plates through every step, reports five prospective blind tests on 150 random near-ecliptic plates, and maps which images can be dated to minutes. Section~\ref{sec:mf} presents a systematic 6.51\,hr clock error in 899 Harvard plates from 1926, and Section~\ref{sec:dss} applies the proper-motion and asteroid clocks to an independent archive, the first-generation Digitized Sky Survey (DSS). We discuss geographic localization and the limitations of the method in Section~\ref{sec:discussion}, and conclude in Section~\ref{sec:conclusions}. The details are in the appendices: Appendix~\ref{app:pm} on the proper-motion model, Appendix~\ref{app:tests} on settings, blind-test bookkeeping, and robustness checks, and Appendix~\ref{app:mf} on the 1926 plates, with their corrected times. All analysis code, pre-registered test protocols, figure scripts, and manifest-verified scripts for downloading the raw archival inputs are publicly available, at the address given in the section on reproducibility after the conclusions.
 
 \section{Methodology: Conventions, Passband Recovery, and Hierarchical Clocks}\label{sec:method}
 
@@ -78,7 +78,7 @@ Solving for $t$ jointly with all WCS and nuisance terms is essential: fitting op
 
 Equation~(\ref{eq:wcs}) constrains $t$ solely through the component of stellar proper motions orthogonal to the coordinate and nuisance columns: if all stars drifted identically, an epoch shift would be completely degenerate with a plate translation. We compute the formal least-squares error from this orthogonalized motion signal alone and adopt as the quoted uncertainty $\sigma_t$ the larger of the formal error and a leave-one-tile-out jackknife estimate, scaled by an empirical factor of 1.7 calibrated on the \citet{barron08} plates. Subsequent clocks search the full $\pm 3\sigma_t$ \emph{search window} around $t$. Across all 275 dated plates in this study, a median of 87\% of the weighted proper-motion signal survives projection orthogonal to the WCS terms. We classify an epoch as unconstrained whenever less than 10\% of the signal survives or $\sigma_t > 10\,\mathrm{yr}$ (two shallow plates of Test~4 are of this kind, and both are inconclusive). Because neither the formal error nor the jackknife can catch a plate-wide bias from mismatched stars, we verify window coverage empirically: across the 149 dated random plates in Tests~1--5 (50 fields), 100\% of $\pm 3\sigma_t$ search windows enclose the logged date, with rms residual $0.77\,\sigma_t$ and no measurable correlation within fields (intraclass correlation $-0.05$, $p = 0.7$). If the 50 fields are independent, at most 7.1\% of fields drawn in this way (95\% confidence) would have a missed window among their three plates (Appendix~\ref{app:pm}). As demonstrated in Section~\ref{sec:pm}, wide-field patrol plates ($>450\,\asmm$) fail to deliver useful proper-motion windows and are excluded from this step.
 
-To test whether the astrometry of the archive could have leaked the logged date into our results, we replaced both the initial pixel-to-sky mapping and wide-field detection positions of DASCH with geometric solutions of our own that use no date. Matching the brightest raw scan detections directly to Gaia stars at the fixed 2017.5 catalog epoch (using only the approximate field center and nominal plate-series scale to recover rotation, offset, and parity) succeeds on all 276 plates tested---including one plate (bm01114) that DASCH astrometry had left undated---with the logged date inside every $\pm 3\sigma_t$ window and the same accuracy (Appendix~\ref{app:pm}). Growing that date-free solution outward across the full searched area with reference stars from the AAVSO Photometric All-Sky Survey \citep[APASS;][]{henden15} and rerunning all 150 random test plates end to end gives 71 right dates, none wrong, and 79 inconclusive plates, against 67, 1, and 82 for the same pipeline with the DASCH positions (Appendix~\ref{app:robust_ast}). Two weak archive dependencies do remain, both outside the epoch fit: the DASCH classification of detections as stars or unmatched (which propagates catalog stars to the logged date) and its calibrated variable-star photometry. Among stars detectable on our test plates, however, only 0.26\% move by more than $1\arcsec$ per decade (and 0.02\% by more than $3\arcsec$). We therefore expect no effect on our results, but we have not rebuilt the star identifications or the photometry without the date, so the pipeline as a whole is not proven to be free of it.
+To test whether the astrometry of the archive could have leaked the logged date into our results, we replaced both the initial pixel-to-sky mapping and wide-field detection positions of DASCH with geometric solutions of our own that use no date. Matching the brightest raw scan detections directly to Gaia stars at the fixed 2017.5 catalog epoch (using only the approximate field center and nominal plate-series scale to recover rotation, offset, and parity) succeeds on all 276 plates tested---including one plate (bm01114) that DASCH astrometry had left undated---with the logged date inside every $\pm 3\sigma_t$ window and the same accuracy (Appendix~\ref{app:pm}). Growing that date-free solution outward across the full searched area with reference stars from the AAVSO Photometric All-Sky Survey \citep[APASS;][]{henden15} and rerunning all 150 random test plates end to end gives 71 right dates, none wrong, and 79 inconclusive plates, against 67, 1, and 82 for the same pipeline with the DASCH positions (Appendix~\ref{app:robust_ast}). Two weak archive dependencies do remain, both outside the epoch fit: the DASCH classification of detections as stars or unmatched (which propagates catalog stars to the logged date) and its calibrated variable-star photometry. Among stars detectable on our test plates, however, only 0.26\% move by more than $1\arcsec$ per decade (and 0.02\% by more than $3\arcsec$). Treating a random 0.26\% of the star detections on each plate as unidentified changes no outcome on the 149 dated plates; with four times as many, one right date becomes inconclusive (Appendix~\ref{app:robust_ast}). We therefore expect little or no effect on our results, but we have not rebuilt the star identifications or the photometry without the date, so the pipeline as a whole is not proven to be free of it.
 
 \subsection{Diurnal Observability Filter (Night Comb)}\label{sec:method_night}
 
@@ -112,9 +112,9 @@ p_i = 0.02 + \frac{0.75}{1 + \exp\!\left[(V_i - V_{\mathrm{lim}} + 0.7)/0.35\rig
 \end{equation}
 Here $V_i$ is the predicted magnitude of the asteroid and $V_{\mathrm{lim}} = \min(m_{\mathrm{lim}} - 1.9,\, 15.5)$ is the effective asteroid limiting magnitude; asteroids fainter than $V_{\mathrm{lim}} + 0.5$ are excluded. Equation~(\ref{eq:ast}) rewards close positional coincidences while penalizing trial times where bright predicted asteroids go undetected. Three properties of Equations~(\ref{eq:ast})--(\ref{eq:pdet}) were checked on our test plates (Appendix~\ref{app:robust_ast}). First, Equation~(\ref{eq:pdet}) was anchored on the three M44 demonstration plates and held fixed throughout all blind benchmarks; it proves conservative near the plate limit, where 67\% (95\% interval 59--74\%) of asteroids within $0.5\,\mathrm{mag}$ of $V_{\mathrm{lim}}$ are actually detected versus 12\% predicted (compared with 72\% observed versus 71\% expected $>1\,\mathrm{mag}$ brighter than $V_{\mathrm{lim}}$). Second, Equation~(\ref{eq:ast}) neglects the small probability that a background detection falls nearer than the asteroid itself and treats asteroids independently; on our uncrowded plates ($2\pi\sigma^2\rho \le 2 \times 10^{-3}$), substituting the exact nearest-detection expression shifts no margin by as much as 0.01 and no two matched asteroids ever share a detection. Third, neither equation knows about cataloged stars. An asteroid within $12\arcsec$ of the image of a star, as 24\% of those brighter than $V_{\mathrm{lim}}$ are, is almost never left as an unmatched detection. Leaving such asteroids out of the score changes no outcome, and we recommend it for future use.
 
-We combine the minor-planet and variable-star clocks by summing their log-likelihoods across all surviving trial times in the night comb, $\ln L(t) = \ln L_{\mathrm{ast}}(t) + \ln L_{\mathrm{var}}(t)$. Because template errors and unmodeled systematics prevent interpreting $\ln L$ as a strictly calibrated probability, we treat it as a ranking score whose reporting threshold is governed by empirical null controls, and the credible sets we quote are conditional on this simplified model. Trial times are evaluated every 10\,min over the search window (with asteroid positions interpolated linearly between 3\,hr steps, a simplification that changes no outcome; Appendix~\ref{app:robust_ast}), retaining the 25 highest-scoring dates separated by more than $0.25\,\mathrm{d}$ and refining each at 1\,min steps over $\pm 12\,\mathrm{min}$ for every candidate site within 3 in $\ln L$ of the best. Both a fourfold finer (2.5\,min) initial grid and exhaustive 1\,min evaluation across the entire search window change no outcome on the 149 dated test plates (Appendix~\ref{app:robust_search}).
+We combine the minor-planet and variable-star clocks by summing their log-likelihoods across all surviving trial times in the night comb, $\ln L(t) = \ln L_{\mathrm{ast}}(t) + \ln L_{\mathrm{var}}(t)$. Because template errors and unmodeled systematics prevent interpreting $\ln L$ as a strictly calibrated probability, we treat it as a ranking score whose reporting threshold is governed by empirical null controls, and the credible sets we quote are conditional on this simplified model. Trial times are evaluated every 10\,min over the search window (with asteroid positions interpolated linearly between 3\,hr steps, a simplification that changes no outcome; Appendix~\ref{app:robust_ast}), retaining the 25 highest-scoring dates separated by more than $0.25\,\mathrm{d}$ and refining each at 1\,min steps over $\pm 12\,\mathrm{min}$ for every candidate site within 3 in $\ln L$ of the best. The lead over other nights is taken among these refined candidates, so a rival that lies close to a higher peak on the coarse grid could in principle be missed. Evaluating every minute of the search window instead, with the lead taken over all times more than $0.25\,\mathrm{d}$ from the best, changes no outcome on the 149 dated test plates, and neither does a fourfold finer (2.5\,min) initial grid (Appendix~\ref{app:robust_search}). We recommend the exhaustive evaluation for other images.
 
-To guard against false positives from background defects and chance alignments, we construct 15 empirical null trials---termed \emph{broken searches}---on every plate. We apply three spatial reflections to the unmatched detections (across $x$, across $y$, and across both axes; alone, these three form the \emph{reflected-field controls} for asteroid-only runs) and pair each reflection with five independent circular random time shifts of the log-likelihood curve of every variable star (drawn uniformly between $20\,\mathrm{d}$ and the search-window length minus $20\,\mathrm{d}$, preserving single-star structure while destroying inter-star agreement; any window shorter than 1\,yr should be widened to 1\,yr before applying this shift). Repeating the 15 broken searches 20 times with fresh random seeds across all 149 dated plates alters an outcome in only 0.7\% of draws and produces no new false positives, and replacing spatial reflections with locally density-preserving $5\arcmin$--$15\arcmin$ shifts perpendicular to the ecliptic (\emph{displaced-background controls}) yields matching peak null scores (Wilcoxon $p = 0.96$) and changes only one plate from right to inconclusive (Appendices~\ref{app:robust_search} and~\ref{app:robust_ast}).
+To guard against false positives from background defects and chance alignments, we construct 15 empirical null trials---termed \emph{broken searches}---on every plate. We apply three spatial reflections to the unmatched detections (across $x$, across $y$, and across both axes; alone, these three form the \emph{reflected-field controls} for asteroid-only runs) and pair each reflection with five independent circular random time shifts of the log-likelihood curve of every variable star (drawn uniformly between $20\,\mathrm{d}$ and the search-window length minus $20\,\mathrm{d}$, preserving single-star structure while destroying inter-star agreement; any window shorter than 1\,yr should be widened to 1\,yr before applying this shift). Repeating the 15 broken searches 20 times with fresh random seeds across all 149 dated plates alters an outcome in only 0.7\% of draws and produces no new false positives, and replacing spatial reflections with locally density-preserving shifts of 5 to 15 arcminutes perpendicular to the ecliptic (\emph{displaced-background controls}) yields matching peak null scores (Wilcoxon $p = 0.96$) and changes only one plate from right to inconclusive (Appendices~\ref{app:robust_search} and~\ref{app:robust_ast}).
 
 Under our finalized reporting criterion (box 6 of Figure~\ref{fig:flow}), the pipeline reports the peak trial time if and only if three conditions hold simultaneously:
 \begin{enumerate}
@@ -122,7 +122,7 @@ Under our finalized reporting criterion (box 6 of Figure~\ref{fig:flow}), the pi
 \item the peak combined log-likelihood leads every competing trial time separated by more than $0.25\,\mathrm{d}$ by a log-likelihood margin $\Delta\ln L \ge 4$; and
 \item the peak score equals or exceeds the highest peak obtained across all 15 broken searches of that plate.
 \end{enumerate}
-Plates failing any criterion are classed as \emph{inconclusive}: the proper-motion epoch stands, but no night or clock time is reported. Because condition~2 compares distinct nights rather than rival hours within the same night, for future use we add a condition on the time itself: it must lead every time 1--6\,hr away by $\Delta\ln L \ge 4$, or only the night is reported. Of the 67 right dates of the full pipeline in our five tests, one (rh08069) would lose its time. Two peaks less than an hour apart can still pass this condition. We therefore quote a time as its 95\% set, the times within 6\,hr of the best that hold 95\% of the probability, in as many intervals as it has. For the 67 right dates it is always a single interval, 22\,min long in the median (Appendix~\ref{app:robust_search}).
+Plates failing any criterion are classed as \emph{inconclusive}: the proper-motion epoch stands, but no night or clock time is reported. Because condition~2 compares distinct nights rather than rival hours within the same night, for future use we add a condition on the time itself: it must lead every time 1--6\,hr away by $\Delta\ln L \ge 4$, or only the night is reported. Of the 67 right dates of the full pipeline in our five tests, one (rh08069) would lose its time. Two peaks less than an hour apart can still pass this condition. We therefore quote a time as its 95\% set, in as many intervals as it has: the times that hold 95\% of the probability within 6\,hr of the best. The probability is normalized within those 6\,hr, so the set is conditional on the reported night. For the 67 right dates it is always a single interval, 22\,min long in the median (Appendix~\ref{app:robust_search}).
 
 When scoring blind performance against archival logs, we label a reported date as correct (\emph{right night}) if it lies within $0.5\,\mathrm{d}$ of the logged mid-exposure time, and \emph{wrong} otherwise. Both words thus describe agreement with a reference time, the logged one or, for mf10523, the corrected one. The limits on wrong dates that we give below are limits on such disagreement; they limit false dates only as far as the logs of the reported plates have the right night. Although $0.5\,\mathrm{d}$ is a generous formal boundary, actual errors are far smaller: among the 67 right benchmark dates, 33 lie within 5\,min of the log, 60 within 10\,min, 66 within 20\,min, and all 67 within 27\,min (comparing plate mf10523 against its corrected time from Section~\ref{sec:mf}). For the diagnostic visualizations in Figure~\ref{fig:show} and Table~\ref{tab:three}, we summarize the narrowing power of each sequential clock by the cumulative time contained in the \emph{95\% credible set}---the smallest union of uniform 5\,min cells integrating to 95\% of the normalized posterior probability over the $\pm 3\sigma_t$ Gaussian proper-motion window (penalizing times outside the night comb by $10^{-6}$ at the known Massachusetts station). Final clock times quoted for those three demonstration plates are the posterior mean and $1\sigma$ standard deviation of the asteroid likelihood evaluated every minute within $\pm 2\,\mathrm{hr}$ of the peak.
 
@@ -142,7 +142,7 @@ Even within this well-studied field, the passband solver uncovered missing archi
 
 To measure the accuracy away from M44, we ran a pre-registered test on plates of known filter. In the same 30 fields we drew 60 plates from the Damon patrol cameras at Harvard, whose filter is fixed by the plate series (20 blue, 20 yellow, and 20 red). By the two conditions fixed beforehand (at least 40 stars and an uncertainty below 30\,nm), the solver gave an answer on 21 of the 60 plates, and 19 of those 21 were correct (90\%, 95\% confidence interval 70--99\%: 10 of 11 blue, 7 of 8 yellow, and both red plates). The remaining 39 exposures (9 blue, 12 yellow, and 18 red) received no answer owing to shallow depth: the red Damon plates reach a median $m_{\mathrm{lim}} \approx 12.0$, versus 14 for blue and yellow, leaving too few matched stars in a $2\degr$ block. Among plates with at least 100 matched stars, 19 of 25 yielded a classification and 17 were correct (plate-by-plate details appear in Appendix~\ref{app:band}). Outside M44, then, the passband is usually right when the solver gives one, but the solver needs about 100 stars, and red plates away from M44 remain nearly untested. Our blind tests treated plates without an answer as blue, which would be wrong for shallow filtered plates. Rescoring the 20 dated test plates that lacked a passband answer without their variable stars creates no wrong date and turns only one of their four right dates inconclusive (Appendix~\ref{app:band}); we therefore recommend, and will use from now on, the rule that a plate of undetermined passband is dated without its variable stars.
 
-To verify our wavelength-dependent amplitude rescaling for variable stars, we analyzed 721 measurements of 28 RR~Lyrae stars obtained with the yellow- and red-filtered Damon cameras. Relative to blue plates, measured peak-to-peak amplitudes are $0.70 \pm 0.02$ in yellow and $0.54 \pm 0.02$ in red, in close agreement with the Gaia-predicted ratios of 0.70 and 0.61. Applying this scaling reduces the photometric scatter about the variable-star templates from 0.19 to 0.14\,mag on yellow plates and from 0.25 to 0.14\,mag on red plates. Auxiliary diagnostics---including a comparison against pure blackbody stellar spectra, which bias unfiltered blue plates $\sim 45\,\mathrm{nm}$ too short---are compiled in Appendix~\ref{app:band}.
+To verify our wavelength-dependent amplitude rescaling for variable stars, we analyzed 721 measurements of 28 RR~Lyrae stars obtained with the yellow- and red-filtered Damon cameras. Relative to blue plates, measured peak-to-peak amplitudes are $0.70 \pm 0.02$ in yellow and $0.54 \pm 0.02$ in red. The ratios predicted from Gaia are 0.70 and 0.61. The first agrees; the second is 13\% too large, by 3.5 times the error of the measurement. The prediction is a straight-line interpolation between the Gaia bands, and we have not estimated its own error. The predicted scaling nevertheless reduces the photometric scatter about the variable-star templates from 0.19 to 0.14\,mag on yellow plates and from 0.25 to 0.14\,mag on red plates. Auxiliary diagnostics---including a comparison against pure blackbody stellar spectra, which bias unfiltered blue plates $\sim 45\,\mathrm{nm}$ too short---are compiled in Appendix~\ref{app:band}.
 
 \subsection{Proper-Motion Epoch Accuracy}\label{sec:pm}
 
@@ -154,7 +154,7 @@ We first benchmarked the joint WCS--epoch fit directly against \citet{barron08}.
 \caption{Blind epoch determination from stellar proper motions alone using the joint WCS--epoch fit. (a) Fitted epoch versus logged epoch for the 46 M44 plates of \citet{barron08} and 80 unseen non-cluster plates. Open circles show the same 126 plates after randomly shuffling proper motions among stars, destroying the epoch signal and collapsing the fit onto the Gaia reference epoch (2017.5). (b) Distribution of absolute epoch errors and group medians. ``Fine and deep'' denotes plates with scale $\le 110\,\asmm$ and limiting magnitude $m_{\mathrm{lim}} \ge 15.5$. Points are spread vertically for visibility.\label{fig:pm}}
 \end{figure}
 
-Because M44 is a favorable cluster target whose members share coherent motion, we configured the astrometric solver on M44 plus 110 design plates from external fields (Appendix~\ref{app:pm}) and then evaluated the frozen solver on 80 completely unseen non-cluster plates: 16 deep fine-scale plates ($\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$), 48 deep moderate-scale plates ($163$--$179\,\asmm$), and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). The solver returned a valid epoch for all 80 unseen plates, placing 76 within 3\,yr of the logged date (Figure~\ref{fig:pm}). Accuracy stratifies cleanly by plate scale and depth: the 16 deep fine-scale plates achieve a median absolute error of 0.22\,yr (with the worst plate off by just 0.7\,yr), whereas the 48 deep moderate-scale plates yield a median of 1.3\,yr and the 16 shallow plates yield 1.2\,yr. Starting from the date-free geometric map of Section~\ref{sec:method_pm} reproduces these results virtually identically (median error 0.94 versus 1.00\,yr across all 80 unseen plates, 77 within 3\,yr, and 0.35\,yr on M44; Appendix~\ref{app:pm}). Under the null control in which proper motions are randomly permuted among stars, the median error jumps to 82\,yr and no unseen plate lands within 41\,yr of its logged date. Across the earlier design samples, medium-scale plates ($205$--$450\,\asmm$) gave median errors of 1.5--1.8\,yr while wide-field patrol plates ($>450\,\asmm$) degraded to $\sim 6\,\mathrm{yr}$ (Table~\ref{tab:pm}), establishing our $450\,\asmm$ upper cutoff for proper-motion windowing.
+Because M44 is a favorable cluster target whose members share coherent motion, we configured the astrometric solver on M44 plus 110 design plates from 24 other fields (Appendix~\ref{app:pm}) and then evaluated the frozen solver on 80 plates from the same 24 fields that had not been used before: 16 deep fine-scale plates ($\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$), 48 deep moderate-scale plates ($163$--$179\,\asmm$), and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). The solver returned a valid epoch for all 80 unseen plates, placing 76 within 3\,yr of the logged date (Figure~\ref{fig:pm}). Accuracy stratifies cleanly by plate scale and depth: the 16 deep fine-scale plates achieve a median absolute error of 0.22\,yr (with the worst plate off by just 0.7\,yr), whereas the 48 deep moderate-scale plates yield a median of 1.3\,yr and the 16 shallow plates yield 1.2\,yr. These 80 plates are new, but their fields are not: every one had supplied design plates, and three of the six fields of the moderate-scale sample were chosen because MF plates had dated poorly there. Tests~2--5 (Section~\ref{sec:tests}) allow a check on new fields, which we made after those plates had been dated. The same frozen fit dates 119 of their 120 plates, in 40 fields that lie at least $7.6\degr$ from any design field. The median absolute error is 0.22\,yr (95\% interval 0.10--0.65\,yr when whole fields are redrawn) on the 12 deep fine-scale plates, 0.46\,yr on 35 deep plates at $110$--$205\,\asmm$, 0.91\,yr on 13 shallow plates at $\le 205\,\asmm$, and 1.05\,yr on the 59 dated plates at $205$--$450\,\asmm$. We find no sign that the accuracy depends on having used a field in the design. Starting from the date-free geometric map of Section~\ref{sec:method_pm} reproduces these results virtually identically (median error 0.94 versus 1.00\,yr across all 80 unseen plates, 77 within 3\,yr, and 0.35\,yr on M44; Appendix~\ref{app:pm}). Under the null control in which proper motions are randomly permuted among stars, the median error jumps to 82\,yr and no unseen plate lands within 41\,yr of its logged date. Across the earlier design samples, medium-scale plates ($205$--$450\,\asmm$) gave median errors of 1.5--1.8\,yr while wide-field patrol plates ($>450\,\asmm$) degraded to $\sim 6\,\mathrm{yr}$ (Table~\ref{tab:pm}), establishing our $450\,\asmm$ upper cutoff for proper-motion windowing.
 
 Two physical effects govern the proper-motion error budget. First, plate scale dominates because per-star centroid residuals follow a nearly universal $\approx 4.5\,\mu\mathrm{m}$ floor on the glass emulsion across all telescopes (Figure~\ref{fig:scale}, Appendix~\ref{app:pm}). That fixed physical scatter corresponds to $0.3\arcsec$ on a $60\,\asmm$ plate but $0.7\arcsec$ on a $167\,\asmm$ plate; across all 99 deep non-M44 plates analyzed, fine-scale plates ($\le 110\,\asmm$, 28 plates) achieve a median error of 0.20\,yr versus 1.2\,yr for coarser scales (71 plates). Second, field-dependent astrometric systematics correlate epoch residuals across plates of the same field well beyond random expectation ($p = 0.001$ from permuting 71 coarse plates among fields). In one crowded Milky Way field, identical individual stars repeat the same positional offsets on plates exposed 23\,yr apart; unresolved neighbors account for only part of those residuals, and removing blended sources does not eliminate the epoch bias. Averaging independent plates of the same field therefore reduces epoch error more slowly than $N^{-1/2}$. Compared with our earlier tile model on unseen plates, the joint WCS--epoch fit matches median accuracy while markedly suppressing large outliers and outputting standard FITS TAN-SIP astrometry (Table~\ref{tab:pm}, Appendix~\ref{app:pm}).
 
@@ -189,7 +189,7 @@ Asteroid mid-exposure minus logged (min) & $+10 \pm 6$ & $-4 \pm 16$ & $-5 \pm 1
 \tablecomments{The final row reports the posterior mean and $1\sigma$ uncertainty from the asteroid likelihood alone evaluated every minute within $\pm 2\,\mathrm{hr}$ of its peak. All three plates come from the Harvard stations in Massachusetts, which differ by less than $0.5\degr$, so the site is taken as known. On mc35264, the asteroid likelihood exhibits two nearly equal peaks at 04:51 and $\approx 05$:20 UT; the logged time (05:04 UT) lies between them, just outside the narrow 15\,min 95\% credible set.}
 \end{deluxetable}
 
-The night comb trims each proper-motion window by roughly a factor of five, isolating the annual visibility seasons of the target. Pulsating variables then prune the remaining months in proportion to their numbers: on the wide $144\,\mathrm{deg}^2$ 1934 exposure (rh05820), nine Miras and four RR~Lyrae stars (such as KQ~Cnc in Figure~\ref{fig:clocks}b) shrink 583\,d down to 1.8\,d, though those surviving hours remain scattered across 33 nights over 3.5\,yr and the single highest-scoring night still misses by 945\,d. Adding eclipsing binaries contracts the 95\% credible set by another factor of 4 to 75. Plate i30090 caught the detached binary RU~Cnc in eclipse, whereas rh05820 measured 24 usable binaries and caught two in eclipse simultaneously (AB~Cnc, Figure~\ref{fig:clocks}b, and UZ~Cnc), enabling variables alone to isolate the true night to within 10\,min of the log. Plate mc35264 demonstrates why the bright-end saturation cut is indispensable: the 8th-magnitude binary S~Cnc reads 0.8\,mag too faint on this deep ($m_{\mathrm{lim}} = 17.9$) plate---mimicking eclipse ingress---and similarly reads $\sim 1.1\,\mathrm{mag}$ too faint well outside eclipse on 34 comparable deep exposures ($m_{\mathrm{lim}} = 16.5$--$17.5$). Removing S~Cnc via the saturation cut eliminates that false constraint (expanding the variable-only 95\% set from 1.6\,d to 4.2\,d). Across all three plates, the true epoch stays inside the variable-star 95\% credible set, yet variables alone still rank a wrong night first on two of the three (by 317 and 13\,d).
+The night comb trims each proper-motion window by roughly a factor of five, isolating the annual visibility seasons of the target. Pulsating variables then prune the remaining months in proportion to their numbers: on the wide $144\,\mathrm{deg}^2$ 1934 exposure (rh05820), nine Miras and four RR~Lyrae stars (such as KQ~Cnc in Figure~\ref{fig:clocks}b) shrink 583\,d down to 1.8\,d, though those surviving hours remain scattered across 33 nights over 3.5\,yr and the single highest-scoring night still misses by 945\,d. Adding eclipsing binaries contracts the 95\% credible set by another factor of 4 to 75. Plate i30090 caught the detached binary RU~Cnc in eclipse, whereas rh05820 measured 24 usable binaries and caught two in eclipse simultaneously (AB~Cnc, Figure~\ref{fig:clocks}b, and UZ~Cnc), enabling variables alone to isolate the true night to within 10\,min of the log. Plate mc35264 shows what the bright-end saturation cut is for: the 8th-magnitude binary S~Cnc reads 0.8\,mag too faint on this deep ($m_{\mathrm{lim}} = 17.9$) plate---mimicking eclipse ingress---and similarly reads $\sim 1.1\,\mathrm{mag}$ too faint well outside eclipse on 34 comparable deep exposures ($m_{\mathrm{lim}} = 16.5$--$17.5$). Removing S~Cnc via the saturation cut eliminates that false constraint (expanding the variable-only 95\% set from 1.6\,d to 4.2\,d). The cut does not decide the date of this plate: with S~Cnc kept, the variables put first a night 9\,d late instead of 13\,d late, and the asteroids then select the same night and time. Across all three plates, the true epoch stays inside the variable-star 95\% credible set, yet variables alone still rank a wrong night first on two of the three (by 317 and 13\,d).
 
 \begin{figure}
 \centering
@@ -349,7 +349,7 @@ S402 & J5384 & 1985 Oct 8 & $1979.8 \pm 0.2$ & 1979 Oct 8 & UKST plate catalog \
 S673 & J8842\tablenotemark{a} & 1982 Jun 29 & $1984.2 \pm 0.2$ & 1983 Oct 8 & Two asteroid trails; UKST catalog
 \enddata
 \tablenotetext{a}{The DSS header identifies this image as UKST plate J7858, an earlier exposure of the same field taken on 1982 June 29.}
-\tablecomments{Proper-motion epochs combine the two to five random cutouts sampled on each plate. XE217 first came to light in the tuning cutouts; the other four plates were not among them.}
+\tablecomments{Proper-motion epochs are inverse-variance means of the two to five random cutouts sampled on each plate; the error is the larger of the formal error of the mean and the one from the scatter of the cutouts. Errors of cutouts from one plate are not correlated: over the 875 plates with two or more, the correlation is $-0.02$ (95\% interval $-0.07$ to $+0.03$). XE217 first came to light in the tuning cutouts; the other four plates were not among them.}
 \end{deluxetable}
 
 The fifth, region S673, is a subtler case: a \emph{swapped plate}. Its DSS header identifies it as UKST plate J7858 of 1982 June~29, and the UKST catalog confirms that J7858 was indeed taken on that date. A check of the header against the catalog would thus find nothing wrong. Yet the stars give an epoch of $1984.2 \pm 0.2$. The UKST catalog lists a second exposure of the same field, plate J8842, taken on 1983 October~8. If the image is really J8842, asteroids should appear where they were on that night. Two known asteroids do leave trails that match within 13\,min of the logged exposure time of J8842, while the sole testable asteroid predicted for J7858 is absent. The digitized DSS image for S673 is therefore plate J8842.
@@ -370,7 +370,7 @@ Photographic plates cannot realize this measurement directly. Individual stellar
 
 Modern CCD or CMOS images could do much better, though how well depends on the geometry as much as on the astrometry. The angular offset of asteroid $i$ is $\mathbf{v}_i\,\delta t - \delta\mathbf{q}/\Delta_i$, where $\mathbf{v}_i$ is its motion, $\Delta_i$ its distance, $\delta t$ the timing error, and $\delta\mathbf{q}$ the observer's displacement projected on the sky. Time and position separate only if the asteroids differ in more than a common ratio, and near opposition they hardly do, because nearer asteroids also move faster. We computed the resulting errors for the brightest real asteroids in 4000 random $3\degr \times 3\degr$ fields near opposition, assuming positions good to 10\,mas per coordinate and perfect ephemerides (Appendix~\ref{app:where}). The median error on the ground is 47\,km with two asteroids and 19\,km with five, and only about 5\% of the fields reach 10\,km even with five. The error scales with that of the astrometry, so 10\,km would typically take 2\,mas with two asteroids or 5\,mas with five.
 
-Centroids good to 10\,mas are attainable in principle for $1\arcsec$ seeing at a signal-to-noise ratio of about 50, provided that atmospheric motion in short exposures does not dominate. Ephemerides, reference positions, the distortion model, and differential chromatic refraction would have to be as good. Artificial satellites offer far stronger geometric sensitivity---at 1000\,km range, a 1\,km shift on the ground displaces a satellite by $3\arcmin$---provided accurate historical orbital elements exist at the epoch of observation. An empirical test on digital images from a known site would settle how much of this is achievable; we leave it to future work.
+Centroids good to 10\,mas are attainable in principle for $1\arcsec$ seeing at a signal-to-noise ratio of about 50, provided that atmospheric motion in short exposures does not dominate. Ephemerides, reference positions, the distortion model, and differential chromatic refraction would have to be as good. Artificial satellites offer far stronger geometric sensitivity---at 1000\,km range, a shift of 1\,km on the ground, perpendicular to the line of sight, displaces a satellite by 3.4 arcminutes---provided accurate historical orbital elements exist at the epoch of observation. An empirical test on digital images from a known site would settle how much of this is achievable; we leave it to future work.
 
 \subsection{Systematic Uncertainties and Limitations}\label{sec:limits}
 
@@ -393,7 +393,7 @@ Centroids good to 10\,mas are attainable in principle for $1\arcsec$ seeing at a
 An archival photographic plate carries enough information in its stars and asteroids to recover its passband and, in favorable fields, its mid-exposure time to a few minutes, without consulting the log. Our main conclusions are:
 \begin{enumerate}
 \item \emph{Passband.} The relative brightnesses of stars, compared with Gaia synthetic photometry, give the effective wavelength of a plate. The result matches the Harvard records on 76 of 77 M44 plates and exposed six filtered exposures missing from the digital catalog, all confirmed by the original paper jackets. In 30 other fields it was right on 19 of the 21 plates it could classify, but 39 shallow plates had too few stars for an answer.
-\item \emph{Epoch from proper motions.} Fitting optical distortion and epoch jointly against Gaia cuts the median error on the 46 M44 plates of \citet{barron08} from 2.63 to 0.34\,yr. On unseen plates from other fields the median is 0.22\,yr for deep fine-scale plates ($\le 110\,\asmm$) and 1.2--1.3\,yr for coarser or shallower ones, limited mainly by a $\approx 4.5\,\mu\mathrm{m}$ centroid scatter on the glass. The unchanged fit dates all 3000 random DSS cutouts, with a median difference of 0.23\,yr from the header dates.
+\item \emph{Epoch from proper motions.} Fitting optical distortion and epoch jointly against Gaia cuts the median error on the 46 M44 plates of \citet{barron08} from 2.63 to 0.34\,yr. On unseen plates away from M44 the median absolute error is 0.22\,yr for deep fine-scale plates ($\le 110\,\asmm$) and 1.2--1.3\,yr for coarser or shallower ones; on plates of Tests~2--5, from fields that took no part in the design, it is 0.22\,yr and 0.5--1.1\,yr. The main limit is a centroid scatter of $\approx 4.5\,\mu\mathrm{m}$ on the glass. The unchanged fit dates all 3000 random DSS cutouts, with a median absolute difference of 0.23\,yr from the header dates.
 \item \emph{Time from the fast clocks.} Night and season, periodic variables, and asteroids narrow these epochs to minutes. In two prospective tests on near-ecliptic plates expected to show one to four asteroids, the full pipeline dated 18 of 30 and 12 of 30 (50\% together); on plates drawn without regard to asteroids it dated 9 of 30 (30\%). All these dates lie within 17\,min of the log, and none is wrong. The number of asteroids decides the outcome: where two or more are detected, 36 of 39 plates are dated correctly.
 \item \emph{Errors in real archives.} A run of 899 Harvard plates (979 exposures) from 1926 April--December is, as of this writing, logged 6.51\,hr too early in DASCH. That is exactly the difference in local sidereal time between Bloemfontein, whose longitude was used, and Arequipa, where the telescope still stood. Periodic variables, a blind asteroid date predicted in advance, and the logbook and plate jackets kept at Harvard agree. We confirm 53 of the plates one by one; the other corrected times are provisional. In the first-generation DSS we find five plates with wrong header years, one of them a swapped plate (S673, scanned from J8842 rather than J7858), and confirm the pervasive 1-day offset in northern POSS-I headers.
 \end{enumerate}
@@ -483,7 +483,7 @@ Final held-out sample & $\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 16 & 16 
 
 \emph{Telescope diagnostic sample (48 deep plates, $163$--$179\,\asmm$).} Following Test~1 (our third sample of 30 near-ecliptic plates), 7 of 9 deep plates from the 10-inch Metcalf Triplet (MF series) showed errors $\ge 1.8\,\mathrm{yr}$, all with our $2\degr$ block far from the plate center. To test whether the MF optics were defective off-axis, we pre-registered a 48-plate test across six fields (three chosen specifically because MF had performed poorly there): 18 MF plates centered on the block, 18 MF plates off-center, and 12 off-center plates from other telescopes of comparable scale ($163$--$179\,\asmm$). Under the tile model, median errors were 1.0\,yr (MF centered), 1.2\,yr (MF off-center), and 2.2\,yr (other telescopes). We therefore did not detect the suspected lens effect: the median error of off-center MF plates exceeds that of centered ones by $+0.2$\,yr (95\% interval $-0.8$ to $+1.1$\,yr, resampling fields and plates; $p = 0.39$, one-sided Mann--Whitney test) and is below that of the comparable telescopes by 0.9\,yr ($-2.7$ to $+0.8$\,yr; $p = 0.74$). These intervals are wide. They do not exclude a lens effect of up to about 1\,yr, and with three of the six fields chosen because MF had done poorly there, the comparison cannot show that plate scale is the cause of the larger scatter. That plate scale matters rests on the whole sample (Figure~\ref{fig:scale}), not on this test.
 
-\emph{Settings of the joint WCS--epoch fit.} The values below are those of the archived script \texttt{pilot/wcsfit.py}, used unchanged for every plate in this paper. Detections and Gaia stars are matched as mutual nearest neighbors. In the coarse scan, each trial epoch is matched within 12, 8, and then $5\arcsec$, with a cubic map refitted each time; a trial with fewer than 40 matches is rejected. The scan minimizes $\sum \ln(1 + r^2)$ over the matched stars, with $r$ in arcseconds and each unmatched catalog star counted as $r = 4\arcsec$. The full fit starts from the best trial epoch and matches within 12, 8, 5, and thereafter $3.5\arcsec$. The fit minimizes $\sum (w r)^2$, where $r$ is the residual of a star in both coordinates together and $w = \sigma^{-1}[1 + r^2/(4\sigma^2)]^{-1/2}$; the weight multiplies the residual, so a star that fits well has the usual inverse-variance weight. The weights are held fixed in each least-squares solution and recomputed between solutions. In each iteration the stars are matched, the weights are recomputed five times from the new residuals, $\sigma$ is measured again, and the epoch is moved. The nuisance term $\boldsymbol{m}$ has nine columns for each coordinate: $(G - 13)/2$, its square, and $C - 0.9$, each multiplied by 1, $x$, and $y$. There is no product of magnitude and color, and no column of position alone, so none of them repeats a term of the polynomial. The noise $\sigma(G)$ is measured from the plate itself: the median residual in six magnitude bins of equal number, interpolated linearly and not allowed below $0.05\arcsec$. The epoch moves by at most 15\,yr per iteration. The fit stops when an iteration moves it by less than 0.005\,yr, after at least seven iterations and at most 30. A plate is undated if no trial epoch keeps 40 matches or if the matched stars exceed the polynomial coefficients by fewer than 25. Of the 216 plates we fitted (the 46 of \citet{barron08}, the 80 held out, and the 90 of the blind tests), 215 were dated, after seven iterations in the median. One (b41915) was still moving by 0.02\,yr after 30, far less than its uncertainty of 1.7\,yr, and was kept. The factor of 1.7 applied to $\sigma_t$ is the ratio of empirical to formal scatter of the tile model on the \citet{barron08} plates. The degree $N_{\mathrm{poly}} = 7$ was chosen on 17 deep plates with fewer than 4000 matched stars.
+\emph{Settings of the joint WCS--epoch fit.} The values below are those of the archived script \texttt{pilot/wcsfit.py}, used unchanged for every plate in this paper. Detections and Gaia stars are matched as mutual nearest neighbors. In the coarse scan, each trial epoch is matched within 12, 8, and then $5\arcsec$, with a cubic map refitted each time; a trial with fewer than 40 matches is rejected. The scan minimizes $\sum \ln(1 + r^2)$ over the matched stars, with $r$ in arcseconds and each unmatched catalog star counted as $r = 4\arcsec$. The full fit starts from the best trial epoch and matches within 12, 8, 5, and thereafter $3.5\arcsec$. The fit is an iteratively reweighted least-squares solution. Each step minimizes $\sum (w r)^2$ with the weights held fixed, where $r$ is the residual of a star in both coordinates together, and $w = \sigma^{-1}[1 + r^2/(4\sigma^2)]^{-1/2}$ is computed from the residuals of the step before; the weight multiplies the residual, so a star that fits well has the usual inverse-variance weight. For fixed $\sigma$, the solution on which these steps settle is a stationary point of the Cauchy loss $\sum \ln[1 + r^2/(4\sigma^2)]$, not of $\sum (w r)^2$ with $w$ varying along with $r$. In each iteration the stars are matched, the weights are recomputed five times from the new residuals, $\sigma$ is measured again, and the epoch is moved. The nuisance term $\boldsymbol{m}$ has nine columns for each coordinate: $(G - 13)/2$, its square, and $C - 0.9$, each multiplied by 1, $x$, and $y$. There is no product of magnitude and color, and no column of position alone, so none of them repeats a term of the polynomial. The noise $\sigma(G)$ is measured from the plate itself: the median residual in six magnitude bins of equal number, interpolated linearly and not allowed below $0.05\arcsec$. The epoch moves by at most 15\,yr per iteration. The fit stops when an iteration moves it by less than 0.005\,yr, after at least seven iterations and at most 30. A plate is undated if no trial epoch keeps 40 matches or if the matched stars exceed the polynomial coefficients by fewer than 25. Of the 216 plates we fitted (the 46 of \citet{barron08}, the 80 held out, and the 90 of the blind tests), 215 were dated, after seven iterations in the median. One (b41915) was still moving by 0.02\,yr after 30, far less than its uncertainty of 1.7\,yr, and was kept. The factor of 1.7 applied to $\sigma_t$ is the ratio of empirical to formal scatter of the tile model on the \citet{barron08} plates. The degree $N_{\mathrm{poly}} = 7$ was chosen on 17 deep plates with fewer than 4000 matched stars.
 
 \emph{Dependence on the starting map.} In the results as first scored, the match starts from the star positions in DASCH, smoothed to a cubic polynomial and then discarded. Their reduction may have used the logged date. If the archive had reduced a plate for a wrong date, the assumed position of each star would be off by its own proper motion times the error, and the fitted map would absorb the smooth part of those displacements. We reproduced this effect. For each plate we fitted a cubic polynomial, the form of the starting map, to the individual proper motions of its stars, added 50\,yr of that displacement field to the map with either sign, matched the stars again from scratch, and repeated the whole fit. A third run kept only the straight-line part of the map. Across all 275 plates the epoch changed by more than 0.1\,yr on 16, 18, and 29 plates, respectively, and in no case did a $\pm 3\sigma_t$ window lose the logged date. On the 215 plates dated before Tests~4 and~5, the largest change was 4.5\,yr ($2.6\sigma_t$, on b41915), and the median errors moved by about 0.01\,yr at most. On the 60 plates of Tests~4 and~5 the largest was 9.5\,yr, on a plate whose epoch is unconstrained in any case (rb02022, $\sigma_t = 17$\,yr); in units of the error no change there exceeded $0.8\sigma_t$.
 
@@ -493,7 +493,7 @@ Final held-out sample & $\le 110\,\asmm$, $m_{\mathrm{lim}} \ge 15.5$ & 16 & 16 
 
 \emph{Annual parallax.} We refitted the 275 dated plates with parallaxes from Gaia, for the season in which each was taken. The epoch changes by 0.008\,yr in the median and by less than 0.04\,yr on 95\% of them. On the finest plates ($\le 110\,\asmm$) and on M44 the largest change is 0.06\,yr. Among all plates with a useful epoch it is 0.26\,yr, which is 0.06 of the error of that plate; only the unconstrained rb02022 moves more (3.3\,yr).
 
-\emph{Held-out validation of the joint WCS--epoch fit.} After configuring Equation~(\ref{eq:wcs}) on M44 and the first three samples (110 non-M44 plates), we froze the solver and evaluated it on the 48-plate telescope sample plus a final held-out sample of 16 deep fine-scale plates ($\le 110\,\asmm$) and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). On the 48 moderate-scale deep plates, the median error changed insignificantly from 1.2 to 1.3\,yr ($p = 0.82$, paired Wilcoxon test), but the rms error fell from 2.6 to 1.8\,yr and plates within 3\,yr rose from 40 to 45. On the 16 deep fine-scale plates, all 16 were dated with a median error of 0.22\,yr (worst 0.7\,yr), versus 0.29\,yr for the tile model ($p = 0.53$). On the 16 shallow plates, both models dated all 16; the joint fit showed a slightly higher median error (1.2 versus 0.8\,yr, $p = 0.71$) but a lower rms error (2.0 versus 2.9\,yr), indicating that the apparent shallow-plate median advantage in the design samples did not carry over. Overall, on unseen plates the joint WCS--epoch fit matches the typical accuracy of the tile model while eliminating tile-pooling heuristics, reducing large outliers, and outputting standard FITS TAN-SIP astrometry.
+\emph{Held-out validation of the joint WCS--epoch fit.} After configuring Equation~(\ref{eq:wcs}) on M44 and the first three samples (110 non-M44 plates), we froze the solver and evaluated it on the 48-plate telescope sample plus a final held-out sample of 16 deep fine-scale plates ($\le 110\,\asmm$) and 16 shallow plates ($\le 205\,\asmm$, $m_{\mathrm{lim}} < 15.5$). Both samples were drawn from the 24 fields of the design samples, leaving out every plate used before, so they test new plates but not new fields; Section~\ref{sec:pm} gives the accuracy on new fields (\texttt{pilot/results/review10/fields.txt}). On the 48 moderate-scale deep plates, the median error changed insignificantly from 1.2 to 1.3\,yr ($p = 0.82$, paired Wilcoxon test), but the rms error fell from 2.6 to 1.8\,yr and plates within 3\,yr rose from 40 to 45. On the 16 deep fine-scale plates, all 16 were dated with a median error of 0.22\,yr (worst 0.7\,yr), versus 0.29\,yr for the tile model ($p = 0.53$). On the 16 shallow plates, both models dated all 16; the joint fit showed a slightly higher median error (1.2 versus 0.8\,yr, $p = 0.71$) but a lower rms error (2.0 versus 2.9\,yr), indicating that the apparent shallow-plate median advantage in the design samples did not carry over. Overall, on unseen plates the joint WCS--epoch fit matches the typical accuracy of the tile model while eliminating tile-pooling heuristics, reducing large outliers, and outputting standard FITS TAN-SIP astrometry.
 
 \section{Protocols, Settings, and Robustness Checks}\label{app:tests}
 
@@ -503,7 +503,7 @@ This appendix gives the settings of each clock, the full bookkeeping of the five
 
 \emph{Settings.} The response curve is a cubic spline with three interior knots, equally spaced between the 2nd and 98th percentiles of the predicted magnitudes, and no smoothing penalty, so it has seven coefficients. The residual $r$ of a star is multiplied, before squaring, by the weight $[1 + r^2/(2s)^2]^{-1/2}$, where $s$ is the scaled median absolute residual, not allowed below 0.01\,mag; the fit always runs 12 iterations. In the acceptance rule of Section~\ref{sec:method_band}, $n$ is the number of matched stars in excess of the free coefficients (the seven of the spline and one for every occupied tile but the first, whose zero point is fixed at zero because the spline already has a constant). The fit returns a single effective wavelength, not a throughput curve.
 
-\emph{Can the fit tell wavelengths apart?} A few stars spread over many tiles, or stars all of one color, would leave the residual scatter flat in wavelength. The blind tests used only the first two conditions of the acceptance rule, at least 40 stars and an uncertainty below 30\,nm; the others were added later to exclude such cases. All 73 answers on M44, all 21 on the Damon plates, and all 129 on the test plates (223 in total) meet the added conditions as well. The closest case is the red Damon plate dsr00030, with 91 stars, 69 more than its coefficients, and a margin of 13 against the 9 required; the next smallest margin is 40. We also made artificial fields from the 150 Damon and test plates with an answer. With every star given the same spectral shape, the fit contains no information on wavelength, and the original rule already gives no answer on any of the 150, because the best wavelength then jumps between bootstrap samples (uncertainties of 59\,nm or more). With only the fifth of the stars that are most alike in color (a range of 0.09\,mag in $B-R$ in the median), on the 136 plates that keep 40 stars, the original rule answers on 24 and puts two of them in the wrong band. The added conditions leave 21 answers, all in the right band.
+\emph{Can the fit tell wavelengths apart?} A few stars spread over many tiles, or stars all of one color, would leave the residual scatter flat in wavelength. The blind tests used only the first two conditions of the acceptance rule, at least 40 stars and an uncertainty below 30\,nm; the others were added later to exclude such cases. All 73 answers on M44, all 21 on the Damon plates, and all 129 on the test plates (223 in total) meet the added conditions as well. The closest case is the red Damon plate dsr00030, with 91 stars, 69 more than its coefficients, and a margin of 13 against the 9 required; the next smallest margin is 40. We also made artificial fields from the 150 Damon and test plates with an answer. With every star given the same spectral shape, the fit contains no information on wavelength, and the original rule already gives no answer on any of the 150, because the best wavelength then jumps between bootstrap samples (uncertainties of 59\,nm or more). With only the fifth of the stars that are most alike in color (a range of 0.09\,mag in $B-R$ in the median), on the 136 plates that keep 40 stars, the original rule answers on 24, and two of the answers fall in a different band than the fit to all stars of the same plate. The added conditions leave 21 answers, all in the same band as the full fit. All 24 are test plates that the full fit finds to be blue, and none has a recorded filter. This part of the test therefore shows that the answer survives a narrow range of colors, not that it is right.
 
 \emph{Selection of the M44 sample.} Sixteen of the 22 filtered M44 plates were found by their DASCH color term, which carries nearly the same information as $\lambda_{\mathrm{eff}}$. We took the deepest plates of the MC, MA, and IR series whose term lay in ranges typical of yellow or red plates (between $-1.6$ and $-0.8$), and then looked for a record of the filter. Filtered plates with ambiguous colors were therefore less likely to be included. The 76 of 77 thus measures the agreement between $\lambda_{\mathrm{eff}}$ and the archival labels, not the frequency of unrecorded filters across DASCH. The four plates that fail the acceptance rule are one yellow and three red, all of which the fit had assigned correctly.
 
@@ -567,7 +567,7 @@ These are the settings of \texttt{pilot/limit/ltpuls.py} (pulsating stars) and \
 
 \emph{Detection probability.} Equation~(\ref{eq:pdet}) was chosen on the three M44 plates of Section~\ref{sec:three} (where $V_{\mathrm{lim}}$ is 14.0 for i30090, 13.7 for rh05820, and 15.5 for mc35264), not fitted to a calibration sample. To check it we listed every asteroid that the pipeline predicts at the logged time of each of the 149 plates (at the corrected time for plates of the 1926 run) and counted those with an unmatched detection within $12\arcsec$. The same count on displaced detections, described below, gives the chance matches, which come to fewer than one in every magnitude range. More than 1\,mag brighter than $V_{\mathrm{lim}}$, 59 of 82 are seen (72\%, 95\% interval 62--81\%, resampling plates), and Equation~(\ref{eq:pdet}) expects 71\%. Between 0.5 and 1\,mag brighter, 26 of 33 are seen (79\%, 64--93\%), and 43\% are expected. Within 0.5\,mag of $V_{\mathrm{lim}}$, 113 of 168 are seen (67\%, 59--74\%), and 12\% are expected. The score therefore gives a faint match less credit, and a missing faint asteroid less blame, than it should. Counting only the plates dated correctly would inflate these numbers, because a date is more likely where asteroids were seen: on those plates the last figure is 75\%, and on all others it is 48\% (31--64\%), still well above the curve. A refitted curve might date more plates; we did not refit it, because it would have to be tested on new ones.
 
-\emph{Asteroids next to cataloged stars.} Only detections that DASCH assigns to no star can match an asteroid. An asteroid whose image touches that of a star, or that DASCH takes for the star, is therefore lost to the search, although Equation~(\ref{eq:pdet}) knows only its magnitude. The effect is large. At the logged times of the 149 plates, 179 predicted asteroids are brighter than $V_{\mathrm{lim}}$. Of the 43 that lie within $12\arcsec$ of a detection assigned to a star, 2 are matched; of the other 136, 125 are (92\%). The ceiling of 0.77 in Equation~(\ref{eq:pdet}) averages over the two groups. We reran the real and the broken searches with a rule that such an asteroid counts neither for nor against a time while it is within $12\arcsec$ of the detection of a star and has no free detection within $12\arcsec$. No outcome changes, nor with a radius of $24\arcsec$. The lead changes by more than 1 in $\ln L$ on 15 plates, by at most 3.0. On the demonstration plate rh05820, where Melpomene and Eos are hidden in this way, it rises from 42.8 to 44.6 and the time stays the same. We recommend the rule for future work.
+\emph{Asteroids next to cataloged stars.} Only detections that DASCH assigns to no star can match an asteroid. An asteroid whose image touches that of a star, or that DASCH takes for the star, is therefore lost to the search, although Equation~(\ref{eq:pdet}) knows only its magnitude. The effect is large. At the logged times of the 149 plates, 179 predicted asteroids are brighter than $V_{\mathrm{lim}}$. Of the 43 that lie within $12\arcsec$ of a detection assigned to a star, 2 are matched; of the other 136, 125 are (92\%). The ceiling of 0.77 in Equation~(\ref{eq:pdet}) averages over the two groups. We reran the real and the broken searches with two rules. In the first, an asteroid counts neither for nor against a time while it is within $12\arcsec$ of the detection of a star and has no free detection within $12\arcsec$. A match near a star, which may be a chance one, still counts. In the second, strict rule, every asteroid within $12\arcsec$ of the detection of a star is left out, matched or not. No outcome changes under either rule, nor under the first with a radius of $24\arcsec$. The lead changes by more than 1 in $\ln L$ on 15 plates in both cases, by at most 3.0 and 4.6. On the demonstration plate rh05820, where Melpomene and Eos are hidden in this way, it rises from 42.8 to 44.6 under the first rule and the time stays the same. We recommend the strict rule for future work, because what it leaves out does not depend on the outcome of the match.
 
 \emph{Asteroid positions.} The search computes positions as seen from the observatory every 3\,hr and interpolates them linearly, which ignores the curve that the rotation of Earth puts on the track. In the middle of a step the error is $0.17\arcsec$ in the median, and it exceeds the matching scale of $4\arcsec$ in 0.001\% of the steps. We reran all searches with the geocentric position interpolated and the place of the observatory added at each trial time. No outcome changes, the lead changes by at most 0.3, and the times of right dates move by at most 3\,min. We also compared the positions with JPL Horizons. At the logged times, for one asteroid brighter than $V_{\mathrm{lim}}$ drawn at random on each of 36 plates, the exact positions differ by $0.20\arcsec$ in the median and $2.0\arcsec$ at most, and the interpolated ones by $0.23\arcsec$ and $1.9\arcsec$. Close passages are another matter. For the 12 closest in all our windows (0.03 to 0.22\,au) even the exact positions are off by $4\arcsec$ in the median and $40\arcsec$ at most, so bodies that close cannot be matched reliably. With the exact positions, the rule for hidden asteroids, and templates without filtered plates (Appendix~\ref{app:robust_var}) all together, the counts are those of the clean templates alone, and the three demonstration plates keep their nights. Their times, computed as in Table~\ref{tab:three}, move by less than 1\,min, although on mc35264 the other of its two nearly equal peaks becomes the higher one.
 
@@ -594,7 +594,7 @@ The second run also replaces the DASCH positions in the two steps where they had
 
 No outcome is worse than in the first run. The gain in Test~3 is bm01114, whose DASCH positions are off by $99\arcsec$ in the median; with them corrected it is dated to the minute from four asteroids, with a lead of 11.8. The gain in Test~5 is mc28477, which had fallen just short of its best broken search and passes in about half of the redraws anyway (Appendix~\ref{app:robust_search}). The times of plates that are right in both runs move by 1\,min in the median and by at most 11\,min (b70067).
 
-Neither run is free of the logged date altogether. DASCH decides which detections are cataloged stars by comparing them with catalog positions moved to the date in the log. We confirmed this from its light curves, where the catalog position of a star follows its proper motion exactly from plate to plate. The date thus matters only for the few stars that move far (Section~\ref{sec:method_pm}), and we expect no effect on our results.
+Neither run is free of the logged date altogether. DASCH decides which detections are cataloged stars by comparing them with catalog positions moved to the date in the log. We confirmed this from its light curves, where the catalog position of a star follows its proper motion exactly from plate to plate. The date thus matters only for the few stars that move far (Section~\ref{sec:method_pm}). To see how much, we repeated the real and the broken searches with 0.26\% of the detections assigned to stars, drawn at random on each plate, treated as assigned to none; that is the share of stars that move by more than $1\arcsec$ in 10\,yr. The background of free detections then grows by 2.4\% in the median. No outcome changes, and the lead changes by more than 1 in $\ln L$ on 5 plates. With four times as many (1.04\%) the background grows by 10\%, and one right date, ir01636 of Test~2, becomes inconclusive because its lead falls from 7.8 to 2.8. The variable stars are hardly concerned: of the 1560 used, 3 move by more than $0.1\arcsec$ per year. The test covers the identification of the stars, not their photometry, which we have not rebuilt.
 
 \emph{The demonstration plates.} We sent the three plates of Section~\ref{sec:three} through the same chain without archive positions: a search window from the joint fit, our own map over the whole plate, the passband fit on that map, new asteroid lists, all three Harvard sites, strictly blind light curves, and the final reporting rule. All three are blue (426, 425, and 430\,nm) and all are reported on the right night: i30090 with a lead of 10.9 and 3 of 4 predicted asteroids, rh05820 with 42.8 and 4 of 6, and mc35264 with 49.9 and 8 of 13. Computed as in Table~\ref{tab:three}, the mid-exposures differ from the log by $+11.3 \pm 5.7$, $-1.7 \pm 15.9$, and $-10.2 \pm 6.1$\,min, against $+9.8 \pm 5.7$, $-4.2 \pm 16.0$, and $-5.0 \pm 12.6$\,min before. The 95\% sets are wider at first, because the joint fit gives larger errors on these plates than the tile model did: they shrink from 5.9\,yr to 396\,d, 168\,d, 49\,d, and 22\,min for i30090; from 12.7\,yr to 820\,d, 23\,hr, 35\,min, and 30\,min for rh05820; and from 2.2\,yr to 158\,d, 26\,d, 5.2\,d, and 20\,min for mc35264. In two cases a set just misses the logged time, by 6\,min: the one of rh05820 from pulsating stars alone, and the final one of mc35264. As for how these plates were chosen, i30090 and rh05820 were known from earlier work to contain asteroids, and mc35264 was taken for its depth.
 
@@ -606,7 +606,7 @@ Neither run is free of the logged date altogether. DASCH decides which detection
 
 \emph{Random draws in the broken searches.} The likelihood curve of each star is shifted by its own random amount in steps of 10\,min, and the part pushed past one end of the window re-enters at the other. This keeps the pattern of likely and unlikely times of each star but breaks the agreement between stars. It needs a window much longer than 40\,d; the shortest in our tests is 2.0\,yr. The random seed is fixed by the plate name and the reflection. For each plate we drew 20 new sets of 15 broken searches. Of the 2980 repeats, 20 (0.7\%) change an outcome, on 8 plates. Seven of these plates were reported and drop out in 1 to 3 of their 20 repeats; one of the seven is rh09547, the single wrong date. The eighth, mc28477 of Test~5, was inconclusive because its peak (7.2) fell just short of the best broken search (7.3), and it is reported, correctly, in 9 of 20 repeats. The number of right dates ranges over 12--13, 14--15, 18, 8--9, and 11--13 for Tests~1 to~5, against 13, 15, 18, 9, and 12 as run.
 
-\emph{Rival times in the same night.} For the 67 right dates the best time leads every time between 1 and 6\,hr away by 19.9 in $\ln L$ in the median. The lead is below 4 on one of them, rh08069 of Test~2, where a time 1.0\,hr earlier comes within 2.8; the reported time is 19\,min from the log. The one wrong date is not affected. The 95\% set of times within 6\,hr of the best is 22\,min long in the median and at most 83\,min, always in one piece. It contains the logged time on 60 of the 67 plates (90\%, 95\% interval 80--96\%), and on 65 it comes within 5\,min of it, so as an error it is about right or slightly too short. For the three demonstration plates, in their run without archive positions (Appendix~\ref{app:robust_ast}), the lead inside the night is 25 (i30090), 18 (rh05820), and 58 (mc35264), so the quoted times have no rival an hour or more away. On mc35264 the 95\% set is two intervals, 18\,min in total within 33\,min, from the two nearly equal peaks noted in Table~\ref{tab:three}.
+\emph{Rival times in the same night.} For the 67 right dates the best time leads every time between 1 and 6\,hr away by 19.9 in $\ln L$ in the median. The lead is below 4 on one of them, rh08069 of Test~2, where a time 1.0\,hr earlier comes within 2.8; the reported time is 19\,min from the log. The one wrong date is not affected. The 95\% set of times within 6\,hr of the best is 22\,min long in the median and at most 83\,min, always in one piece. It contains the logged time on 60 of the 67 plates (90\%, 95\% interval 80--96\%), and on 65 it comes within 5\,min of it, so as an error it is about right or slightly too short. The set is conditional on the night. In the simplified model, the 6\,hr around the best time hold more than 95\% of the probability of the whole search window on 65 of the 67 plates, and 85\% and 87\% on the other two (md11701 and ir00257). For the three demonstration plates, in their run without archive positions (Appendix~\ref{app:robust_ast}), the lead inside the night is 25 (i30090), 18 (rh05820), and 58 (mc35264), so the quoted times have no rival an hour or more away. On mc35264 the 95\% set is two intervals, 18\,min in total within 33\,min, from the two nearly equal peaks noted in Table~\ref{tab:three}.
 
 \subsection{Bookkeeping of the Blind Tests}\label{app:tests_detail}
 
@@ -673,7 +673,7 @@ This appendix documents the detailed plate-by-plate verification of the 1926 MF 
 \end{itemize}
 Forty-six plates are individually confirmed by sky clocks (\textbf{V}, \textbf{E}, or \textbf{A}, with 23 having both \textbf{V} and \textbf{E}); 17 additional plates carry weaker \textbf{v} or \textbf{e} support. Julian dates on the jackets confirm 7 more (\textbf{J}). For the remaining 829 plates, the correction rests on unbroken series continuity (\textbf{C}): the evidence shows that the telescope was at Arequipa and that DASCH used the longitude of Bloemfontein, but not that each logged date and time is otherwise free of error. Their corrected times are provisional. Seven of those 829 contained variables that were indecisive, and on one plate (mf10455), two eclipsing binaries weakly favored the logged time ($\Delta\ln L = 2.0$).
 
-\emph{Original jackets.} With rules fixed in advance, we drew 35 plates at random from the 836 that had only continuity as evidence, passing over six that have no jacket photograph, and recorded the date, exposure length, and position on each jacket before looking at the values in DASCH. The night agrees with DASCH on all 34 dated jackets (100\%, 95\% interval 90--100\%); the jacket of mf10731 has no date. Exposure lengths agree on 34 of 35 (mf10245 reads 15\,min where DASCH has 45), and positions agree within $2\degr$ on 34, once an overwritten declination on mf10458 is read as $-53.8\degr$; the jacket of mf10848 is $2.6\degr$ off. The draw was also meant to include plates after the 32-day gap, but none of the eight there that lack sky evidence has a jacket photograph. Jackets give no start time, so they confirm nights, not hours.
+\emph{Original jackets.} With rules fixed in advance, we drew 35 plates at random from the 836 that had only continuity as evidence, passing over six that have no jacket photograph, and recorded the date, exposure length, and position on each jacket before looking at the values in DASCH. The night agrees with DASCH on all 34 dated jackets (100\%, 95\% interval 90--100\%); the jacket of mf10731 has no date. Exposure lengths agree on 34 of 35 (mf10245 reads 15\,min where DASCH has 45; the logbook, described next, also has 45\,min, so the jacket is in error), and positions agree within $2\degr$ on 34, once an overwritten declination on mf10458 is read as $-53.8\degr$; the jacket of mf10848 is $2.6\degr$ off. The draw was also meant to include plates after the 32-day gap, but none of the eight there that lack sky evidence has a jacket photograph. Jackets give no start time, so they confirm nights, not hours.
 
 \emph{Original logbook.} After the jackets had been read, we found scans of the record book of the telescope on the Plate Stacks server (Book~12, pp.~30--135). It lists the local sidereal time at which each exposure started. We read those times for the same 35 plates and for all ten of December 1926, again before comparing. All 45 equal the start time in DASCH, converted back to sidereal time with the longitude of Bloemfontein, to within 0.6\,min (95\% interval 90--100\% for the random sample). The original pages are at \url{http://tdc-www.harvard.edu/plates/mf/logs/12b/}, where file \texttt{mf12b\_0030.jpg} shows pages 30 and 31. The scans belong to Harvard, so we link to them and do not redistribute them; our readings and the checksums of the scans are in \texttt{pilot/results/mf/logbook/}.
 
@@ -691,362 +691,549 @@ Forty-six plates are individually confirmed by sky clocks (\textbf{V}, \textbf{E
 
 \clearpage
 
-\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
 \caption{1926 MF Series Plates with Corrected Mid-Exposure Times\label{tab:mf}}
-\begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
-MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
-10104 & 04-04 18:58 & 04-05 01:29 & S C & 10170 & 05-04 20:32 & 05-05 03:03 & S C & 10236 & 05-13 20:19 & 05-14 02:50 & S C\\
-10105 & 04-05 18:45 & 04-06 01:16 & S C & 10171 & 05-04 21:22 & 05-05 03:53 & S C & 10237 & 05-13 21:09 & 05-14 03:40 & S C\\
-10106 & 04-05 22:49 & 04-06 05:20 & s C & 10172 & 05-04 22:12 & 05-05 04:42 & S C & 10238 & 05-13 21:59 & 05-14 04:30 & S C\\
-10107 & 04-06 19:45 & 04-07 02:15 & s C & 10173 & 05-04 23:02 & 05-05 05:32 & S C & 10239 & 05-13 22:49 & 05-14 05:19 & S C\\
-10108 & 04-06 22:19 & 04-07 04:49 & s C & 10174 & 05-05 17:14 & 05-05 23:44 & S C & 10240 & 05-13 23:41 & 05-14 06:12 & S C\\
-10109 & 04-10 17:46 & 04-11 00:17 & s C & 10175 & 05-05 18:01 & 05-06 00:32 & S C & 10241 & 05-14 17:06 & 05-14 23:36 & S C\\
-10110 & 04-10 21:06 & 04-11 03:37 & s C & 10176 & 05-05 18:49 & 05-06 01:20 & S C & 10242 & 05-14 17:56 & 05-15 00:26 & S C\\
-10111 & 04-12 18:39 & 04-13 01:09 & s C & 10177 & 05-05 19:37 & 05-06 02:08 & S C & 10243 & 05-14 18:47 & 05-15 01:18 & S C\\
-10112 & 04-12 21:17 & 04-13 03:47 & s C & 10178 & 05-05 20:25 & 05-06 02:56 & S C & 10244 & 05-14 19:35 & 05-15 02:06 & S C\\
-10113 & 04-14 18:32 & 04-15 01:03 & s C & 10179 & 05-05 21:13 & 05-06 03:44 & S C & 10245 & 05-14 20:26 & 05-15 02:56 & S C\\
-10114 & 04-14 19:48 & 04-15 02:19 & S C & 10180 & 05-05 22:01 & 05-06 04:32 & S C & 10246 & 05-14 21:15 & 05-15 03:46 & S C\\
-10115 & 04-14 20:59 & 04-15 03:30 & S C & 10181 & 05-05 22:55 & 05-06 05:25 & S C & 10247 & 05-14 22:05 & 05-15 04:36 & S C\\
-10116 & 04-16 17:23 & 04-16 23:53 & S C & 10182 & 05-05 23:44 & 05-06 06:14 & S C & 10248 & 05-14 22:55 & 05-15 05:26 & S C\\
-10117 & 04-16 18:10 & 04-17 00:41 & S C & 10183 & 05-06 17:12 & 05-06 23:42 & S C & 10249 & 05-14 23:45 & 05-15 06:16 & S C\\
-10118 & 04-16 18:58 & 04-17 01:29 & S C & 10184 & 05-06 18:02 & 05-07 00:32 & S C & 10250 & 05-15 17:06 & 05-15 23:37 & S C\\
-10119 & 04-16 19:46 & 04-17 02:17 & S C & 10185 & 05-06 18:51 & 05-07 01:22 & S C & 10251 & 05-15 17:53 & 05-16 00:24 & S C\\
-10120 & 04-16 20:34 & 04-17 03:05 & S C & 10186 & 05-06 20:28 & 05-07 02:59 & S C & 10252 & 05-15 18:40 & 05-16 01:11 & S C\\
-10121 & 04-16 21:23 & 04-17 03:54 & S C & 10187 & 05-06 21:43 & 05-07 04:14 & S C & 10253 & 05-15 19:27 & 05-16 01:58 & S C\\
-10122 & 04-16 22:11 & 04-17 04:41 & S C & 10188 & 05-06 22:34 & 05-07 05:05 & S C & 10254 & 05-15 20:14 & 05-16 02:44 & S C\\
-10123 & 04-16 23:00 & 04-17 05:30 & S C & 10189 & 05-06 23:44 & 05-07 06:14 & S C & 10255 & 05-15 21:01 & 05-16 03:31 & S C\\
-10124 & 04-17 17:19 & 04-17 23:49 & S C & 10190 & 05-07 00:33 & 05-07 07:04 & S C & 10256 & 05-15 21:47 & 05-16 04:18 & S C\\
-10125 & 04-17 18:05 & 04-18 00:36 & S C & 10191 & 05-07 17:08 & 05-07 23:39 & S C & 10257 & 05-17 17:08 & 05-17 23:39 & S C\\
-10126 & 04-17 18:52 & 04-18 01:23 & S C & 10192 & 05-07 17:58 & 05-08 00:28 & S C & 10258 & 05-17 17:55 & 05-18 00:26 & S C\\
-10127 & 04-17 19:40 & 04-18 02:11 & S C & 10193 & 05-07 18:45 & 05-08 01:16 & S C & 10259 & 05-17 18:43 & 05-18 01:14 & S C\\
-10128 & 04-17 20:28 & 04-18 02:59 & S C & 10194 & 05-07 19:34 & 05-08 02:05 & S C & 10260 & 05-17 19:31 & 05-18 02:02 & S C\\
-10129 & 04-17 21:16 & 04-18 03:47 & S C & 10195 & 05-07 20:27 & 05-08 02:58 & S C & 10261 & 05-17 20:18 & 05-18 02:49 & S C\\
-10130 & 04-17 22:04 & 04-18 04:35 & S C & 10196 & 05-07 21:20 & 05-08 03:51 & S C & 10262 & 05-17 21:06 & 05-18 03:36 & S C\\
-10131 & 04-17 22:52 & 04-18 05:22 & S C & 10197 & 05-07 22:16 & 05-08 04:47 & S C & 10263 & 05-17 21:53 & 05-18 04:23 & S C\\
-10132 & 04-17 23:46 & 04-18 06:17 & S C & 10198 & 05-07 23:09 & 05-08 05:40 & S C & 10264 & 05-17 22:40 & 05-18 05:11 & S C\\
-10133 & 04-18 00:37 & 04-18 07:08 & S C & 10199 & 05-08 17:09 & 05-08 23:40 & S C & 10265 & 05-17 23:29 & 05-18 06:00 & S C\\
-10134 & 04-18 01:30 & 04-18 08:00 & S C & 10200 & 05-08 17:59 & 05-09 00:29 & S C & 10266 & 05-18 00:19 & 05-18 06:50 & S C\\
-10135 & 04-18 02:02 & 04-18 08:32 & S C & 10201 & 05-08 18:47 & 05-09 01:17 & S C & 10267 & 05-18 21:39 & 05-19 04:09 & S C\\
-10136 & 04-18 02:26 & 04-18 08:56 & S C & 10202 & 05-08 19:34 & 05-09 02:05 & S C & 10268 & 05-18 22:29 & 05-19 04:59 & S C\\
-10137 & 04-20 22:42 & 04-21 05:13 & S C & 10203 & 05-08 20:23 & 05-09 02:54 & S C & 10269 & 05-18 23:19 & 05-19 05:50 & S C\\
-10138 & 04-20 23:33 & 04-21 06:03 & S C & 10204 & 05-08 21:12 & 05-09 03:43 & S C & 10270 & 05-19 00:09 & 05-19 06:40 & S C\\
-10139 & 04-21 00:23 & 04-21 06:53 & S C & 10205 & 05-08 22:00 & 05-09 04:31 & S C & 10271 & 05-19 00:59 & 05-19 07:30 & S C\\
-10140 & 04-21 01:12 & 04-21 07:43 & S C & 10206 & 05-08 22:49 & 05-09 05:20 & S C & 10272 & 05-19 01:49 & 05-19 08:20 & S C\\
-10141 & 04-21 02:02 & 04-21 08:33 & S C & 10207 & 05-08 23:38 & 05-09 06:08 & S C & 10273 & 05-19 02:39 & 05-19 09:10 & S C\\
-10142 & 04-21 02:52 & 04-21 09:23 & S C & 10208 & 05-10 17:01 & 05-10 23:32 & S C & 10274 & 05-19 03:29 & 05-19 09:59 & S C\\
-10143 & 04-21 23:36 & 04-22 06:07 & S C & 10209 & 05-10 17:52 & 05-11 00:23 & S C & 10275 & 05-19 22:50 & 05-20 05:20 & S C\\
-10144 & 04-22 00:30 & 04-22 07:00 & S C & 10210 & 05-10 18:43 & 05-11 01:13 & S C & 10276 & 05-19 23:36 & 05-20 06:07 & S C\\
-10145 & 04-22 01:20 & 04-22 07:51 & S C & 10211 & 05-10 19:34 & 05-11 02:04 & S C & 10277 & 05-20 00:23 & 05-20 06:54 & S C\\
-10146 & 04-22 02:13 & 04-22 08:44 & S C & 10212 & 05-10 20:25 & 05-11 02:56 & S C & 10278 & 05-20 01:10 & 05-20 07:41 & S C\\
-10147 & 04-22 03:09 & 04-22 09:40 & S C & 10213 & 05-10 21:18 & 05-11 03:49 & S C & 10279 & 05-20 01:57 & 05-20 08:28 & S C\\
-10148 & 04-25 03:08 & 04-25 09:39 & S C & 10214 & 05-10 22:15 & 05-11 04:46 & S C & 10280 & 05-20 02:44 & 05-20 09:15 & S C\\
-10149 & 04-29 17:12 & 04-29 23:43 & S C & 10215 & 05-10 23:14 & 05-11 05:45 & S C & 10281 & 05-20 23:31 & 05-21 06:02 & S C\\
-10150 & 04-29 18:08 & 04-30 00:39 & S C & 10216 & 05-11 16:57 & 05-11 23:28 & S C & 10282 & 05-21 00:20 & 05-21 06:51 & S C\\
-10151 & 04-30 17:15 & 04-30 23:46 & S C & 10217 & 05-11 17:47 & 05-12 00:18 & S C & 10283 & 05-21 01:08 & 05-21 07:39 & S C\\
-10152 & 04-30 18:27 & 05-01 00:58 & S C & 10218 & 05-11 18:37 & 05-12 01:07 & S C & 10284 & 05-21 01:56 & 05-21 08:27 & S C\\
-10153 & 04-30 19:15 & 05-01 01:46 & S C & 10219 & 05-11 19:28 & 05-12 01:58 & S C & 10285 & 05-21 02:44 & 05-21 09:15 & S C\\
-10154 & 04-30 20:03 & 05-01 02:34 & S C & 10220 & 05-11 20:17 & 05-12 02:48 & S C & 10286 & 05-23 01:21 & 05-23 07:52 & S C\\
-10155 & 05-01 17:09 & 05-01 23:40 & S C & 10221 & 05-11 21:07 & 05-12 03:38 & S C & 10287 & 05-23 02:12 & 05-23 08:43 & S C\\
-10156 & 05-01 18:06 & 05-02 00:37 & S C & 10222 & 05-11 21:57 & 05-12 04:28 & S C & 10288 & 05-23 03:02 & 05-23 09:33 & S C\\
-10157 & 05-01 19:01 & 05-02 01:32 & S C & 10223 & 05-11 22:47 & 05-12 05:18 & S C & 10289 & 05-29 16:56 & 05-29 23:27 & S C\\
-10158 & 05-01 19:57 & 05-02 02:28 & S C & 10224 & 05-12 16:58 & 05-12 23:29 & S C & 10290 & 05-29 17:47 & 05-30 00:18 & S C\\
-10159 & 05-03 17:06 & 05-03 23:36 & S C & 10225 & 05-12 17:49 & 05-13 00:20 & S C & 10291 & 05-31 17:03 & 05-31 23:34 & S C\\
-10160 & 05-03 18:00 & 05-04 00:31 & S C & 10226 & 05-12 18:39 & 05-13 01:10 & S C & 10292 & 05-31 17:52 & 06-01 00:23 & S C\\
-10161 & 05-03 18:58 & 05-04 01:29 & S C & 10227 & 05-12 19:29 & 05-13 01:59 & S C & 10293 & 05-31 18:41 & 06-01 01:12 & S C\\
-10162 & 05-03 19:54 & 05-04 02:25 & S C & 10228 & 05-12 20:19 & 05-13 02:49 & S C & 10294 & 05-31 19:30 & 06-01 02:00 & S C\\
-10163 & 05-03 20:49 & 05-04 03:20 & S C & 10229 & 05-12 21:08 & 05-13 03:39 & S C & 10295 & 05-31 20:25 & 06-01 02:55 & S C\\
-10164 & 05-03 21:42 & 05-04 04:13 & S C & 10230 & 05-12 21:58 & 05-13 04:29 & S C & 10296 & 06-01 17:04 & 06-01 23:35 & S C\\
-10165 & 05-03 22:47 & 05-04 05:17 & S C & 10231 & 05-12 22:48 & 05-13 05:19 & S C & 10297 & 06-01 17:54 & 06-02 00:25 & S C\\
-10166 & 05-04 17:16 & 05-04 23:46 & S C & 10232 & 05-13 17:02 & 05-13 23:33 & S C & 10298 & 06-01 18:43 & 06-02 01:14 & S C\\
-10167 & 05-04 18:04 & 05-05 00:35 & S C & 10233 & 05-13 17:52 & 05-14 00:23 & S C & 10299 & 06-01 19:32 & 06-02 02:03 & S C\\
-10168 & 05-04 18:53 & 05-05 01:24 & S C & 10234 & 05-13 18:42 & 05-14 01:13 & S C & 10300 & 06-01 20:21 & 06-02 02:51 & S C\\
-10169 & 05-04 19:43 & 05-05 02:14 & S C & 10235 & 05-13 19:32 & 05-14 02:02 & S C & 10301 & 06-01 21:10 & 06-02 03:40 & S C\\
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10104 & 04-04 18:58 & 04-05 01:29 & S C & 10154 & 04-30 20:03 & 05-01 02:34 & S C\\
+10105 & 04-05 18:45 & 04-06 01:16 & S C & 10155 & 05-01 17:09 & 05-01 23:40 & S C\\
+10106 & 04-05 22:49 & 04-06 05:20 & s C & 10156 & 05-01 18:06 & 05-02 00:37 & S C\\
+10107 & 04-06 19:45 & 04-07 02:15 & s C & 10157 & 05-01 19:01 & 05-02 01:32 & S C\\
+10108 & 04-06 22:19 & 04-07 04:49 & s C & 10158 & 05-01 19:57 & 05-02 02:28 & S C\\[2.5pt]
+10109 & 04-10 17:46 & 04-11 00:17 & s C & 10159 & 05-03 17:06 & 05-03 23:36 & S C\\
+10110 & 04-10 21:06 & 04-11 03:37 & s C & 10160 & 05-03 18:00 & 05-04 00:31 & S C\\
+10111 & 04-12 18:39 & 04-13 01:09 & s C & 10161 & 05-03 18:58 & 05-04 01:29 & S C\\
+10112 & 04-12 21:17 & 04-13 03:47 & s C & 10162 & 05-03 19:54 & 05-04 02:25 & S C\\
+10113 & 04-14 18:32 & 04-15 01:03 & s C & 10163 & 05-03 20:49 & 05-04 03:20 & S C\\[2.5pt]
+10114 & 04-14 19:48 & 04-15 02:19 & S C & 10164 & 05-03 21:42 & 05-04 04:13 & S C\\
+10115 & 04-14 20:59 & 04-15 03:30 & S C & 10165 & 05-03 22:47 & 05-04 05:17 & S C\\
+10116 & 04-16 17:23 & 04-16 23:53 & S C & 10166 & 05-04 17:16 & 05-04 23:46 & S C\\
+10117 & 04-16 18:10 & 04-17 00:41 & S C & 10167 & 05-04 18:04 & 05-05 00:35 & S C\\
+10118 & 04-16 18:58 & 04-17 01:29 & S C & 10168 & 05-04 18:53 & 05-05 01:24 & S C\\[2.5pt]
+10119 & 04-16 19:46 & 04-17 02:17 & S C & 10169 & 05-04 19:43 & 05-05 02:14 & S C\\
+10120 & 04-16 20:34 & 04-17 03:05 & S C & 10170 & 05-04 20:32 & 05-05 03:03 & S C\\
+10121 & 04-16 21:23 & 04-17 03:54 & S C & 10171 & 05-04 21:22 & 05-05 03:53 & S C\\
+10122 & 04-16 22:11 & 04-17 04:41 & S C & 10172 & 05-04 22:12 & 05-05 04:42 & S C\\
+10123 & 04-16 23:00 & 04-17 05:30 & S C & 10173 & 05-04 23:02 & 05-05 05:32 & S C\\[2.5pt]
+10124 & 04-17 17:19 & 04-17 23:49 & S C & 10174 & 05-05 17:14 & 05-05 23:44 & S C\\
+10125 & 04-17 18:05 & 04-18 00:36 & S C & 10175 & 05-05 18:01 & 05-06 00:32 & S C\\
+10126 & 04-17 18:52 & 04-18 01:23 & S C & 10176 & 05-05 18:49 & 05-06 01:20 & S C\\
+10127 & 04-17 19:40 & 04-18 02:11 & S C & 10177 & 05-05 19:37 & 05-06 02:08 & S C\\
+10128 & 04-17 20:28 & 04-18 02:59 & S C & 10178 & 05-05 20:25 & 05-06 02:56 & S C\\[2.5pt]
+10129 & 04-17 21:16 & 04-18 03:47 & S C & 10179 & 05-05 21:13 & 05-06 03:44 & S C\\
+10130 & 04-17 22:04 & 04-18 04:35 & S C & 10180 & 05-05 22:01 & 05-06 04:32 & S C\\
+10131 & 04-17 22:52 & 04-18 05:22 & S C & 10181 & 05-05 22:55 & 05-06 05:25 & S C\\
+10132 & 04-17 23:46 & 04-18 06:17 & S C & 10182 & 05-05 23:44 & 05-06 06:14 & S C\\
+10133 & 04-18 00:37 & 04-18 07:08 & S C & 10183 & 05-06 17:12 & 05-06 23:42 & S C\\[2.5pt]
+10134 & 04-18 01:30 & 04-18 08:00 & S C & 10184 & 05-06 18:02 & 05-07 00:32 & S C\\
+10135 & 04-18 02:02 & 04-18 08:32 & S C & 10185 & 05-06 18:51 & 05-07 01:22 & S C\\
+10136 & 04-18 02:26 & 04-18 08:56 & S C & 10186 & 05-06 20:28 & 05-07 02:59 & S C\\
+10137 & 04-20 22:42 & 04-21 05:13 & S C & 10187 & 05-06 21:43 & 05-07 04:14 & S C\\
+10138 & 04-20 23:33 & 04-21 06:03 & S C & 10188 & 05-06 22:34 & 05-07 05:05 & S C\\[2.5pt]
+10139 & 04-21 00:23 & 04-21 06:53 & S C & 10189 & 05-06 23:44 & 05-07 06:14 & S C\\
+10140 & 04-21 01:12 & 04-21 07:43 & S C & 10190 & 05-07 00:33 & 05-07 07:04 & S C\\
+10141 & 04-21 02:02 & 04-21 08:33 & S C & 10191 & 05-07 17:08 & 05-07 23:39 & S C\\
+10142 & 04-21 02:52 & 04-21 09:23 & S C & 10192 & 05-07 17:58 & 05-08 00:28 & S C\\
+10143 & 04-21 23:36 & 04-22 06:07 & S C & 10193 & 05-07 18:45 & 05-08 01:16 & S C\\[2.5pt]
+10144 & 04-22 00:30 & 04-22 07:00 & S C & 10194 & 05-07 19:34 & 05-08 02:05 & S C\\
+10145 & 04-22 01:20 & 04-22 07:51 & S C & 10195 & 05-07 20:27 & 05-08 02:58 & S C\\
+10146 & 04-22 02:13 & 04-22 08:44 & S C & 10196 & 05-07 21:20 & 05-08 03:51 & S C\\
+10147 & 04-22 03:09 & 04-22 09:40 & S C & 10197 & 05-07 22:16 & 05-08 04:47 & S C\\
+10148 & 04-25 03:08 & 04-25 09:39 & S C & 10198 & 05-07 23:09 & 05-08 05:40 & S C\\[2.5pt]
+10149 & 04-29 17:12 & 04-29 23:43 & S C & 10199 & 05-08 17:09 & 05-08 23:40 & S C\\
+10150 & 04-29 18:08 & 04-30 00:39 & S C & 10200 & 05-08 17:59 & 05-09 00:29 & S C\\
+10151 & 04-30 17:15 & 04-30 23:46 & S C & 10201 & 05-08 18:47 & 05-09 01:17 & S C\\
+10152 & 04-30 18:27 & 05-01 00:58 & S C & 10202 & 05-08 19:34 & 05-09 02:05 & S C\\
+10153 & 04-30 19:15 & 05-01 01:46 & S C & 10203 & 05-08 20:23 & 05-09 02:54 & S C\\
 \hline\end{tabular}
 \par\smallskip\begin{minipage}{0.93\textwidth}\footnotesize Times are given as month-day and hour:minute (UT) of mid-exposure for 1926. Logged times are those in DASCH as of 2026 December~25. Evidence codes are defined in Appendix~\ref{app:mf}. A number after a slash counts exposures on one plate. $^{\ast}$~The jacket notes a second exposure the next evening on the same glass; the time is for the first. $^{\dagger}$~DASCH lists this second exposure, but the jacket does not, so we give no corrected time. $^{\ddagger}$~Taken after the gap of November 1926. We assume Arequipa; at Chuquicamata the time would be 10.4\,min earlier.\end{minipage}
 \end{table}
-\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
-\begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
-MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
-10302 & 06-02 17:05 & 06-02 23:36 & S C & 10375 & 06-15 20:13 & 06-16 02:44 & S C & 10448 & 07-03 22:00 & 07-04 04:31 & S C\\
-10303 & 06-02 17:54 & 06-03 00:25 & S C & 10376 & 06-15 21:00 & 06-16 03:31 & S C & 10449 & 07-03 22:49 & 07-04 05:20 & S C E\\
-10304 & 06-02 18:43 & 06-03 01:14 & S C & 10377 & 06-15 21:47 & 06-16 04:18 & S C & 10450 & 07-05 17:03 & 07-05 23:34 & S C\\
-10305 & 06-02 19:30 & 06-03 02:01 & S C & 10378 & 06-15 22:36 & 06-16 05:07 & S C V E & 10451 & 07-05 17:52 & 07-06 00:23 & S C\\
-10306 & 06-02 20:21 & 06-03 02:51 & S C & 10379 & 06-15 23:25 & 06-16 05:56 & S C & 10452 & 07-05 18:41 & 07-06 01:12 & S C\\
-10307 & 06-02 21:10 & 06-03 03:40 & S C & 10380 & 06-16 23:03 & 06-17 05:34 & S C & 10453 & 07-05 19:30 & 07-06 02:01 & S C\\
-10308 & 06-02 21:58 & 06-03 04:29 & S C & 10381 & 06-16 23:52 & 06-17 06:23 & S C & 10454 & 07-05 20:19 & 07-06 02:49 & S C\\
-10309 & 06-03 17:06 & 06-03 23:37 & S C & 10382 & 06-17 00:41 & 06-17 07:12 & S C & 10455 & 07-05 21:07 & 07-06 03:38 & S C\\
-10310 & 06-03 17:53 & 06-04 00:24 & S C & 10383 & 06-17 01:30 & 06-17 08:01 & S C & 10456 & 07-05 21:56 & 07-06 04:27 & S C\\
-10311 & 06-03 18:40 & 06-04 01:11 & S C & 10384 & 06-17 02:02 & 06-17 08:33 & S C & 10457 & 07-05 22:45 & 07-06 05:16 & S C\\
-10312 & 06-03 19:27 & 06-04 01:58 & S C & 10385 & 06-17 02:16 & 06-17 08:47 & S C & 10458 & 07-06 17:02 & 07-06 23:33 & S C\\
-10313 & 06-03 20:14 & 06-04 02:45 & S C & 10386 & 06-17 02:30 & 06-17 09:01 & S C & 10459 & 07-06 17:51 & 07-07 00:22 & S C\\
-10314 & 06-03 21:01 & 06-04 03:31 & S C & 10387 & 06-17 02:44 & 06-17 09:15 & S C & 10460 & 07-06 18:40 & 07-07 01:11 & S C\\
-10315 & 06-03 21:48 & 06-04 04:18 & S C & 10388 & 06-17 02:58 & 06-17 09:29 & S C & 10461 & 07-06 19:29 & 07-07 02:00 & S C\\
-10316 & 06-04 17:07 & 06-04 23:38 & S C & 10389 & 06-17 22:47 & 06-18 05:17 & S C & 10462 & 07-06 20:18 & 07-07 02:48 & S C\\
-10317 & 06-04 17:54 & 06-05 00:25 & S C & 10390 & 06-17 23:23 & 06-18 05:54 & S C & 10463 & 07-06 21:07 & 07-07 03:37 & S C v\\
-10318 & 06-04 18:42 & 06-05 01:13 & S C & 10391 & 06-18 00:12 & 06-18 06:43 & S C & 10464 & 07-06 21:55 & 07-07 04:26 & S C V E\\
-10319 & 06-04 19:30 & 06-05 02:01 & S C & 10392 & 06-18 01:01 & 06-18 07:32 & S C & 10465 & 07-06 22:44 & 07-07 05:15 & S C\\
-10320 & 06-04 20:18 & 06-05 02:49 & S C & 10393 & 06-18 01:50 & 06-18 08:20 & S C & 10466 & 07-07 16:59 & 07-07 23:30 & S C\\
-10321 & 06-04 21:05 & 06-05 03:35 & S C & 10394 & 06-18 02:26 & 06-18 08:57 & S C & 10467 & 07-07 17:48 & 07-08 00:19 & S C\\
-10322 & 06-04 21:53 & 06-05 04:23 & S C & 10395 & 06-18 02:45 & 06-18 09:16 & S C & 10468 & 07-07 18:37 & 07-08 01:08 & S C\\
-10323 & 06-04 22:40 & 06-05 05:11 & S C & 10396 & 06-18 02:59 & 06-18 09:30 & S C & 10469 & 07-07 19:26 & 07-08 01:57 & S C\\
-10324 & 06-05 17:03 & 06-05 23:34 & S C & 10397 & 06-18 23:05 & 06-19 05:36 & S C & 10470 & 07-07 20:15 & 07-08 02:45 & S C\\
-10325 & 06-05 17:51 & 06-06 00:22 & S C & 10398 & 06-19 23:17 & 06-20 05:48 & S C & 10471 & 07-07 21:04 & 07-08 03:34 & S C\\
-10326 & 06-05 18:38 & 06-06 01:09 & S C & 10399 & 06-20 00:06 & 06-20 06:37 & S C & 10472 & 07-07 21:52 & 07-08 04:23 & S C\\
-10327 & 06-05 19:26 & 06-06 01:57 & S C & 10400 & 06-20 00:55 & 06-20 07:26 & S C & 10473 & 07-07 22:41 & 07-08 05:12 & S C\\
-10328 & 06-05 20:14 & 06-06 02:45 & S C & 10401 & 06-20 01:44 & 06-20 08:15 & S C & 10474 & 07-08 17:05 & 07-08 23:36 & S C\\
-10329 & 06-05 21:01 & 06-06 03:32 & S C & 10402 & 06-20 02:15 & 06-20 08:46 & S C & 10475 & 07-08 17:54 & 07-09 00:25 & S C\\
-10330 & 06-05 21:48 & 06-06 04:18 & S C & 10403 & 06-20 02:29 & 06-20 09:00 & S C & 10476 & 07-08 18:43 & 07-09 01:14 & S C\\
-10331 & 06-05 22:37 & 06-06 05:07 & S C & 10404 & 06-20 02:43 & 06-20 09:14 & S C & 10477 & 07-08 19:32 & 07-09 02:03 & S C\\
-10332 & 06-05 23:24 & 06-06 05:55 & S C & 10405 & 06-20 02:57 & 06-20 09:28 & S C & 10478 & 07-08 20:21 & 07-09 02:52 & S C\\
-10333 & 06-07 17:06 & 06-07 23:36 & S C & 10406 & 06-20 03:11 & 06-20 09:42 & S C & 10479 & 07-08 21:10 & 07-09 03:40 & S C v e\\
-10334 & 06-07 17:55 & 06-08 00:26 & S C & 10407 & 06-22 01:40 & 06-22 08:11 & S C & 10480 & 07-08 21:59 & 07-09 04:29 & S C V E\\
-10335 & 06-07 18:44 & 06-08 01:15 & S C & 10408 & 06-22 01:54 & 06-22 08:25 & S C & 10481 & 07-08 22:47 & 07-09 05:18 & S C E\\
-10336 & 06-07 19:33 & 06-08 02:04 & S C & 10409 & 06-22 02:08 & 06-22 08:39 & S C & 10482 & 07-09 17:05 & 07-09 23:36 & S C\\
-10337 & 06-07 20:22 & 06-08 02:53 & S C & 10410 & 06-22 02:22 & 06-22 08:53 & S C & 10483 & 07-09 17:54 & 07-10 00:25 & S C\\
-10338 & 06-07 21:11 & 06-08 03:42 & S C & 10411 & 06-22 02:36 & 06-22 09:07 & S C & 10484 & 07-09 18:43 & 07-10 01:14 & S C\\
-10339 & 06-11 17:00 & 06-11 23:31 & S C & 10412 & 06-22 02:50 & 06-22 09:21 & S C & 10485 & 07-09 19:32 & 07-10 02:03 & S C\\
-10340 & 06-11 17:49 & 06-12 00:19 & S C & 10413 & 06-22 03:05 & 06-22 09:35 & S C & 10486 & 07-09 20:21 & 07-10 02:52 & S C\\
-10341 & 06-11 18:38 & 06-12 01:08 & S C & 10414 & 06-28 17:13 & 06-28 23:43 & S C & 10487 & 07-09 21:10 & 07-10 03:40 & S C e\\
-10342 & 06-11 19:26 & 06-12 01:57 & S C & 10415 & 06-28 18:02 & 06-29 00:32 & S C & 10488 & 07-09 21:59 & 07-10 04:29 & S C\\
-10343 & 06-11 20:15 & 06-12 02:46 & S C & 10416 & 06-28 18:50 & 06-29 01:21 & S C & 10489 & 07-09 22:47 & 07-10 05:18 & S C\\
-10344 & 06-11 21:04 & 06-12 03:35 & S C & 10417 & 06-29 17:09 & 06-29 23:40 & S C & 10490 & 07-10 17:42 & 07-11 00:13 & S C\\
-10345 & 06-11 21:53 & 06-12 04:24 & S C & 10418 & 06-29 17:58 & 06-30 00:28 & S C & 10491 & 07-10 18:31 & 07-11 01:02 & S C\\
-10346 & 06-11 22:42 & 06-12 05:13 & S C & 10419 & 06-29 18:47 & 06-30 01:17 & S C & 10492/1 & 07-10 19:42 & 07-11 02:12 & S C\\
-10347 & 06-11 23:31 & 06-12 06:01 & S C & 10420 & 06-29 19:35 & 06-30 02:06 & S C & 10492/2 & 07-10 19:55 & 07-11 02:26 & S C\\
-10348 & 06-12 16:59 & 06-12 23:30 & S C & 10421 & 06-30 17:10 & 06-30 23:41 & S C & 10492/3 & 07-10 20:06 & 07-11 02:37 & S C\\
-10349 & 06-12 17:48 & 06-13 00:18 & S C & 10422 & 06-30 17:59 & 07-01 00:29 & S C & 10492/4 & 07-10 20:17 & 07-11 02:48 & S C\\
-10350 & 06-12 18:37 & 06-13 01:07 & S C & 10423 & 06-30 18:48 & 07-01 01:18 & S C & 10492/5 & 07-10 20:28 & 07-11 02:59 & S C\\
-10351 & 06-12 19:25 & 06-13 01:56 & S C & 10424 & 06-30 19:36 & 07-01 02:07 & S C & 10492/6 & 07-10 20:39 & 07-11 03:10 & S C\\
-10352 & 06-12 20:14 & 06-13 02:45 & S C & 10425 & 06-30 20:25 & 07-01 02:56 & S C & 10493/1 & 07-10 20:52 & 07-11 03:23 & S C\\
-10353 & 06-12 21:03 & 06-13 03:34 & S C & 10426 & 07-01 17:08 & 07-01 23:39 & S C & 10493/2 & 07-10 21:03 & 07-11 03:34 & S C\\
-10354 & 06-12 21:52 & 06-13 04:23 & S C & 10427 & 07-01 17:57 & 07-02 00:28 & S C & 10493/3 & 07-10 21:11 & 07-11 03:42 & S C\\
-10355 & 06-12 22:41 & 06-13 05:12 & S C & 10428 & 07-01 18:46 & 07-02 01:16 & S C & 10493/4 & 07-10 21:25 & 07-11 03:56 & S C\\
-10356 & 06-13 00:09 & 06-13 06:39 & S C & 10429 & 07-01 19:35 & 07-02 02:05 & S C & 10493/5 & 07-10 21:36 & 07-11 04:07 & S C\\
-10357 & 06-14 17:10 & 06-14 23:41 & S C & 10430 & 07-01 20:23 & 07-02 02:54 & S C & 10493/6 & 07-10 21:51 & 07-11 04:22 & S C\\
-10358 & 06-14 17:57 & 06-15 00:28 & S C & 10431 & 07-01 21:12 & 07-02 03:43 & S C v e & 10494/1 & 07-10 22:07 & 07-11 04:38 & S C\\
-10359 & 06-14 18:44 & 06-15 01:14 & S C & 10432 & 07-01 22:01 & 07-02 04:32 & S C E & 10494/2 & 07-10 22:21 & 07-11 04:52 & S C\\
-10360 & 06-14 19:31 & 06-15 02:01 & S C & 10433 & 07-01 22:50 & 07-02 05:21 & S C & 10494/3 & 07-10 22:32 & 07-11 05:03 & S C\\
-10361 & 06-14 20:17 & 06-15 02:48 & S C & 10434 & 07-02 17:09 & 07-02 23:40 & S C & 10494/4 & 07-10 22:43 & 07-11 05:14 & S C\\
-10362 & 06-14 21:04 & 06-15 03:35 & S C & 10435 & 07-02 17:58 & 07-03 00:29 & S C & 10494/5 & 07-10 22:54 & 07-11 05:25 & S C\\
-10363 & 06-14 21:51 & 06-15 04:22 & S C & 10436 & 07-02 18:47 & 07-03 01:17 & S C & 10494/6 & 07-10 23:05 & 07-11 05:36 & S C\\
-10364 & 06-14 22:38 & 06-15 05:09 & S C & 10437 & 07-02 19:36 & 07-03 02:06 & S C & 10495/1 & 07-10 23:18 & 07-11 05:49 & S C\\
-10365 & 06-14 23:27 & 06-15 05:58 & S C & 10438 & 07-02 20:24 & 07-03 02:55 & S C & 10495/2 & 07-10 23:29 & 07-11 06:00 & S C\\
-10366 & 06-15 00:16 & 06-15 06:47 & S C & 10439 & 07-02 21:13 & 07-03 03:44 & S C & 10495/3 & 07-10 23:40 & 07-11 06:11 & S C\\
-10367 & 06-15 01:05 & 06-15 07:35 & S C & 10440 & 07-02 22:02 & 07-03 04:33 & S C & 10495/4 & 07-10 23:51 & 07-11 06:22 & S C\\
-10368 & 06-15 01:53 & 06-15 08:24 & S C & 10441 & 07-02 22:51 & 07-03 05:22 & S C & 10495/5 & 07-11 00:02 & 07-11 06:33 & S C\\
-10369 & 06-15 02:25 & 06-15 08:56 & S C & 10442 & 07-03 17:07 & 07-03 23:38 & S C & 10495/6 & 07-11 00:16 & 07-11 06:47 & S C\\
-10370 & 06-15 02:45 & 06-15 09:16 & S C & 10443 & 07-03 17:56 & 07-04 00:27 & S C & 10496 & 07-12 17:16 & 07-12 23:46 & S C\\
-10371 & 06-15 17:06 & 06-15 23:37 & S C & 10444 & 07-03 18:45 & 07-04 01:16 & S C & 10497 & 07-12 18:02 & 07-13 00:33 & S C\\
-10372 & 06-15 17:53 & 06-16 00:24 & S C & 10445 & 07-03 19:34 & 07-04 02:04 & S C & 10498 & 07-12 18:49 & 07-13 01:20 & S C\\
-10373 & 06-15 18:40 & 06-16 01:10 & S C & 10446 & 07-03 20:22 & 07-04 02:53 & S C & 10499 & 07-12 19:36 & 07-13 02:07 & S C\\
-10374 & 06-15 19:27 & 06-16 01:57 & S C & 10447 & 07-03 21:11 & 07-04 03:42 & S C v e & 10500 & 07-12 20:23 & 07-13 02:54 & S C\\
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10204 & 05-08 21:12 & 05-09 03:43 & S C & 10259 & 05-17 18:43 & 05-18 01:14 & S C\\
+10205 & 05-08 22:00 & 05-09 04:31 & S C & 10260 & 05-17 19:31 & 05-18 02:02 & S C\\
+10206 & 05-08 22:49 & 05-09 05:20 & S C & 10261 & 05-17 20:18 & 05-18 02:49 & S C\\
+10207 & 05-08 23:38 & 05-09 06:08 & S C & 10262 & 05-17 21:06 & 05-18 03:36 & S C\\
+10208 & 05-10 17:01 & 05-10 23:32 & S C & 10263 & 05-17 21:53 & 05-18 04:23 & S C\\[2.5pt]
+10209 & 05-10 17:52 & 05-11 00:23 & S C & 10264 & 05-17 22:40 & 05-18 05:11 & S C\\
+10210 & 05-10 18:43 & 05-11 01:13 & S C & 10265 & 05-17 23:29 & 05-18 06:00 & S C\\
+10211 & 05-10 19:34 & 05-11 02:04 & S C & 10266 & 05-18 00:19 & 05-18 06:50 & S C\\
+10212 & 05-10 20:25 & 05-11 02:56 & S C & 10267 & 05-18 21:39 & 05-19 04:09 & S C\\
+10213 & 05-10 21:18 & 05-11 03:49 & S C & 10268 & 05-18 22:29 & 05-19 04:59 & S C\\[2.5pt]
+10214 & 05-10 22:15 & 05-11 04:46 & S C & 10269 & 05-18 23:19 & 05-19 05:50 & S C\\
+10215 & 05-10 23:14 & 05-11 05:45 & S C & 10270 & 05-19 00:09 & 05-19 06:40 & S C\\
+10216 & 05-11 16:57 & 05-11 23:28 & S C & 10271 & 05-19 00:59 & 05-19 07:30 & S C\\
+10217 & 05-11 17:47 & 05-12 00:18 & S C & 10272 & 05-19 01:49 & 05-19 08:20 & S C\\
+10218 & 05-11 18:37 & 05-12 01:07 & S C & 10273 & 05-19 02:39 & 05-19 09:10 & S C\\[2.5pt]
+10219 & 05-11 19:28 & 05-12 01:58 & S C & 10274 & 05-19 03:29 & 05-19 09:59 & S C\\
+10220 & 05-11 20:17 & 05-12 02:48 & S C & 10275 & 05-19 22:50 & 05-20 05:20 & S C\\
+10221 & 05-11 21:07 & 05-12 03:38 & S C & 10276 & 05-19 23:36 & 05-20 06:07 & S C\\
+10222 & 05-11 21:57 & 05-12 04:28 & S C & 10277 & 05-20 00:23 & 05-20 06:54 & S C\\
+10223 & 05-11 22:47 & 05-12 05:18 & S C & 10278 & 05-20 01:10 & 05-20 07:41 & S C\\[2.5pt]
+10224 & 05-12 16:58 & 05-12 23:29 & S C & 10279 & 05-20 01:57 & 05-20 08:28 & S C\\
+10225 & 05-12 17:49 & 05-13 00:20 & S C & 10280 & 05-20 02:44 & 05-20 09:15 & S C\\
+10226 & 05-12 18:39 & 05-13 01:10 & S C & 10281 & 05-20 23:31 & 05-21 06:02 & S C\\
+10227 & 05-12 19:29 & 05-13 01:59 & S C & 10282 & 05-21 00:20 & 05-21 06:51 & S C\\
+10228 & 05-12 20:19 & 05-13 02:49 & S C & 10283 & 05-21 01:08 & 05-21 07:39 & S C\\[2.5pt]
+10229 & 05-12 21:08 & 05-13 03:39 & S C & 10284 & 05-21 01:56 & 05-21 08:27 & S C\\
+10230 & 05-12 21:58 & 05-13 04:29 & S C & 10285 & 05-21 02:44 & 05-21 09:15 & S C\\
+10231 & 05-12 22:48 & 05-13 05:19 & S C & 10286 & 05-23 01:21 & 05-23 07:52 & S C\\
+10232 & 05-13 17:02 & 05-13 23:33 & S C & 10287 & 05-23 02:12 & 05-23 08:43 & S C\\
+10233 & 05-13 17:52 & 05-14 00:23 & S C & 10288 & 05-23 03:02 & 05-23 09:33 & S C\\[2.5pt]
+10234 & 05-13 18:42 & 05-14 01:13 & S C & 10289 & 05-29 16:56 & 05-29 23:27 & S C\\
+10235 & 05-13 19:32 & 05-14 02:02 & S C & 10290 & 05-29 17:47 & 05-30 00:18 & S C\\
+10236 & 05-13 20:19 & 05-14 02:50 & S C & 10291 & 05-31 17:03 & 05-31 23:34 & S C\\
+10237 & 05-13 21:09 & 05-14 03:40 & S C & 10292 & 05-31 17:52 & 06-01 00:23 & S C\\
+10238 & 05-13 21:59 & 05-14 04:30 & S C & 10293 & 05-31 18:41 & 06-01 01:12 & S C\\[2.5pt]
+10239 & 05-13 22:49 & 05-14 05:19 & S C & 10294 & 05-31 19:30 & 06-01 02:00 & S C\\
+10240 & 05-13 23:41 & 05-14 06:12 & S C & 10295 & 05-31 20:25 & 06-01 02:55 & S C\\
+10241 & 05-14 17:06 & 05-14 23:36 & S C & 10296 & 06-01 17:04 & 06-01 23:35 & S C\\
+10242 & 05-14 17:56 & 05-15 00:26 & S C & 10297 & 06-01 17:54 & 06-02 00:25 & S C\\
+10243 & 05-14 18:47 & 05-15 01:18 & S C & 10298 & 06-01 18:43 & 06-02 01:14 & S C\\[2.5pt]
+10244 & 05-14 19:35 & 05-15 02:06 & S C & 10299 & 06-01 19:32 & 06-02 02:03 & S C\\
+10245 & 05-14 20:26 & 05-15 02:56 & S C & 10300 & 06-01 20:21 & 06-02 02:51 & S C\\
+10246 & 05-14 21:15 & 05-15 03:46 & S C & 10301 & 06-01 21:10 & 06-02 03:40 & S C\\
+10247 & 05-14 22:05 & 05-15 04:36 & S C & 10302 & 06-02 17:05 & 06-02 23:36 & S C\\
+10248 & 05-14 22:55 & 05-15 05:26 & S C & 10303 & 06-02 17:54 & 06-03 00:25 & S C\\[2.5pt]
+10249 & 05-14 23:45 & 05-15 06:16 & S C & 10304 & 06-02 18:43 & 06-03 01:14 & S C\\
+10250 & 05-15 17:06 & 05-15 23:37 & S C & 10305 & 06-02 19:30 & 06-03 02:01 & S C\\
+10251 & 05-15 17:53 & 05-16 00:24 & S C & 10306 & 06-02 20:21 & 06-03 02:51 & S C\\
+10252 & 05-15 18:40 & 05-16 01:11 & S C & 10307 & 06-02 21:10 & 06-03 03:40 & S C\\
+10253 & 05-15 19:27 & 05-16 01:58 & S C & 10308 & 06-02 21:58 & 06-03 04:29 & S C\\[2.5pt]
+10254 & 05-15 20:14 & 05-16 02:44 & S C & 10309 & 06-03 17:06 & 06-03 23:37 & S C\\
+10255 & 05-15 21:01 & 05-16 03:31 & S C & 10310 & 06-03 17:53 & 06-04 00:24 & S C\\
+10256 & 05-15 21:47 & 05-16 04:18 & S C & 10311 & 06-03 18:40 & 06-04 01:11 & S C\\
+10257 & 05-17 17:08 & 05-17 23:39 & S C & 10312 & 06-03 19:27 & 06-04 01:58 & S C\\
+10258 & 05-17 17:55 & 05-18 00:26 & S C & 10313 & 06-03 20:14 & 06-04 02:45 & S C\\
 \hline\end{tabular}
 \end{table}
-\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
-\begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
-MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
-10501 & 07-12 21:10 & 07-13 03:41 & S C v & 10549/6 & 07-17 00:33 & 07-17 07:04 & S C & 10622 & 08-08 00:06 & 08-08 06:37 & S C\\
-10502 & 07-12 21:57 & 07-13 04:28 & S C V E & 10550 & 07-17 01:15 & 07-17 07:46 & S C V E & 10623 & 08-08 00:53 & 08-08 07:24 & S C\\
-10503 & 07-12 22:44 & 07-13 05:14 & S C & 10551 & 07-17 02:04 & 07-17 08:35 & S C & 10624 & 08-10 17:26 & 08-10 23:57 & S C v E\\
-10504 & 07-12 23:32 & 07-13 06:03 & S C v E & 10552 & 07-17 02:53 & 07-17 09:24 & S C & 10625 & 08-10 18:11 & 08-11 00:41 & S C v E\\
-10505 & 07-13 00:21 & 07-13 06:52 & S C & 10553 & 07-17 22:54 & 07-18 05:25 & S C & 10626 & 08-10 18:57 & 08-11 01:28 & S C E\\
-10506 & 07-13 01:17 & 07-13 07:48 & S C & 10554 & 07-17 23:43 & 07-18 06:13 & S C & 10627 & 08-10 19:42 & 08-11 02:13 & S C v E\\
-10507 & 07-13 02:12 & 07-13 08:43 & S C V E & 10555 & 07-18 00:32 & 07-18 07:02 & S C & 10628 & 08-10 20:28 & 08-11 02:58 & S C V E\\
-10508 & 07-13 03:01 & 07-13 09:32 & S C & 10556 & 07-18 01:20 & 07-18 07:51 & S C V E & 10629 & 08-10 21:15 & 08-11 03:45 & S C\\
-10509 & 07-13 17:31 & 07-14 00:01 & S C & 10557 & 07-18 02:09 & 07-18 08:40 & S C & 10630 & 08-10 22:01 & 08-11 04:32 & S C\\
-10510 & 07-13 18:15 & 07-14 00:46 & S C & 10558 & 07-18 02:58 & 07-18 09:29 & S C & 10631 & 08-10 22:48 & 08-11 05:19 & S C V E\\
-10511 & 07-13 19:01 & 07-14 01:32 & S C & 10559 & 07-19 23:51 & 07-20 06:22 & S C & 10632 & 08-11 17:26 & 08-11 23:57 & S C\\
-10512 & 07-13 19:46 & 07-14 02:17 & S C & 10560 & 07-20 00:40 & 07-20 07:10 & S C & 10633 & 08-11 18:11 & 08-12 00:42 & S C\\
-10513 & 07-13 20:32 & 07-14 03:03 & S C & 10561 & 07-20 01:29 & 07-20 07:59 & S C V E & 10634 & 08-11 18:57 & 08-12 01:28 & S C\\
-10514 & 07-13 21:17 & 07-14 03:48 & S C & 10562 & 07-20 02:17 & 07-20 08:48 & S C & 10635 & 08-11 19:42 & 08-12 02:13 & S C\\
-10515 & 07-13 22:04 & 07-14 04:35 & S C & 10563 & 07-20 03:06 & 07-20 09:37 & S C & 10636 & 08-11 20:28 & 08-12 02:58 & S C\\
-10516 & 07-13 22:53 & 07-14 05:23 & S C & 10564 & 07-21 01:15 & 07-21 07:45 & S C V E & 10637 & 08-11 21:13 & 08-12 03:43 & S C\\
-10517 & 07-13 23:42 & 07-14 06:12 & S C & 10565 & 07-21 02:04 & 07-21 08:34 & S C & 10638 & 08-11 21:59 & 08-12 04:30 & S C\\
-10518 & 07-14 00:30 & 07-14 07:01 & S C & 10566 & 07-21 02:52 & 07-21 09:23 & S C & 10639 & 08-11 22:46 & 08-12 05:17 & S C V E\\
-10519 & 07-14 01:25 & 07-14 07:56 & S C & 10567 & 07-22 02:13 & 07-22 08:43 & S C & 10640 & 08-14 23:17 & 08-15 05:48 & S C\\
-10520 & 07-14 02:20 & 07-14 08:51 & S C V E & 10568 & 07-22 03:01 & 07-22 09:32 & S C & 10641 & 08-15 00:06 & 08-15 06:37 & S C\\
-10521 & 07-14 03:09 & 07-14 09:40 & S C & 10569 & 07-30 17:32 & 07-31 00:02 & S C & 10642 & 08-15 01:47 & 08-15 08:18 & S C\\
-10522 & 07-14 21:59 & 07-15 04:30 & S C & 10570 & 07-30 19:04 & 07-31 01:35 & S C & 10643 & 08-15 02:36 & 08-15 09:07 & S C\\
-10523 & 07-14 22:48 & 07-15 05:18 & S C E A & 10571 & 07-30 19:51 & 07-31 02:22 & S C & 10644 & 08-16 17:39 & 08-17 00:10 & S C\\
-10524 & 07-14 23:37 & 07-15 06:07 & S C & 10572 & 07-30 20:38 & 07-31 03:09 & S C & 10645 & 08-16 18:24 & 08-17 00:55 & S C\\
-10525 & 07-15 00:25 & 07-15 06:56 & S C & 10573 & 07-30 21:25 & 07-31 03:56 & S C & 10646 & 08-16 19:10 & 08-17 01:41 & S C\\
-10526 & 07-15 01:22 & 07-15 07:53 & S C V E & 10574 & 07-31 17:28 & 07-31 23:58 & S C & 10647 & 08-16 19:55 & 08-17 02:26 & S C\\
-10527 & 07-15 02:11 & 07-15 08:42 & S C & 10575 & 07-31 18:14 & 08-01 00:45 & S C & 10648 & 08-16 20:41 & 08-17 03:12 & S C\\
-10528 & 07-15 03:00 & 07-15 09:31 & S C & 10576 & 07-31 19:01 & 08-01 01:32 & S C & 10649 & 08-16 21:28 & 08-17 03:59 & S C\\
-10529 & 07-15 17:28 & 07-15 23:58 & S C & 10577 & 07-31 19:48 & 08-01 02:19 & S C & 10650 & 08-16 22:15 & 08-17 04:45 & S C\\
-10530 & 07-15 18:15 & 07-16 00:45 & S C & 10578 & 07-31 20:35 & 08-01 03:06 & S C & 10651 & 08-16 23:06 & 08-17 05:36 & S C\\
-10531 & 07-15 19:01 & 07-16 01:32 & S C e & 10579 & 07-31 21:22 & 08-01 03:53 & S C & 10652 & 08-16 23:55 & 08-17 06:26 & S C\\
-10532 & 07-15 19:48 & 07-16 02:19 & S C V E & 10580 & 07-31 22:11 & 08-01 04:42 & S C & 10653 & 08-17 00:45 & 08-17 07:16 & S C\\
-10533 & 07-15 20:35 & 07-16 03:06 & S C e & 10581 & 07-31 23:00 & 08-01 05:30 & S C & 10654 & 08-17 01:35 & 08-17 08:06 & S C\\
-10534 & 07-15 21:22 & 07-16 03:53 & S C & 10582 & 08-02 17:24 & 08-02 23:54 & S C & 10655 & 08-17 02:24 & 08-17 08:55 & S C\\
-10535 & 07-15 22:09 & 07-16 04:40 & S C & 10583 & 08-02 18:11 & 08-03 00:41 & S C v e & 10656 & 08-17 03:13 & 08-17 09:44 & S C\\
-10536 & 07-15 22:58 & 07-16 05:29 & S C J & 10584 & 08-02 18:57 & 08-03 01:28 & S C V E & 10657 & 08-17 04:02 & 08-17 10:33 & S C\\
-10537 & 07-15 23:47 & 07-16 06:17 & S C & 10585 & 08-02 19:44 & 08-03 02:15 & S C & 10658 & 08-17 23:27 & 08-18 05:57 & S C\\
-10538 & 07-16 00:38 & 07-16 07:09 & S C & 10586 & 08-02 20:31 & 08-03 03:02 & S C & 10659 & 08-18 00:15 & 08-18 06:46 & S C\\
-10539 & 07-16 01:33 & 07-16 08:04 & S C V E & 10587 & 08-02 21:18 & 08-03 03:49 & S C J & 10660 & 08-18 01:04 & 08-18 07:35 & S C\\
-10540 & 07-16 02:22 & 07-16 08:53 & S C & 10588 & 08-02 22:05 & 08-03 04:36 & S C & 10661 & 08-18 01:53 & 08-18 08:24 & S C\\
-10541 & 07-16 03:11 & 07-16 09:42 & S C & 10589 & 08-02 22:52 & 08-03 05:23 & S C & 10662 & 08-18 02:42 & 08-18 09:13 & S C\\
-10542 & 07-16 17:24 & 07-16 23:54 & S C & 10590 & 08-03 17:21 & 08-03 23:52 & S C & 10663 & 08-20 02:26 & 08-20 08:57 & S C\\
-10543 & 07-16 18:11 & 07-17 00:41 & S C & 10591 & 08-03 18:08 & 08-04 00:38 & S C v e & 10664 & 08-20 03:15 & 08-20 09:46 & S C\\
-10544 & 07-16 18:57 & 07-17 01:28 & S C v e & 10592 & 08-03 18:55 & 08-04 01:25 & S C & 10665 & 08-25 17:26 & 08-25 23:57 & S C v\\
-10545/1 & 07-16 19:27 & 07-17 01:58 & S C & 10593 & 08-03 19:41 & 08-04 02:12 & S C & 10666 & 08-25 18:15 & 08-26 00:46 & S C\\
-10545/2 & 07-16 19:37 & 07-17 02:08 & S C & 10594 & 08-03 20:28 & 08-04 02:59 & S C v & 10667 & 08-26 17:22 & 08-26 23:53 & S C\\
-10545/3 & 07-16 19:47 & 07-17 02:18 & S C & 10595 & 08-03 21:15 & 08-04 03:46 & S C & 10668 & 08-26 18:11 & 08-27 00:42 & S C\\
-10545/4 & 07-16 19:57 & 07-17 02:28 & S C & 10596 & 08-03 22:02 & 08-04 04:33 & S C & 10669 & 08-26 19:00 & 08-27 01:31 & S C\\
-10545/5 & 07-16 20:07 & 07-17 02:38 & S C & 10597 & 08-03 22:49 & 08-04 05:20 & S C & 10670 & 08-27 17:22 & 08-27 23:53 & S C v\\
-10545/6 & 07-16 20:19 & 07-17 02:49 & S C & 10598 & 08-03 23:36 & 08-04 06:06 & S C V E & 10671 & 08-27 18:11 & 08-28 00:42 & S C\\
-10546/1 & 07-16 20:29 & 07-17 02:59 & S C & 10599 & 08-04 00:23 & 08-04 06:53 & S C & 10672 & 08-27 19:00 & 08-28 01:31 & S C\\
-10546/2 & 07-16 20:42 & 07-17 03:12 & S C & 10600 & 08-04 01:09 & 08-04 07:40 & S C & 10673 & 08-27 19:49 & 08-28 02:19 & S C v E\\
-10546/3 & 07-16 20:52 & 07-17 03:22 & S C & 10601 & 08-04 01:56 & 08-04 08:27 & S C & 10674 & 08-27 20:38 & 08-28 03:08 & S C\\
-10546/4 & 07-16 21:02 & 07-17 03:32 & S C & 10602 & 08-04 02:43 & 08-04 09:14 & S C & 10675 & 08-28 17:20 & 08-28 23:51 & S C\\
-10546/5 & 07-16 21:12 & 07-17 03:42 & S C & 10603 & 08-04 03:30 & 08-04 10:01 & S C & 10676 & 08-28 18:09 & 08-29 00:40 & S C\\
-10546/6 & 07-16 21:22 & 07-17 03:52 & S C & 10604 & 08-04 17:21 & 08-04 23:52 & S C & 10677 & 08-30 22:55 & 08-31 05:26 & S C\\
-10547/1 & 07-16 21:34 & 07-17 04:04 & S C & 10605 & 08-04 18:08 & 08-05 00:38 & S C e & 10678 & 08-30 23:44 & 08-31 06:15 & S C\\
-10547/2 & 07-16 21:44 & 07-17 04:14 & S C & 10606 & 08-04 18:55 & 08-05 01:25 & S C V E & 10679 & 08-31 00:33 & 08-31 07:04 & S C V\\
-10547/3 & 07-16 21:53 & 07-17 04:24 & S C & 10607 & 08-04 19:41 & 08-05 02:12 & S C E & 10680 & 08-31 01:22 & 08-31 07:53 & S C\\
-10547/4 & 07-16 22:03 & 07-17 04:34 & S C & 10608 & 08-04 20:28 & 08-05 02:59 & S C & 10681 & 08-31 02:11 & 08-31 08:42 & S C\\
-10547/5 & 07-16 22:13 & 07-17 04:44 & S C & 10609 & 08-04 21:15 & 08-05 03:46 & S C J & 10682 & 08-31 03:00 & 08-31 09:30 & S C\\
-10547/6 & 07-16 22:26 & 07-17 04:57 & S C & 10610 & 08-04 22:02 & 08-05 04:33 & S C & 10683 & 08-31 17:51 & 09-01 00:22 & S C\\
-10548/1 & 07-16 22:37 & 07-17 05:08 & S C & 10611 & 08-04 22:49 & 08-05 05:20 & S C & 10684 & 08-31 18:38 & 09-01 01:09 & S C\\
-10548/2 & 07-16 22:48 & 07-17 05:19 & S C & 10612 & 08-05 17:29 & 08-06 00:00 & S C & 10685 & 08-31 19:25 & 09-01 01:56 & S C v E\\
-10548/3 & 07-16 22:58 & 07-17 05:29 & S C & 10613 & 08-05 18:16 & 08-06 00:46 & S C v e & 10686 & 08-31 19:57 & 09-01 02:28 & S C\\
-10548/4 & 07-16 23:08 & 07-17 05:39 & S C & 10614 & 08-05 19:03 & 08-06 01:33 & S C & 10687 & 08-31 20:27 & 09-01 02:58 & S C\\
-10548/5 & 07-16 23:18 & 07-17 05:49 & S C & 10615 & 08-05 19:49 & 08-06 02:20 & S C & 10688 & 08-31 20:56 & 09-01 03:27 & S C\\
-10548/6 & 07-16 23:28 & 07-17 05:59 & S C & 10616 & 08-05 20:36 & 08-06 03:07 & S C E & 10689 & 08-31 21:26 & 09-01 03:56 & S C\\
-10549/1 & 07-16 23:40 & 07-17 06:11 & S C & 10617 & 08-05 21:23 & 08-06 03:54 & S C & 10690 & 08-31 21:55 & 09-01 04:26 & S C\\
-10549/2 & 07-16 23:50 & 07-17 06:21 & S C & 10618 & 08-05 22:10 & 08-06 04:41 & S C & 10691 & 08-31 22:25 & 09-01 04:55 & S C\\
-10549/3 & 07-17 00:00 & 07-17 06:31 & S C & 10619 & 08-05 22:57 & 08-06 05:28 & S C & 10692 & 08-31 22:56 & 09-01 05:27 & S C\\
-10549/4 & 07-17 00:10 & 07-17 06:41 & S C & 10620 & 08-06 18:46 & 08-07 01:17 & S C V E & 10693 & 08-31 23:27 & 09-01 05:58 & S C\\
-10549/5 & 07-17 00:20 & 07-17 06:51 & S C & 10621 & 08-07 23:19 & 08-08 05:50 & S C V E & 10694 & 08-31 23:59 & 09-01 06:30 & S C\\
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10314 & 06-03 21:01 & 06-04 03:31 & S C & 10369 & 06-15 02:25 & 06-15 08:56 & S C\\
+10315 & 06-03 21:48 & 06-04 04:18 & S C & 10370 & 06-15 02:45 & 06-15 09:16 & S C\\
+10316 & 06-04 17:07 & 06-04 23:38 & S C & 10371 & 06-15 17:06 & 06-15 23:37 & S C\\
+10317 & 06-04 17:54 & 06-05 00:25 & S C & 10372 & 06-15 17:53 & 06-16 00:24 & S C\\
+10318 & 06-04 18:42 & 06-05 01:13 & S C & 10373 & 06-15 18:40 & 06-16 01:10 & S C\\[2.5pt]
+10319 & 06-04 19:30 & 06-05 02:01 & S C & 10374 & 06-15 19:27 & 06-16 01:57 & S C\\
+10320 & 06-04 20:18 & 06-05 02:49 & S C & 10375 & 06-15 20:13 & 06-16 02:44 & S C\\
+10321 & 06-04 21:05 & 06-05 03:35 & S C & 10376 & 06-15 21:00 & 06-16 03:31 & S C\\
+10322 & 06-04 21:53 & 06-05 04:23 & S C & 10377 & 06-15 21:47 & 06-16 04:18 & S C\\
+10323 & 06-04 22:40 & 06-05 05:11 & S C & 10378 & 06-15 22:36 & 06-16 05:07 & S C V E\\[2.5pt]
+10324 & 06-05 17:03 & 06-05 23:34 & S C & 10379 & 06-15 23:25 & 06-16 05:56 & S C\\
+10325 & 06-05 17:51 & 06-06 00:22 & S C & 10380 & 06-16 23:03 & 06-17 05:34 & S C\\
+10326 & 06-05 18:38 & 06-06 01:09 & S C & 10381 & 06-16 23:52 & 06-17 06:23 & S C\\
+10327 & 06-05 19:26 & 06-06 01:57 & S C & 10382 & 06-17 00:41 & 06-17 07:12 & S C\\
+10328 & 06-05 20:14 & 06-06 02:45 & S C & 10383 & 06-17 01:30 & 06-17 08:01 & S C\\[2.5pt]
+10329 & 06-05 21:01 & 06-06 03:32 & S C & 10384 & 06-17 02:02 & 06-17 08:33 & S C\\
+10330 & 06-05 21:48 & 06-06 04:18 & S C & 10385 & 06-17 02:16 & 06-17 08:47 & S C\\
+10331 & 06-05 22:37 & 06-06 05:07 & S C & 10386 & 06-17 02:30 & 06-17 09:01 & S C\\
+10332 & 06-05 23:24 & 06-06 05:55 & S C & 10387 & 06-17 02:44 & 06-17 09:15 & S C\\
+10333 & 06-07 17:06 & 06-07 23:36 & S C & 10388 & 06-17 02:58 & 06-17 09:29 & S C\\[2.5pt]
+10334 & 06-07 17:55 & 06-08 00:26 & S C & 10389 & 06-17 22:47 & 06-18 05:17 & S C\\
+10335 & 06-07 18:44 & 06-08 01:15 & S C & 10390 & 06-17 23:23 & 06-18 05:54 & S C\\
+10336 & 06-07 19:33 & 06-08 02:04 & S C & 10391 & 06-18 00:12 & 06-18 06:43 & S C\\
+10337 & 06-07 20:22 & 06-08 02:53 & S C & 10392 & 06-18 01:01 & 06-18 07:32 & S C\\
+10338 & 06-07 21:11 & 06-08 03:42 & S C & 10393 & 06-18 01:50 & 06-18 08:20 & S C\\[2.5pt]
+10339 & 06-11 17:00 & 06-11 23:31 & S C & 10394 & 06-18 02:26 & 06-18 08:57 & S C\\
+10340 & 06-11 17:49 & 06-12 00:19 & S C & 10395 & 06-18 02:45 & 06-18 09:16 & S C\\
+10341 & 06-11 18:38 & 06-12 01:08 & S C & 10396 & 06-18 02:59 & 06-18 09:30 & S C\\
+10342 & 06-11 19:26 & 06-12 01:57 & S C & 10397 & 06-18 23:05 & 06-19 05:36 & S C\\
+10343 & 06-11 20:15 & 06-12 02:46 & S C & 10398 & 06-19 23:17 & 06-20 05:48 & S C\\[2.5pt]
+10344 & 06-11 21:04 & 06-12 03:35 & S C & 10399 & 06-20 00:06 & 06-20 06:37 & S C\\
+10345 & 06-11 21:53 & 06-12 04:24 & S C & 10400 & 06-20 00:55 & 06-20 07:26 & S C\\
+10346 & 06-11 22:42 & 06-12 05:13 & S C & 10401 & 06-20 01:44 & 06-20 08:15 & S C\\
+10347 & 06-11 23:31 & 06-12 06:01 & S C & 10402 & 06-20 02:15 & 06-20 08:46 & S C\\
+10348 & 06-12 16:59 & 06-12 23:30 & S C & 10403 & 06-20 02:29 & 06-20 09:00 & S C\\[2.5pt]
+10349 & 06-12 17:48 & 06-13 00:18 & S C & 10404 & 06-20 02:43 & 06-20 09:14 & S C\\
+10350 & 06-12 18:37 & 06-13 01:07 & S C & 10405 & 06-20 02:57 & 06-20 09:28 & S C\\
+10351 & 06-12 19:25 & 06-13 01:56 & S C & 10406 & 06-20 03:11 & 06-20 09:42 & S C\\
+10352 & 06-12 20:14 & 06-13 02:45 & S C & 10407 & 06-22 01:40 & 06-22 08:11 & S C\\
+10353 & 06-12 21:03 & 06-13 03:34 & S C & 10408 & 06-22 01:54 & 06-22 08:25 & S C\\[2.5pt]
+10354 & 06-12 21:52 & 06-13 04:23 & S C & 10409 & 06-22 02:08 & 06-22 08:39 & S C\\
+10355 & 06-12 22:41 & 06-13 05:12 & S C & 10410 & 06-22 02:22 & 06-22 08:53 & S C\\
+10356 & 06-13 00:09 & 06-13 06:39 & S C & 10411 & 06-22 02:36 & 06-22 09:07 & S C\\
+10357 & 06-14 17:10 & 06-14 23:41 & S C & 10412 & 06-22 02:50 & 06-22 09:21 & S C\\
+10358 & 06-14 17:57 & 06-15 00:28 & S C & 10413 & 06-22 03:05 & 06-22 09:35 & S C\\[2.5pt]
+10359 & 06-14 18:44 & 06-15 01:14 & S C & 10414 & 06-28 17:13 & 06-28 23:43 & S C\\
+10360 & 06-14 19:31 & 06-15 02:01 & S C & 10415 & 06-28 18:02 & 06-29 00:32 & S C\\
+10361 & 06-14 20:17 & 06-15 02:48 & S C & 10416 & 06-28 18:50 & 06-29 01:21 & S C\\
+10362 & 06-14 21:04 & 06-15 03:35 & S C & 10417 & 06-29 17:09 & 06-29 23:40 & S C\\
+10363 & 06-14 21:51 & 06-15 04:22 & S C & 10418 & 06-29 17:58 & 06-30 00:28 & S C\\[2.5pt]
+10364 & 06-14 22:38 & 06-15 05:09 & S C & 10419 & 06-29 18:47 & 06-30 01:17 & S C\\
+10365 & 06-14 23:27 & 06-15 05:58 & S C & 10420 & 06-29 19:35 & 06-30 02:06 & S C\\
+10366 & 06-15 00:16 & 06-15 06:47 & S C & 10421 & 06-30 17:10 & 06-30 23:41 & S C\\
+10367 & 06-15 01:05 & 06-15 07:35 & S C & 10422 & 06-30 17:59 & 07-01 00:29 & S C\\
+10368 & 06-15 01:53 & 06-15 08:24 & S C & 10423 & 06-30 18:48 & 07-01 01:18 & S C\\
 \hline\end{tabular}
 \end{table}
-\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
-\begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
-MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
-10695 & 09-01 00:30 & 09-01 07:01 & S C & 10738 & 09-04 02:54 & 09-04 09:25 & S C & 10811 & 09-09 03:08 & 09-09 09:38 & S C\\
-10696 & 09-01 01:02 & 09-01 07:32 & S C & 10739 & 09-04 17:23 & 09-04 23:53 & S C & 10812 & 09-09 22:29 & 09-10 04:59 & S C\\
-10697 & 09-01 01:33 & 09-01 08:04 & S C & 10740 & 09-04 18:07 & 09-05 00:38 & S C & 10813 & 09-09 23:00 & 09-10 05:31 & S C\\
-10698 & 09-01 02:04 & 09-01 08:35 & S C & 10741 & 09-04 18:53 & 09-05 01:24 & S C & 10814 & 09-09 23:31 & 09-10 06:02 & S C\\
-10699 & 09-01 02:36 & 09-01 09:07 & S C & 10742 & 09-04 19:38 & 09-05 02:09 & S C & 10815 & 09-10 18:48 & 09-11 01:18 & S C J\\
-10700 & 09-01 03:07 & 09-01 09:38 & S C & 10743 & 09-04 20:24 & 09-05 02:55 & S C & 10816 & 09-10 19:35 & 09-11 02:05 & S C\\
-10701 & 09-01 22:40 & 09-02 05:11 & S C & 10744 & 09-04 20:54 & 09-05 03:24 & S C & 10817 & 09-10 20:21 & 09-11 02:52 & S C\\
-10702 & 09-01 23:11 & 09-02 05:42 & S C & 10745 & 09-04 21:23 & 09-05 03:54 & S C & 10818 & 09-10 20:51 & 09-11 03:22 & S C\\
-10703 & 09-01 23:43 & 09-02 06:14 & S C & 10746 & 09-04 21:52 & 09-05 04:23 & S C & 10819 & 09-10 21:20 & 09-11 03:51 & S C\\
-10704 & 09-02 02:22 & 09-02 08:53 & S C & 10747 & 09-04 22:22 & 09-05 04:53 & S C & 10820 & 09-10 21:50 & 09-11 04:20 & S C\\
-10705/1 & 09-02 17:05 & 09-02 23:36 & S C & 10748 & 09-04 22:53 & 09-05 05:24 & S C & 10821 & 09-10 22:19 & 09-11 04:50 & S C\\
-10705/2 & 09-02 17:17 & 09-02 23:48 & S C & 10749 & 09-04 23:25 & 09-05 05:55 & S C & 10822 & 09-10 22:51 & 09-11 05:21 & S C\\
-10705/3 & 09-02 17:27 & 09-02 23:58 & S C & 10750 & 09-04 23:56 & 09-05 06:27 & S C & 10823 & 09-10 23:23 & 09-11 05:54 & S C\\
-10705/4 & 09-02 17:37 & 09-03 00:08 & S C & 10751 & 09-05 00:27 & 09-05 06:58 & S C & 10824 & 09-10 23:55 & 09-11 06:26 & S C\\
-10705/5 & 09-02 17:47 & 09-03 00:18 & S C & 10752 & 09-05 00:59 & 09-05 07:30 & S C & 10825 & 09-11 00:28 & 09-11 06:59 & S C\\
-10705/6 & 09-02 17:57 & 09-03 00:28 & S C & 10753 & 09-05 01:13 & 09-05 07:44 & S C & 10826 & 09-11 01:00 & 09-11 07:31 & S C\\
-10706/1 & 09-02 18:08 & 09-03 00:39 & S C & 10754 & 09-05 01:44 & 09-05 08:15 & S C & 10827 & 09-11 01:33 & 09-11 08:03 & S C\\
-10706/2 & 09-02 18:18 & 09-03 00:49 & S C & 10755 & 09-05 02:16 & 09-05 08:46 & S C & 10828 & 09-11 02:05 & 09-11 08:36 & S C\\
-10706/3 & 09-02 18:28 & 09-03 00:59 & S C & 10756 & 09-05 02:47 & 09-05 09:18 & S C & 10829 & 09-11 02:36 & 09-11 09:07 & S C\\
-10706/4 & 09-02 18:39 & 09-03 01:10 & S C & 10757 & 09-05 03:18 & 09-05 09:49 & S C & 10830 & 09-11 03:08 & 09-11 09:39 & S C\\
-10706/5 & 09-02 18:49 & 09-03 01:20 & S C & 10758 & 09-06 17:35 & 09-07 00:05 & S C e & 10831 & 09-13 17:21 & 09-13 23:52 & S C E\\
-10706/6 & 09-02 19:01 & 09-03 01:31 & S C & 10759 & 09-06 18:22 & 09-07 00:52 & S C & 10832 & 09-13 18:08 & 09-14 00:39 & S C v E\\
-10707/1 & 09-02 19:11 & 09-03 01:41 & S C & 10760 & 09-06 19:12 & 09-07 01:43 & s C & 10833 & 09-13 18:55 & 09-14 01:26 & S C\\
-10707/2 & 09-02 19:23 & 09-03 01:53 & S C & 10761 & 09-06 19:58 & 09-07 02:29 & S C & 10834 & 09-13 19:42 & 09-14 02:12 & S C\\
-10707/3 & 09-02 19:33 & 09-03 02:03 & S C & 10762 & 09-06 20:37 & 09-07 03:08 & S C & 10835 & 09-13 20:11 & 09-14 02:42 & S C\\
-10707/4 & 09-02 19:43 & 09-03 02:13 & S C & 10763 & 09-06 21:22 & 09-07 03:53 & S C & 10836 & 09-13 20:41 & 09-14 03:11 & S C\\
-10707/5 & 09-02 19:54 & 09-03 02:24 & S C & 10764 & 09-06 22:09 & 09-07 04:40 & S C & 10837 & 09-13 21:27 & 09-14 03:58 & S C\\
-10707/6 & 09-02 20:04 & 09-03 02:34 & S C & 10765 & 09-06 22:40 & 09-07 05:11 & S C & 10838 & 09-13 22:14 & 09-14 04:45 & S C\\
-10708 & 09-02 20:16 & 09-03 02:46 & S C & 10766 & 09-06 23:12 & 09-07 05:43 & S C & 10839 & 09-13 23:03 & 09-14 05:34 & S C V\\
-10709 & 09-02 20:45 & 09-03 03:16 & S C & 10767 & 09-06 23:43 & 09-07 06:14 & S C & 10840 & 09-13 23:52 & 09-14 06:23 & S C\\
-10710 & 09-02 21:14 & 09-03 03:45 & S C & 10768 & 09-07 00:15 & 09-07 06:45 & S C & 10841 & 09-14 00:41 & 09-14 07:12 & S C\\
-10711 & 09-02 21:44 & 09-03 04:15 & S C & 10769 & 09-07 00:51 & 09-07 07:22 & S C & 10842 & 09-14 01:12 & 09-14 07:43 & S C\\
-10712 & 09-02 22:13 & 09-03 04:44 & S C & 10770 & 09-07 01:10 & 09-07 07:41 & S C & 10843 & 09-14 01:44 & 09-14 08:14 & S C\\
-10713 & 09-02 22:43 & 09-03 05:13 & S C & 10771 & 09-07 01:41 & 09-07 08:12 & S C & 10844 & 09-14 02:33 & 09-14 09:03 & S C\\
-10714 & 09-02 23:14 & 09-03 05:45 & S C & 10772 & 09-07 02:13 & 09-07 08:44 & S C & 10845 & 09-16 01:13 & 09-16 07:44 & S C\\
-10715 & 09-02 23:45 & 09-03 06:16 & S C & 10773 & 09-07 02:44 & 09-07 09:15 & S C & 10846 & 09-16 02:02 & 09-16 08:33 & S C\\
-10716 & 09-03 00:17 & 09-03 06:48 & S C & 10774 & 09-07 03:16 & 09-07 09:46 & S C & 10847 & 09-16 23:49 & 09-17 06:19 & S C\\
-10717 & 09-03 00:48 & 09-03 07:19 & S C & 10775 & 09-07 17:25 & 09-07 23:56 & S C J & 10848/1 & 09-17 00:20 & 09-17 06:51 & S C\\
-10718 & 09-03 01:20 & 09-03 07:50 & S C & 10776 & 09-07 18:10 & 09-08 00:40 & S C J & 10848/2$^{\dagger}$ & 09-14 06:22 & --- & s C\\
-10719 & 09-03 01:51 & 09-03 08:22 & S C & 10777 & 09-07 18:56 & 09-08 01:26 & S C & 10849 & 09-18 01:44 & 09-18 08:15 & S C\\
-10720 & 09-03 02:23 & 09-03 08:53 & S C & 10778 & 09-07 19:40 & 09-08 02:11 & S C J & 10850 & 09-18 02:33 & 09-18 09:04 & S C\\
-10721 & 09-03 02:54 & 09-03 09:25 & S C & 10779 & 09-07 20:11 & 09-08 02:42 & S C & 10851 & 09-24 18:38 & 09-25 01:08 & S C\\
-10722/1 & 09-03 17:05 & 09-03 23:36 & S C & 10780 & 09-07 20:40 & 09-08 03:11 & S C & 10852 & 09-24 19:26 & 09-25 01:57 & S C\\
-10722/2 & 09-03 17:17 & 09-03 23:48 & S C & 10781 & 09-07 21:10 & 09-08 03:40 & S C & 10853 & 09-27 17:36 & 09-28 00:07 & S C\\
-10722/3 & 09-03 17:27 & 09-03 23:58 & S C & 10782 & 09-07 21:38 & 09-08 04:09 & S C & 10854 & 09-27 18:25 & 09-28 00:56 & S C\\
-10722/4 & 09-03 17:37 & 09-04 00:08 & S C & 10783 & 09-07 22:07 & 09-08 04:38 & S C & 10855 & 09-27 19:14 & 09-28 01:44 & S C\\
-10722/5 & 09-03 17:47 & 09-04 00:18 & S C & 10784 & 09-07 22:37 & 09-08 05:08 & S C & 10856 & 09-27 20:02 & 09-28 02:33 & S C\\
-10722/6 & 09-03 17:57 & 09-04 00:28 & S C & 10785 & 09-07 23:08 & 09-08 05:39 & S C & 10857 & 09-27 20:51 & 09-28 03:22 & S C\\
-10723/1 & 09-03 18:08 & 09-04 00:39 & S C & 10786 & 09-07 23:40 & 09-08 06:10 & S C & 10858 & 09-27 21:40 & 09-28 04:11 & S C\\
-10723/2 & 09-03 18:18 & 09-04 00:49 & S C & 10787 & 09-08 00:11 & 09-08 06:42 & S C & 10859 & 09-27 22:12 & 09-28 04:42 & S C\\
-10723/3 & 09-03 18:28 & 09-04 00:59 & S C & 10788 & 09-08 00:43 & 09-08 07:13 & S C & 10860 & 09-28 18:24 & 09-29 00:55 & S C\\
-10723/4 & 09-03 18:39 & 09-04 01:10 & S C & 10789 & 09-08 01:14 & 09-08 07:45 & S C & 10861 & 09-28 19:11 & 09-29 01:41 & S C\\
-10723/5 & 09-03 18:49 & 09-04 01:20 & S C & 10790 & 09-08 01:28 & 09-08 07:59 & S C & 10862 & 09-28 19:58 & 09-29 02:28 & S C\\
-10723/6 & 09-03 19:01 & 09-04 01:32 & S C & 10791 & 09-08 01:59 & 09-08 08:30 & S C & 10863 & 09-28 20:44 & 09-29 03:15 & S C\\
-10724/1 & 09-03 19:11 & 09-04 01:41 & S C & 10792 & 09-08 02:31 & 09-08 09:02 & S C & 10864 & 09-28 21:34 & 09-29 04:05 & S C\\
-10724/2 & 09-03 19:23 & 09-04 01:53 & S C & 10793 & 09-08 02:55 & 09-08 09:25 & S C & 10865 & 09-28 22:21 & 09-29 04:52 & S C\\
-10724/3 & 09-03 19:33 & 09-04 02:03 & S C & 10794 & 09-08 17:26 & 09-08 23:57 & S C & 10866 & 09-28 23:10 & 09-29 05:41 & S C V\\
-10724/4 & 09-03 19:43 & 09-04 02:13 & S C & 10795 & 09-08 18:11 & 09-09 00:41 & S C & 10867 & 09-28 23:59 & 09-29 06:30 & S C\\
-10724/5 & 09-03 19:54 & 09-04 02:24 & S C & 10796 & 09-08 18:57 & 09-09 01:27 & S C & 10868 & 09-29 00:30 & 09-29 07:01 & S C\\
-10724/6 & 09-03 20:04 & 09-04 02:34 & S C & 10797 & 09-08 19:41 & 09-09 02:12 & S C & 10869 & 09-29 01:02 & 09-29 07:32 & S C\\
-10725 & 09-03 20:16 & 09-04 02:46 & S C & 10798 & 09-08 20:27 & 09-09 02:58 & S C & 10870 & 09-29 01:51 & 09-29 08:21 & S C\\
-10726 & 09-03 20:45 & 09-04 03:16 & S C & 10799 & 09-08 21:12 & 09-09 03:43 & S C & 10871 & 09-29 02:43 & 09-29 09:14 & S C\\
-10727 & 09-03 21:14 & 09-04 03:45 & S C & 10800 & 09-08 21:42 & 09-09 04:12 & S C & 10872 & 09-29 17:49 & 09-30 00:20 & S C\\
-10728 & 09-03 21:44 & 09-04 04:15 & S C & 10801 & 09-08 22:11 & 09-09 04:42 & S C & 10873 & 09-30 17:40 & 10-01 00:11 & S C\\
-10729 & 09-03 22:13 & 09-04 04:44 & S C & 10802 & 09-08 22:42 & 09-09 05:13 & S C & 10874 & 09-30 19:12 & 10-01 01:43 & S C\\
-10730 & 09-03 22:43 & 09-04 05:13 & S C & 10803 & 09-08 23:14 & 09-09 05:45 & S C & 10875 & 09-30 19:59 & 10-01 02:29 & S C\\
-10731 & 09-03 23:14 & 09-04 05:45 & S C & 10804 & 09-08 23:45 & 09-09 06:16 & S C & 10876 & 09-30 20:46 & 10-01 03:16 & S C\\
-10732 & 09-03 23:45 & 09-04 06:16 & S C & 10805 & 09-09 00:17 & 09-09 06:47 & S C & 10877 & 09-30 21:31 & 10-01 04:02 & S C\\
-10733 & 09-04 00:17 & 09-04 06:48 & S C & 10806 & 09-09 00:48 & 09-09 07:19 & S C & 10878 & 09-30 22:17 & 10-01 04:48 & S C\\
-10734$^{\ast}$ & 09-04 00:48 & 09-04 07:19 & S C & 10807 & 09-09 01:20 & 09-09 07:50 & S C & 10879 & 09-30 23:04 & 10-01 05:35 & S C\\
-10735$^{\ast}$ & 09-04 01:21 & 09-04 07:51 & S C & 10808 & 09-09 01:51 & 09-09 08:22 & S C & 10880 & 09-30 23:51 & 10-01 06:22 & S C\\
-10736 & 09-04 01:51 & 09-04 08:22 & S C & 10809 & 09-09 02:05 & 09-09 08:36 & S C & 10881 & 10-01 00:40 & 10-01 07:11 & S C\\
-10737$^{\ast}$ & 09-04 02:23 & 09-04 08:53 & S C & 10810 & 09-09 02:36 & 09-09 09:07 & S C & 10882 & 10-01 01:29 & 10-01 08:00 & S C\\
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10424 & 06-30 19:36 & 07-01 02:07 & S C & 10479 & 07-08 21:10 & 07-09 03:40 & S C v e\\
+10425 & 06-30 20:25 & 07-01 02:56 & S C & 10480 & 07-08 21:59 & 07-09 04:29 & S C V E\\
+10426 & 07-01 17:08 & 07-01 23:39 & S C & 10481 & 07-08 22:47 & 07-09 05:18 & S C E\\
+10427 & 07-01 17:57 & 07-02 00:28 & S C & 10482 & 07-09 17:05 & 07-09 23:36 & S C\\
+10428 & 07-01 18:46 & 07-02 01:16 & S C & 10483 & 07-09 17:54 & 07-10 00:25 & S C\\[2.5pt]
+10429 & 07-01 19:35 & 07-02 02:05 & S C & 10484 & 07-09 18:43 & 07-10 01:14 & S C\\
+10430 & 07-01 20:23 & 07-02 02:54 & S C & 10485 & 07-09 19:32 & 07-10 02:03 & S C\\
+10431 & 07-01 21:12 & 07-02 03:43 & S C v e & 10486 & 07-09 20:21 & 07-10 02:52 & S C\\
+10432 & 07-01 22:01 & 07-02 04:32 & S C E & 10487 & 07-09 21:10 & 07-10 03:40 & S C e\\
+10433 & 07-01 22:50 & 07-02 05:21 & S C & 10488 & 07-09 21:59 & 07-10 04:29 & S C\\[2.5pt]
+10434 & 07-02 17:09 & 07-02 23:40 & S C & 10489 & 07-09 22:47 & 07-10 05:18 & S C\\
+10435 & 07-02 17:58 & 07-03 00:29 & S C & 10490 & 07-10 17:42 & 07-11 00:13 & S C\\
+10436 & 07-02 18:47 & 07-03 01:17 & S C & 10491 & 07-10 18:31 & 07-11 01:02 & S C\\
+10437 & 07-02 19:36 & 07-03 02:06 & S C & 10492/1 & 07-10 19:42 & 07-11 02:12 & S C\\
+10438 & 07-02 20:24 & 07-03 02:55 & S C & 10492/2 & 07-10 19:55 & 07-11 02:26 & S C\\[2.5pt]
+10439 & 07-02 21:13 & 07-03 03:44 & S C & 10492/3 & 07-10 20:06 & 07-11 02:37 & S C\\
+10440 & 07-02 22:02 & 07-03 04:33 & S C & 10492/4 & 07-10 20:17 & 07-11 02:48 & S C\\
+10441 & 07-02 22:51 & 07-03 05:22 & S C & 10492/5 & 07-10 20:28 & 07-11 02:59 & S C\\
+10442 & 07-03 17:07 & 07-03 23:38 & S C & 10492/6 & 07-10 20:39 & 07-11 03:10 & S C\\
+10443 & 07-03 17:56 & 07-04 00:27 & S C & 10493/1 & 07-10 20:52 & 07-11 03:23 & S C\\[2.5pt]
+10444 & 07-03 18:45 & 07-04 01:16 & S C & 10493/2 & 07-10 21:03 & 07-11 03:34 & S C\\
+10445 & 07-03 19:34 & 07-04 02:04 & S C & 10493/3 & 07-10 21:11 & 07-11 03:42 & S C\\
+10446 & 07-03 20:22 & 07-04 02:53 & S C & 10493/4 & 07-10 21:25 & 07-11 03:56 & S C\\
+10447 & 07-03 21:11 & 07-04 03:42 & S C v e & 10493/5 & 07-10 21:36 & 07-11 04:07 & S C\\
+10448 & 07-03 22:00 & 07-04 04:31 & S C & 10493/6 & 07-10 21:51 & 07-11 04:22 & S C\\[2.5pt]
+10449 & 07-03 22:49 & 07-04 05:20 & S C E & 10494/1 & 07-10 22:07 & 07-11 04:38 & S C\\
+10450 & 07-05 17:03 & 07-05 23:34 & S C & 10494/2 & 07-10 22:21 & 07-11 04:52 & S C\\
+10451 & 07-05 17:52 & 07-06 00:23 & S C & 10494/3 & 07-10 22:32 & 07-11 05:03 & S C\\
+10452 & 07-05 18:41 & 07-06 01:12 & S C & 10494/4 & 07-10 22:43 & 07-11 05:14 & S C\\
+10453 & 07-05 19:30 & 07-06 02:01 & S C & 10494/5 & 07-10 22:54 & 07-11 05:25 & S C\\[2.5pt]
+10454 & 07-05 20:19 & 07-06 02:49 & S C & 10494/6 & 07-10 23:05 & 07-11 05:36 & S C\\
+10455 & 07-05 21:07 & 07-06 03:38 & S C & 10495/1 & 07-10 23:18 & 07-11 05:49 & S C\\
+10456 & 07-05 21:56 & 07-06 04:27 & S C & 10495/2 & 07-10 23:29 & 07-11 06:00 & S C\\
+10457 & 07-05 22:45 & 07-06 05:16 & S C & 10495/3 & 07-10 23:40 & 07-11 06:11 & S C\\
+10458 & 07-06 17:02 & 07-06 23:33 & S C & 10495/4 & 07-10 23:51 & 07-11 06:22 & S C\\[2.5pt]
+10459 & 07-06 17:51 & 07-07 00:22 & S C & 10495/5 & 07-11 00:02 & 07-11 06:33 & S C\\
+10460 & 07-06 18:40 & 07-07 01:11 & S C & 10495/6 & 07-11 00:16 & 07-11 06:47 & S C\\
+10461 & 07-06 19:29 & 07-07 02:00 & S C & 10496 & 07-12 17:16 & 07-12 23:46 & S C\\
+10462 & 07-06 20:18 & 07-07 02:48 & S C & 10497 & 07-12 18:02 & 07-13 00:33 & S C\\
+10463 & 07-06 21:07 & 07-07 03:37 & S C v & 10498 & 07-12 18:49 & 07-13 01:20 & S C\\[2.5pt]
+10464 & 07-06 21:55 & 07-07 04:26 & S C V E & 10499 & 07-12 19:36 & 07-13 02:07 & S C\\
+10465 & 07-06 22:44 & 07-07 05:15 & S C & 10500 & 07-12 20:23 & 07-13 02:54 & S C\\
+10466 & 07-07 16:59 & 07-07 23:30 & S C & 10501 & 07-12 21:10 & 07-13 03:41 & S C v\\
+10467 & 07-07 17:48 & 07-08 00:19 & S C & 10502 & 07-12 21:57 & 07-13 04:28 & S C V E\\
+10468 & 07-07 18:37 & 07-08 01:08 & S C & 10503 & 07-12 22:44 & 07-13 05:14 & S C\\[2.5pt]
+10469 & 07-07 19:26 & 07-08 01:57 & S C & 10504 & 07-12 23:32 & 07-13 06:03 & S C v E\\
+10470 & 07-07 20:15 & 07-08 02:45 & S C & 10505 & 07-13 00:21 & 07-13 06:52 & S C\\
+10471 & 07-07 21:04 & 07-08 03:34 & S C & 10506 & 07-13 01:17 & 07-13 07:48 & S C\\
+10472 & 07-07 21:52 & 07-08 04:23 & S C & 10507 & 07-13 02:12 & 07-13 08:43 & S C V E\\
+10473 & 07-07 22:41 & 07-08 05:12 & S C & 10508 & 07-13 03:01 & 07-13 09:32 & S C\\[2.5pt]
+10474 & 07-08 17:05 & 07-08 23:36 & S C & 10509 & 07-13 17:31 & 07-14 00:01 & S C\\
+10475 & 07-08 17:54 & 07-09 00:25 & S C & 10510 & 07-13 18:15 & 07-14 00:46 & S C\\
+10476 & 07-08 18:43 & 07-09 01:14 & S C & 10511 & 07-13 19:01 & 07-14 01:32 & S C\\
+10477 & 07-08 19:32 & 07-09 02:03 & S C & 10512 & 07-13 19:46 & 07-14 02:17 & S C\\
+10478 & 07-08 20:21 & 07-09 02:52 & S C & 10513 & 07-13 20:32 & 07-14 03:03 & S C\\
 \hline\end{tabular}
 \end{table}
-\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{2.6pt}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
 {\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
-\begin{tabular}{lccl@{\hskip 11pt}lccl@{\hskip 11pt}lccl}\hline\hline
-MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
-10883 & 10-01 02:18 & 10-01 08:48 & S C & 10921 & 10-09 22:13 & 10-10 04:44 & S C & 10963 & 10-16 02:26 & 10-16 08:57 & S C\\
-10884 & 10-01 17:27 & 10-01 23:58 & S C & 10922 & 10-09 22:45 & 10-10 05:15 & S C V e & 10964 & 10-22 17:40 & 10-23 00:11 & S C\\
-10885 & 10-01 18:14 & 10-02 00:45 & S C & 10923 & 10-09 23:16 & 10-10 05:47 & S C & 10965 & 10-23 17:38 & 10-24 00:09 & S C\\
-10886 & 10-01 19:01 & 10-02 01:32 & S C & 10924 & 10-09 23:48 & 10-10 06:18 & S C & 10966 & 10-23 18:27 & 10-24 00:58 & S C V E\\
-10887 & 10-01 19:48 & 10-02 02:19 & S C & 10925 & 10-10 00:36 & 10-10 07:07 & S C & 10967 & 10-25 17:39 & 10-26 00:10 & S C\\
-10888/1 & 10-01 20:16 & 10-02 02:47 & S C & 10926 & 10-10 01:25 & 10-10 07:56 & S C & 10968 & 10-25 18:27 & 10-26 00:58 & S C\\
-10888/2 & 10-01 20:27 & 10-02 02:58 & S C & 10927 & 10-10 02:14 & 10-10 08:45 & S C & 10969 & 10-25 19:16 & 10-26 01:47 & S C\\
-10889/1 & 10-01 20:39 & 10-02 03:10 & S C & 10928 & 10-11 17:32 & 10-12 00:02 & S C & 10970 & 10-25 20:05 & 10-26 02:36 & S C\\
-10889/2 & 10-01 20:49 & 10-02 03:20 & S C & 10929 & 10-11 18:19 & 10-12 00:49 & S C & 10971 & 10-25 20:54 & 10-26 03:25 & S C\\
-10890/1 & 10-01 21:02 & 10-02 03:33 & S C & 10930 & 10-11 19:05 & 10-12 01:36 & S C & 10972 & 10-26 17:40 & 10-27 00:10 & S C\\
-10890/2 & 10-01 21:12 & 10-02 03:43 & S C & 10931 & 10-11 19:52 & 10-12 02:23 & S C & 10973 & 10-26 18:28 & 10-27 00:59 & S C V E\\
-10891/1 & 10-01 21:25 & 10-02 03:56 & S C & 10932 & 10-11 20:39 & 10-12 03:10 & S C & 10974 & 10-26 19:17 & 10-27 01:48 & S C\\
-10891/2 & 10-01 21:35 & 10-02 04:06 & S C & 10933 & 10-11 21:26 & 10-12 03:57 & S C & 10975 & 10-26 20:06 & 10-27 02:37 & S C\\
-10892 & 10-01 22:05 & 10-02 04:36 & S C & 10934 & 10-11 22:13 & 10-12 04:44 & S C & 10976 & 10-26 20:55 & 10-27 03:26 & S C\\
-10893 & 10-01 22:52 & 10-02 05:23 & S C & 10935 & 10-11 22:45 & 10-12 05:16 & S C & 10977 & 10-26 21:44 & 10-27 04:15 & S C\\
-10894 & 10-01 23:39 & 10-02 06:10 & S C & 10936 & 10-11 23:16 & 10-12 05:47 & S C & 10978 & 10-27 17:41 & 10-28 00:11 & S C\\
-10895 & 10-02 00:26 & 10-02 06:57 & S C & 10937 & 10-12 00:05 & 10-12 06:35 & S C & 10979 & 10-27 18:29 & 10-28 01:00 & S C\\
-10896 & 10-02 01:13 & 10-02 07:44 & S C & 10938 & 10-12 00:53 & 10-12 07:24 & S C & 10980 & 10-27 19:18 & 10-28 01:49 & S C\\
-10897 & 10-02 02:00 & 10-02 08:30 & S C & 10939 & 10-12 01:42 & 10-12 08:13 & S C & 10981 & 10-27 20:07 & 10-28 02:38 & S C\\
-10898 & 10-02 17:36 & 10-03 00:07 & S C & 10940 & 10-12 02:16 & 10-12 08:47 & S C & 10982 & 10-27 20:56 & 10-28 03:27 & S C\\
-10899 & 10-02 18:21 & 10-03 00:52 & S C & 10941 & 10-12 17:53 & 10-13 00:24 & s C & 10983 & 10-27 21:45 & 10-28 04:16 & S C\\
-10900 & 10-02 19:07 & 10-03 01:38 & S C & 10942 & 10-12 19:25 & 10-13 01:56 & s C & 10984 & 10-27 22:34 & 10-28 05:05 & S C\\
-10901 & 10-02 19:52 & 10-03 02:23 & S C & 10943 & 10-12 20:57 & 10-13 03:27 & s C & 10985 & 11-01 22:47 & 11-02 05:18 & S C\\
-10902 & 10-02 20:38 & 10-03 03:08 & S C & 10944 & 10-12 22:28 & 10-13 04:59 & S C & 10986 & 11-01 23:36 & 11-02 06:07 & S C\\
-10903 & 10-02 21:23 & 10-03 03:53 & S C & 10945 & 10-12 23:00 & 10-13 05:31 & S C & 10987 & 11-02 00:25 & 11-02 06:56 & S C\\
-10904 & 10-02 22:08 & 10-03 04:39 & S C & 10946 & 10-12 23:49 & 10-13 06:19 & S C & 10988 & 11-02 01:14 & 11-02 07:44 & S C\\
-10905 & 10-02 22:40 & 10-03 05:11 & S C & 10947 & 10-13 00:38 & 10-13 07:08 & S C & 10989 & 11-02 02:03 & 11-02 08:33 & S C E\\
-10906 & 10-02 23:11 & 10-03 05:42 & S C & 10948 & 10-13 01:26 & 10-13 07:57 & S C & 10990 & 11-06 00:36 & 11-06 07:07 & S C\\
-10907 & 10-03 00:00 & 10-03 06:31 & S C & 10949 & 10-13 02:15 & 10-13 08:46 & S C & 10991 & 11-06 01:25 & 11-06 07:56 & S C\\
-10908 & 10-03 00:49 & 10-03 07:20 & S C & 10950 & 10-13 22:34 & 10-14 05:05 & S C & 10992 & 11-06 02:14 & 11-06 08:44 & S C\\
-10909 & 10-03 01:38 & 10-03 08:09 & S C & 10951 & 10-13 23:06 & 10-14 05:37 & S C V & 10993$^{\ddagger}$ & 12-07 22:52 & 12-08 05:23 & S C\\
-10910 & 10-03 02:27 & 10-03 08:57 & S C & 10952 & 10-13 23:55 & 10-14 06:26 & S C & 10994$^{\ddagger}$ & 12-07 23:41 & 12-08 06:12 & S C E\\
-10911 & 10-05 17:41 & 10-06 00:12 & S C & 10953 & 10-14 00:44 & 10-14 07:14 & S C & 10995$^{\ddagger}$ & 12-08 00:30 & 12-08 07:01 & S C\\
-10912 & 10-05 18:26 & 10-06 00:57 & S C & 10954 & 10-14 01:33 & 10-14 08:03 & S C & 10996$^{\ddagger}$ & 12-08 01:19 & 12-08 07:49 & S C\\
-10913 & 10-05 19:12 & 10-06 01:43 & S C & 10955 & 10-14 02:21 & 10-14 08:52 & S C & 10997$^{\ddagger}$ & 12-08 02:08 & 12-08 08:38 & S C\\
-10914 & 10-07 01:34 & 10-07 08:05 & S C & 10956 & 10-14 23:35 & 10-15 06:06 & S C & 10998$^{\ddagger}$ & 12-13 23:51 & 12-14 06:22 & S C\\
-10915 & 10-09 01:02 & 10-09 07:33 & S C & 10957 & 10-15 00:07 & 10-15 06:38 & S C & 10999$^{\ddagger}$ & 12-14 00:40 & 12-14 07:11 & S C\\
-10916 & 10-09 01:51 & 10-09 08:22 & S C & 10958 & 10-15 00:56 & 10-15 07:26 & S C & 11000$^{\ddagger}$ & 12-14 01:29 & 12-14 08:00 & S C\\
-10917 & 10-09 02:40 & 10-09 09:11 & S C & 10959 & 10-15 01:45 & 10-15 08:15 & S C & 11001$^{\ddagger}$ & 12-15 00:52 & 12-15 07:23 & S C v E\\
-10918 & 10-09 18:02 & 10-10 00:33 & s C & 10960 & 10-15 02:33 & 10-15 09:04 & S C & 11002$^{\ddagger}$ & 12-15 01:41 & 12-15 08:12 & S C\\
-10919 & 10-09 19:34 & 10-10 02:05 & s C & 10961 & 10-16 00:49 & 10-16 07:19 & S C &  &  &  & \\
-10920 & 10-09 21:06 & 10-10 03:36 & s C & 10962 & 10-16 01:38 & 10-16 08:08 & S C &  &  &  & \\
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10514 & 07-13 21:17 & 07-14 03:48 & S C & 10549/1 & 07-16 23:40 & 07-17 06:11 & S C\\
+10515 & 07-13 22:04 & 07-14 04:35 & S C & 10549/2 & 07-16 23:50 & 07-17 06:21 & S C\\
+10516 & 07-13 22:53 & 07-14 05:23 & S C & 10549/3 & 07-17 00:00 & 07-17 06:31 & S C\\
+10517 & 07-13 23:42 & 07-14 06:12 & S C & 10549/4 & 07-17 00:10 & 07-17 06:41 & S C\\
+10518 & 07-14 00:30 & 07-14 07:01 & S C & 10549/5 & 07-17 00:20 & 07-17 06:51 & S C\\[2.5pt]
+10519 & 07-14 01:25 & 07-14 07:56 & S C & 10549/6 & 07-17 00:33 & 07-17 07:04 & S C\\
+10520 & 07-14 02:20 & 07-14 08:51 & S C V E & 10550 & 07-17 01:15 & 07-17 07:46 & S C V E\\
+10521 & 07-14 03:09 & 07-14 09:40 & S C & 10551 & 07-17 02:04 & 07-17 08:35 & S C\\
+10522 & 07-14 21:59 & 07-15 04:30 & S C & 10552 & 07-17 02:53 & 07-17 09:24 & S C\\
+10523 & 07-14 22:48 & 07-15 05:18 & S C E A & 10553 & 07-17 22:54 & 07-18 05:25 & S C\\[2.5pt]
+10524 & 07-14 23:37 & 07-15 06:07 & S C & 10554 & 07-17 23:43 & 07-18 06:13 & S C\\
+10525 & 07-15 00:25 & 07-15 06:56 & S C & 10555 & 07-18 00:32 & 07-18 07:02 & S C\\
+10526 & 07-15 01:22 & 07-15 07:53 & S C V E & 10556 & 07-18 01:20 & 07-18 07:51 & S C V E\\
+10527 & 07-15 02:11 & 07-15 08:42 & S C & 10557 & 07-18 02:09 & 07-18 08:40 & S C\\
+10528 & 07-15 03:00 & 07-15 09:31 & S C & 10558 & 07-18 02:58 & 07-18 09:29 & S C\\[2.5pt]
+10529 & 07-15 17:28 & 07-15 23:58 & S C & 10559 & 07-19 23:51 & 07-20 06:22 & S C\\
+10530 & 07-15 18:15 & 07-16 00:45 & S C & 10560 & 07-20 00:40 & 07-20 07:10 & S C\\
+10531 & 07-15 19:01 & 07-16 01:32 & S C e & 10561 & 07-20 01:29 & 07-20 07:59 & S C V E\\
+10532 & 07-15 19:48 & 07-16 02:19 & S C V E & 10562 & 07-20 02:17 & 07-20 08:48 & S C\\
+10533 & 07-15 20:35 & 07-16 03:06 & S C e & 10563 & 07-20 03:06 & 07-20 09:37 & S C\\[2.5pt]
+10534 & 07-15 21:22 & 07-16 03:53 & S C & 10564 & 07-21 01:15 & 07-21 07:45 & S C V E\\
+10535 & 07-15 22:09 & 07-16 04:40 & S C & 10565 & 07-21 02:04 & 07-21 08:34 & S C\\
+10536 & 07-15 22:58 & 07-16 05:29 & S C J & 10566 & 07-21 02:52 & 07-21 09:23 & S C\\
+10537 & 07-15 23:47 & 07-16 06:17 & S C & 10567 & 07-22 02:13 & 07-22 08:43 & S C\\
+10538 & 07-16 00:38 & 07-16 07:09 & S C & 10568 & 07-22 03:01 & 07-22 09:32 & S C\\[2.5pt]
+10539 & 07-16 01:33 & 07-16 08:04 & S C V E & 10569 & 07-30 17:32 & 07-31 00:02 & S C\\
+10540 & 07-16 02:22 & 07-16 08:53 & S C & 10570 & 07-30 19:04 & 07-31 01:35 & S C\\
+10541 & 07-16 03:11 & 07-16 09:42 & S C & 10571 & 07-30 19:51 & 07-31 02:22 & S C\\
+10542 & 07-16 17:24 & 07-16 23:54 & S C & 10572 & 07-30 20:38 & 07-31 03:09 & S C\\
+10543 & 07-16 18:11 & 07-17 00:41 & S C & 10573 & 07-30 21:25 & 07-31 03:56 & S C\\[2.5pt]
+10544 & 07-16 18:57 & 07-17 01:28 & S C v e & 10574 & 07-31 17:28 & 07-31 23:58 & S C\\
+10545/1 & 07-16 19:27 & 07-17 01:58 & S C & 10575 & 07-31 18:14 & 08-01 00:45 & S C\\
+10545/2 & 07-16 19:37 & 07-17 02:08 & S C & 10576 & 07-31 19:01 & 08-01 01:32 & S C\\
+10545/3 & 07-16 19:47 & 07-17 02:18 & S C & 10577 & 07-31 19:48 & 08-01 02:19 & S C\\
+10545/4 & 07-16 19:57 & 07-17 02:28 & S C & 10578 & 07-31 20:35 & 08-01 03:06 & S C\\[2.5pt]
+10545/5 & 07-16 20:07 & 07-17 02:38 & S C & 10579 & 07-31 21:22 & 08-01 03:53 & S C\\
+10545/6 & 07-16 20:19 & 07-17 02:49 & S C & 10580 & 07-31 22:11 & 08-01 04:42 & S C\\
+10546/1 & 07-16 20:29 & 07-17 02:59 & S C & 10581 & 07-31 23:00 & 08-01 05:30 & S C\\
+10546/2 & 07-16 20:42 & 07-17 03:12 & S C & 10582 & 08-02 17:24 & 08-02 23:54 & S C\\
+10546/3 & 07-16 20:52 & 07-17 03:22 & S C & 10583 & 08-02 18:11 & 08-03 00:41 & S C v e\\[2.5pt]
+10546/4 & 07-16 21:02 & 07-17 03:32 & S C & 10584 & 08-02 18:57 & 08-03 01:28 & S C V E\\
+10546/5 & 07-16 21:12 & 07-17 03:42 & S C & 10585 & 08-02 19:44 & 08-03 02:15 & S C\\
+10546/6 & 07-16 21:22 & 07-17 03:52 & S C & 10586 & 08-02 20:31 & 08-03 03:02 & S C\\
+10547/1 & 07-16 21:34 & 07-17 04:04 & S C & 10587 & 08-02 21:18 & 08-03 03:49 & S C J\\
+10547/2 & 07-16 21:44 & 07-17 04:14 & S C & 10588 & 08-02 22:05 & 08-03 04:36 & S C\\[2.5pt]
+10547/3 & 07-16 21:53 & 07-17 04:24 & S C & 10589 & 08-02 22:52 & 08-03 05:23 & S C\\
+10547/4 & 07-16 22:03 & 07-17 04:34 & S C & 10590 & 08-03 17:21 & 08-03 23:52 & S C\\
+10547/5 & 07-16 22:13 & 07-17 04:44 & S C & 10591 & 08-03 18:08 & 08-04 00:38 & S C v e\\
+10547/6 & 07-16 22:26 & 07-17 04:57 & S C & 10592 & 08-03 18:55 & 08-04 01:25 & S C\\
+10548/1 & 07-16 22:37 & 07-17 05:08 & S C & 10593 & 08-03 19:41 & 08-04 02:12 & S C\\[2.5pt]
+10548/2 & 07-16 22:48 & 07-17 05:19 & S C & 10594 & 08-03 20:28 & 08-04 02:59 & S C v\\
+10548/3 & 07-16 22:58 & 07-17 05:29 & S C & 10595 & 08-03 21:15 & 08-04 03:46 & S C\\
+10548/4 & 07-16 23:08 & 07-17 05:39 & S C & 10596 & 08-03 22:02 & 08-04 04:33 & S C\\
+10548/5 & 07-16 23:18 & 07-17 05:49 & S C & 10597 & 08-03 22:49 & 08-04 05:20 & S C\\
+10548/6 & 07-16 23:28 & 07-17 05:59 & S C & 10598 & 08-03 23:36 & 08-04 06:06 & S C V E\\
+\hline\end{tabular}
+\end{table}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
+{\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10599 & 08-04 00:23 & 08-04 06:53 & S C & 10654 & 08-17 01:35 & 08-17 08:06 & S C\\
+10600 & 08-04 01:09 & 08-04 07:40 & S C & 10655 & 08-17 02:24 & 08-17 08:55 & S C\\
+10601 & 08-04 01:56 & 08-04 08:27 & S C & 10656 & 08-17 03:13 & 08-17 09:44 & S C\\
+10602 & 08-04 02:43 & 08-04 09:14 & S C & 10657 & 08-17 04:02 & 08-17 10:33 & S C\\
+10603 & 08-04 03:30 & 08-04 10:01 & S C & 10658 & 08-17 23:27 & 08-18 05:57 & S C\\[2.5pt]
+10604 & 08-04 17:21 & 08-04 23:52 & S C & 10659 & 08-18 00:15 & 08-18 06:46 & S C\\
+10605 & 08-04 18:08 & 08-05 00:38 & S C e & 10660 & 08-18 01:04 & 08-18 07:35 & S C\\
+10606 & 08-04 18:55 & 08-05 01:25 & S C V E & 10661 & 08-18 01:53 & 08-18 08:24 & S C\\
+10607 & 08-04 19:41 & 08-05 02:12 & S C E & 10662 & 08-18 02:42 & 08-18 09:13 & S C\\
+10608 & 08-04 20:28 & 08-05 02:59 & S C & 10663 & 08-20 02:26 & 08-20 08:57 & S C\\[2.5pt]
+10609 & 08-04 21:15 & 08-05 03:46 & S C J & 10664 & 08-20 03:15 & 08-20 09:46 & S C\\
+10610 & 08-04 22:02 & 08-05 04:33 & S C & 10665 & 08-25 17:26 & 08-25 23:57 & S C v\\
+10611 & 08-04 22:49 & 08-05 05:20 & S C & 10666 & 08-25 18:15 & 08-26 00:46 & S C\\
+10612 & 08-05 17:29 & 08-06 00:00 & S C & 10667 & 08-26 17:22 & 08-26 23:53 & S C\\
+10613 & 08-05 18:16 & 08-06 00:46 & S C v e & 10668 & 08-26 18:11 & 08-27 00:42 & S C\\[2.5pt]
+10614 & 08-05 19:03 & 08-06 01:33 & S C & 10669 & 08-26 19:00 & 08-27 01:31 & S C\\
+10615 & 08-05 19:49 & 08-06 02:20 & S C & 10670 & 08-27 17:22 & 08-27 23:53 & S C v\\
+10616 & 08-05 20:36 & 08-06 03:07 & S C E & 10671 & 08-27 18:11 & 08-28 00:42 & S C\\
+10617 & 08-05 21:23 & 08-06 03:54 & S C & 10672 & 08-27 19:00 & 08-28 01:31 & S C\\
+10618 & 08-05 22:10 & 08-06 04:41 & S C & 10673 & 08-27 19:49 & 08-28 02:19 & S C v E\\[2.5pt]
+10619 & 08-05 22:57 & 08-06 05:28 & S C & 10674 & 08-27 20:38 & 08-28 03:08 & S C\\
+10620 & 08-06 18:46 & 08-07 01:17 & S C V E & 10675 & 08-28 17:20 & 08-28 23:51 & S C\\
+10621 & 08-07 23:19 & 08-08 05:50 & S C V E & 10676 & 08-28 18:09 & 08-29 00:40 & S C\\
+10622 & 08-08 00:06 & 08-08 06:37 & S C & 10677 & 08-30 22:55 & 08-31 05:26 & S C\\
+10623 & 08-08 00:53 & 08-08 07:24 & S C & 10678 & 08-30 23:44 & 08-31 06:15 & S C\\[2.5pt]
+10624 & 08-10 17:26 & 08-10 23:57 & S C v E & 10679 & 08-31 00:33 & 08-31 07:04 & S C V\\
+10625 & 08-10 18:11 & 08-11 00:41 & S C v E & 10680 & 08-31 01:22 & 08-31 07:53 & S C\\
+10626 & 08-10 18:57 & 08-11 01:28 & S C E & 10681 & 08-31 02:11 & 08-31 08:42 & S C\\
+10627 & 08-10 19:42 & 08-11 02:13 & S C v E & 10682 & 08-31 03:00 & 08-31 09:30 & S C\\
+10628 & 08-10 20:28 & 08-11 02:58 & S C V E & 10683 & 08-31 17:51 & 09-01 00:22 & S C\\[2.5pt]
+10629 & 08-10 21:15 & 08-11 03:45 & S C & 10684 & 08-31 18:38 & 09-01 01:09 & S C\\
+10630 & 08-10 22:01 & 08-11 04:32 & S C & 10685 & 08-31 19:25 & 09-01 01:56 & S C v E\\
+10631 & 08-10 22:48 & 08-11 05:19 & S C V E & 10686 & 08-31 19:57 & 09-01 02:28 & S C\\
+10632 & 08-11 17:26 & 08-11 23:57 & S C & 10687 & 08-31 20:27 & 09-01 02:58 & S C\\
+10633 & 08-11 18:11 & 08-12 00:42 & S C & 10688 & 08-31 20:56 & 09-01 03:27 & S C\\[2.5pt]
+10634 & 08-11 18:57 & 08-12 01:28 & S C & 10689 & 08-31 21:26 & 09-01 03:56 & S C\\
+10635 & 08-11 19:42 & 08-12 02:13 & S C & 10690 & 08-31 21:55 & 09-01 04:26 & S C\\
+10636 & 08-11 20:28 & 08-12 02:58 & S C & 10691 & 08-31 22:25 & 09-01 04:55 & S C\\
+10637 & 08-11 21:13 & 08-12 03:43 & S C & 10692 & 08-31 22:56 & 09-01 05:27 & S C\\
+10638 & 08-11 21:59 & 08-12 04:30 & S C & 10693 & 08-31 23:27 & 09-01 05:58 & S C\\[2.5pt]
+10639 & 08-11 22:46 & 08-12 05:17 & S C V E & 10694 & 08-31 23:59 & 09-01 06:30 & S C\\
+10640 & 08-14 23:17 & 08-15 05:48 & S C & 10695 & 09-01 00:30 & 09-01 07:01 & S C\\
+10641 & 08-15 00:06 & 08-15 06:37 & S C & 10696 & 09-01 01:02 & 09-01 07:32 & S C\\
+10642 & 08-15 01:47 & 08-15 08:18 & S C & 10697 & 09-01 01:33 & 09-01 08:04 & S C\\
+10643 & 08-15 02:36 & 08-15 09:07 & S C & 10698 & 09-01 02:04 & 09-01 08:35 & S C\\[2.5pt]
+10644 & 08-16 17:39 & 08-17 00:10 & S C & 10699 & 09-01 02:36 & 09-01 09:07 & S C\\
+10645 & 08-16 18:24 & 08-17 00:55 & S C & 10700 & 09-01 03:07 & 09-01 09:38 & S C\\
+10646 & 08-16 19:10 & 08-17 01:41 & S C & 10701 & 09-01 22:40 & 09-02 05:11 & S C\\
+10647 & 08-16 19:55 & 08-17 02:26 & S C & 10702 & 09-01 23:11 & 09-02 05:42 & S C\\
+10648 & 08-16 20:41 & 08-17 03:12 & S C & 10703 & 09-01 23:43 & 09-02 06:14 & S C\\[2.5pt]
+10649 & 08-16 21:28 & 08-17 03:59 & S C & 10704 & 09-02 02:22 & 09-02 08:53 & S C\\
+10650 & 08-16 22:15 & 08-17 04:45 & S C & 10705/1 & 09-02 17:05 & 09-02 23:36 & S C\\
+10651 & 08-16 23:06 & 08-17 05:36 & S C & 10705/2 & 09-02 17:17 & 09-02 23:48 & S C\\
+10652 & 08-16 23:55 & 08-17 06:26 & S C & 10705/3 & 09-02 17:27 & 09-02 23:58 & S C\\
+10653 & 08-17 00:45 & 08-17 07:16 & S C & 10705/4 & 09-02 17:37 & 09-03 00:08 & S C\\
+\hline\end{tabular}
+\end{table}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
+{\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10705/5 & 09-02 17:47 & 09-03 00:18 & S C & 10734$^{\ast}$ & 09-04 00:48 & 09-04 07:19 & S C\\
+10705/6 & 09-02 17:57 & 09-03 00:28 & S C & 10735$^{\ast}$ & 09-04 01:21 & 09-04 07:51 & S C\\
+10706/1 & 09-02 18:08 & 09-03 00:39 & S C & 10736 & 09-04 01:51 & 09-04 08:22 & S C\\
+10706/2 & 09-02 18:18 & 09-03 00:49 & S C & 10737$^{\ast}$ & 09-04 02:23 & 09-04 08:53 & S C\\
+10706/3 & 09-02 18:28 & 09-03 00:59 & S C & 10738 & 09-04 02:54 & 09-04 09:25 & S C\\[2.5pt]
+10706/4 & 09-02 18:39 & 09-03 01:10 & S C & 10739 & 09-04 17:23 & 09-04 23:53 & S C\\
+10706/5 & 09-02 18:49 & 09-03 01:20 & S C & 10740 & 09-04 18:07 & 09-05 00:38 & S C\\
+10706/6 & 09-02 19:01 & 09-03 01:31 & S C & 10741 & 09-04 18:53 & 09-05 01:24 & S C\\
+10707/1 & 09-02 19:11 & 09-03 01:41 & S C & 10742 & 09-04 19:38 & 09-05 02:09 & S C\\
+10707/2 & 09-02 19:23 & 09-03 01:53 & S C & 10743 & 09-04 20:24 & 09-05 02:55 & S C\\[2.5pt]
+10707/3 & 09-02 19:33 & 09-03 02:03 & S C & 10744 & 09-04 20:54 & 09-05 03:24 & S C\\
+10707/4 & 09-02 19:43 & 09-03 02:13 & S C & 10745 & 09-04 21:23 & 09-05 03:54 & S C\\
+10707/5 & 09-02 19:54 & 09-03 02:24 & S C & 10746 & 09-04 21:52 & 09-05 04:23 & S C\\
+10707/6 & 09-02 20:04 & 09-03 02:34 & S C & 10747 & 09-04 22:22 & 09-05 04:53 & S C\\
+10708 & 09-02 20:16 & 09-03 02:46 & S C & 10748 & 09-04 22:53 & 09-05 05:24 & S C\\[2.5pt]
+10709 & 09-02 20:45 & 09-03 03:16 & S C & 10749 & 09-04 23:25 & 09-05 05:55 & S C\\
+10710 & 09-02 21:14 & 09-03 03:45 & S C & 10750 & 09-04 23:56 & 09-05 06:27 & S C\\
+10711 & 09-02 21:44 & 09-03 04:15 & S C & 10751 & 09-05 00:27 & 09-05 06:58 & S C\\
+10712 & 09-02 22:13 & 09-03 04:44 & S C & 10752 & 09-05 00:59 & 09-05 07:30 & S C\\
+10713 & 09-02 22:43 & 09-03 05:13 & S C & 10753 & 09-05 01:13 & 09-05 07:44 & S C\\[2.5pt]
+10714 & 09-02 23:14 & 09-03 05:45 & S C & 10754 & 09-05 01:44 & 09-05 08:15 & S C\\
+10715 & 09-02 23:45 & 09-03 06:16 & S C & 10755 & 09-05 02:16 & 09-05 08:46 & S C\\
+10716 & 09-03 00:17 & 09-03 06:48 & S C & 10756 & 09-05 02:47 & 09-05 09:18 & S C\\
+10717 & 09-03 00:48 & 09-03 07:19 & S C & 10757 & 09-05 03:18 & 09-05 09:49 & S C\\
+10718 & 09-03 01:20 & 09-03 07:50 & S C & 10758 & 09-06 17:35 & 09-07 00:05 & S C e\\[2.5pt]
+10719 & 09-03 01:51 & 09-03 08:22 & S C & 10759 & 09-06 18:22 & 09-07 00:52 & S C\\
+10720 & 09-03 02:23 & 09-03 08:53 & S C & 10760 & 09-06 19:12 & 09-07 01:43 & s C\\
+10721 & 09-03 02:54 & 09-03 09:25 & S C & 10761 & 09-06 19:58 & 09-07 02:29 & S C\\
+10722/1 & 09-03 17:05 & 09-03 23:36 & S C & 10762 & 09-06 20:37 & 09-07 03:08 & S C\\
+10722/2 & 09-03 17:17 & 09-03 23:48 & S C & 10763 & 09-06 21:22 & 09-07 03:53 & S C\\[2.5pt]
+10722/3 & 09-03 17:27 & 09-03 23:58 & S C & 10764 & 09-06 22:09 & 09-07 04:40 & S C\\
+10722/4 & 09-03 17:37 & 09-04 00:08 & S C & 10765 & 09-06 22:40 & 09-07 05:11 & S C\\
+10722/5 & 09-03 17:47 & 09-04 00:18 & S C & 10766 & 09-06 23:12 & 09-07 05:43 & S C\\
+10722/6 & 09-03 17:57 & 09-04 00:28 & S C & 10767 & 09-06 23:43 & 09-07 06:14 & S C\\
+10723/1 & 09-03 18:08 & 09-04 00:39 & S C & 10768 & 09-07 00:15 & 09-07 06:45 & S C\\[2.5pt]
+10723/2 & 09-03 18:18 & 09-04 00:49 & S C & 10769 & 09-07 00:51 & 09-07 07:22 & S C\\
+10723/3 & 09-03 18:28 & 09-04 00:59 & S C & 10770 & 09-07 01:10 & 09-07 07:41 & S C\\
+10723/4 & 09-03 18:39 & 09-04 01:10 & S C & 10771 & 09-07 01:41 & 09-07 08:12 & S C\\
+10723/5 & 09-03 18:49 & 09-04 01:20 & S C & 10772 & 09-07 02:13 & 09-07 08:44 & S C\\
+10723/6 & 09-03 19:01 & 09-04 01:32 & S C & 10773 & 09-07 02:44 & 09-07 09:15 & S C\\[2.5pt]
+10724/1 & 09-03 19:11 & 09-04 01:41 & S C & 10774 & 09-07 03:16 & 09-07 09:46 & S C\\
+10724/2 & 09-03 19:23 & 09-04 01:53 & S C & 10775 & 09-07 17:25 & 09-07 23:56 & S C J\\
+10724/3 & 09-03 19:33 & 09-04 02:03 & S C & 10776 & 09-07 18:10 & 09-08 00:40 & S C J\\
+10724/4 & 09-03 19:43 & 09-04 02:13 & S C & 10777 & 09-07 18:56 & 09-08 01:26 & S C\\
+10724/5 & 09-03 19:54 & 09-04 02:24 & S C & 10778 & 09-07 19:40 & 09-08 02:11 & S C J\\[2.5pt]
+10724/6 & 09-03 20:04 & 09-04 02:34 & S C & 10779 & 09-07 20:11 & 09-08 02:42 & S C\\
+10725 & 09-03 20:16 & 09-04 02:46 & S C & 10780 & 09-07 20:40 & 09-08 03:11 & S C\\
+10726 & 09-03 20:45 & 09-04 03:16 & S C & 10781 & 09-07 21:10 & 09-08 03:40 & S C\\
+10727 & 09-03 21:14 & 09-04 03:45 & S C & 10782 & 09-07 21:38 & 09-08 04:09 & S C\\
+10728 & 09-03 21:44 & 09-04 04:15 & S C & 10783 & 09-07 22:07 & 09-08 04:38 & S C\\[2.5pt]
+10729 & 09-03 22:13 & 09-04 04:44 & S C & 10784 & 09-07 22:37 & 09-08 05:08 & S C\\
+10730 & 09-03 22:43 & 09-04 05:13 & S C & 10785 & 09-07 23:08 & 09-08 05:39 & S C\\
+10731 & 09-03 23:14 & 09-04 05:45 & S C & 10786 & 09-07 23:40 & 09-08 06:10 & S C\\
+10732 & 09-03 23:45 & 09-04 06:16 & S C & 10787 & 09-08 00:11 & 09-08 06:42 & S C\\
+10733 & 09-04 00:17 & 09-04 06:48 & S C & 10788 & 09-08 00:43 & 09-08 07:13 & S C\\
+\hline\end{tabular}
+\end{table}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
+{\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10789 & 09-08 01:14 & 09-08 07:45 & S C & 10844 & 09-14 02:33 & 09-14 09:03 & S C\\
+10790 & 09-08 01:28 & 09-08 07:59 & S C & 10845 & 09-16 01:13 & 09-16 07:44 & S C\\
+10791 & 09-08 01:59 & 09-08 08:30 & S C & 10846 & 09-16 02:02 & 09-16 08:33 & S C\\
+10792 & 09-08 02:31 & 09-08 09:02 & S C & 10847 & 09-16 23:49 & 09-17 06:19 & S C\\
+10793 & 09-08 02:55 & 09-08 09:25 & S C & 10848/1 & 09-17 00:20 & 09-17 06:51 & S C\\[2.5pt]
+10794 & 09-08 17:26 & 09-08 23:57 & S C & 10848/2$^{\dagger}$ & 09-14 06:22 & --- & s C\\
+10795 & 09-08 18:11 & 09-09 00:41 & S C & 10849 & 09-18 01:44 & 09-18 08:15 & S C\\
+10796 & 09-08 18:57 & 09-09 01:27 & S C & 10850 & 09-18 02:33 & 09-18 09:04 & S C\\
+10797 & 09-08 19:41 & 09-09 02:12 & S C & 10851 & 09-24 18:38 & 09-25 01:08 & S C\\
+10798 & 09-08 20:27 & 09-09 02:58 & S C & 10852 & 09-24 19:26 & 09-25 01:57 & S C\\[2.5pt]
+10799 & 09-08 21:12 & 09-09 03:43 & S C & 10853 & 09-27 17:36 & 09-28 00:07 & S C\\
+10800 & 09-08 21:42 & 09-09 04:12 & S C & 10854 & 09-27 18:25 & 09-28 00:56 & S C\\
+10801 & 09-08 22:11 & 09-09 04:42 & S C & 10855 & 09-27 19:14 & 09-28 01:44 & S C\\
+10802 & 09-08 22:42 & 09-09 05:13 & S C & 10856 & 09-27 20:02 & 09-28 02:33 & S C\\
+10803 & 09-08 23:14 & 09-09 05:45 & S C & 10857 & 09-27 20:51 & 09-28 03:22 & S C\\[2.5pt]
+10804 & 09-08 23:45 & 09-09 06:16 & S C & 10858 & 09-27 21:40 & 09-28 04:11 & S C\\
+10805 & 09-09 00:17 & 09-09 06:47 & S C & 10859 & 09-27 22:12 & 09-28 04:42 & S C\\
+10806 & 09-09 00:48 & 09-09 07:19 & S C & 10860 & 09-28 18:24 & 09-29 00:55 & S C\\
+10807 & 09-09 01:20 & 09-09 07:50 & S C & 10861 & 09-28 19:11 & 09-29 01:41 & S C\\
+10808 & 09-09 01:51 & 09-09 08:22 & S C & 10862 & 09-28 19:58 & 09-29 02:28 & S C\\[2.5pt]
+10809 & 09-09 02:05 & 09-09 08:36 & S C & 10863 & 09-28 20:44 & 09-29 03:15 & S C\\
+10810 & 09-09 02:36 & 09-09 09:07 & S C & 10864 & 09-28 21:34 & 09-29 04:05 & S C\\
+10811 & 09-09 03:08 & 09-09 09:38 & S C & 10865 & 09-28 22:21 & 09-29 04:52 & S C\\
+10812 & 09-09 22:29 & 09-10 04:59 & S C & 10866 & 09-28 23:10 & 09-29 05:41 & S C V\\
+10813 & 09-09 23:00 & 09-10 05:31 & S C & 10867 & 09-28 23:59 & 09-29 06:30 & S C\\[2.5pt]
+10814 & 09-09 23:31 & 09-10 06:02 & S C & 10868 & 09-29 00:30 & 09-29 07:01 & S C\\
+10815 & 09-10 18:48 & 09-11 01:18 & S C J & 10869 & 09-29 01:02 & 09-29 07:32 & S C\\
+10816 & 09-10 19:35 & 09-11 02:05 & S C & 10870 & 09-29 01:51 & 09-29 08:21 & S C\\
+10817 & 09-10 20:21 & 09-11 02:52 & S C & 10871 & 09-29 02:43 & 09-29 09:14 & S C\\
+10818 & 09-10 20:51 & 09-11 03:22 & S C & 10872 & 09-29 17:49 & 09-30 00:20 & S C\\[2.5pt]
+10819 & 09-10 21:20 & 09-11 03:51 & S C & 10873 & 09-30 17:40 & 10-01 00:11 & S C\\
+10820 & 09-10 21:50 & 09-11 04:20 & S C & 10874 & 09-30 19:12 & 10-01 01:43 & S C\\
+10821 & 09-10 22:19 & 09-11 04:50 & S C & 10875 & 09-30 19:59 & 10-01 02:29 & S C\\
+10822 & 09-10 22:51 & 09-11 05:21 & S C & 10876 & 09-30 20:46 & 10-01 03:16 & S C\\
+10823 & 09-10 23:23 & 09-11 05:54 & S C & 10877 & 09-30 21:31 & 10-01 04:02 & S C\\[2.5pt]
+10824 & 09-10 23:55 & 09-11 06:26 & S C & 10878 & 09-30 22:17 & 10-01 04:48 & S C\\
+10825 & 09-11 00:28 & 09-11 06:59 & S C & 10879 & 09-30 23:04 & 10-01 05:35 & S C\\
+10826 & 09-11 01:00 & 09-11 07:31 & S C & 10880 & 09-30 23:51 & 10-01 06:22 & S C\\
+10827 & 09-11 01:33 & 09-11 08:03 & S C & 10881 & 10-01 00:40 & 10-01 07:11 & S C\\
+10828 & 09-11 02:05 & 09-11 08:36 & S C & 10882 & 10-01 01:29 & 10-01 08:00 & S C\\[2.5pt]
+10829 & 09-11 02:36 & 09-11 09:07 & S C & 10883 & 10-01 02:18 & 10-01 08:48 & S C\\
+10830 & 09-11 03:08 & 09-11 09:39 & S C & 10884 & 10-01 17:27 & 10-01 23:58 & S C\\
+10831 & 09-13 17:21 & 09-13 23:52 & S C E & 10885 & 10-01 18:14 & 10-02 00:45 & S C\\
+10832 & 09-13 18:08 & 09-14 00:39 & S C v E & 10886 & 10-01 19:01 & 10-02 01:32 & S C\\
+10833 & 09-13 18:55 & 09-14 01:26 & S C & 10887 & 10-01 19:48 & 10-02 02:19 & S C\\[2.5pt]
+10834 & 09-13 19:42 & 09-14 02:12 & S C & 10888/1 & 10-01 20:16 & 10-02 02:47 & S C\\
+10835 & 09-13 20:11 & 09-14 02:42 & S C & 10888/2 & 10-01 20:27 & 10-02 02:58 & S C\\
+10836 & 09-13 20:41 & 09-14 03:11 & S C & 10889/1 & 10-01 20:39 & 10-02 03:10 & S C\\
+10837 & 09-13 21:27 & 09-14 03:58 & S C & 10889/2 & 10-01 20:49 & 10-02 03:20 & S C\\
+10838 & 09-13 22:14 & 09-14 04:45 & S C & 10890/1 & 10-01 21:02 & 10-02 03:33 & S C\\[2.5pt]
+10839 & 09-13 23:03 & 09-14 05:34 & S C V & 10890/2 & 10-01 21:12 & 10-02 03:43 & S C\\
+10840 & 09-13 23:52 & 09-14 06:23 & S C & 10891/1 & 10-01 21:25 & 10-02 03:56 & S C\\
+10841 & 09-14 00:41 & 09-14 07:12 & S C & 10891/2 & 10-01 21:35 & 10-02 04:06 & S C\\
+10842 & 09-14 01:12 & 09-14 07:43 & S C & 10892 & 10-01 22:05 & 10-02 04:36 & S C\\
+10843 & 09-14 01:44 & 09-14 08:14 & S C & 10893 & 10-01 22:52 & 10-02 05:23 & S C\\
+\hline\end{tabular}
+\end{table}
+\begin{table}[p]\centering\footnotesize\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{6pt}
+{\normalsize\textbf{Table \ref{tab:mf}} \emph{(continued)}}\\[4pt]
+\begin{tabular}{lccl@{\hskip 30pt}lccl}\hline\hline
+MF & Logged UT & Corrected UT & Evidence & MF & Logged UT & Corrected UT & Evidence\\ \hline
+10894 & 10-01 23:39 & 10-02 06:10 & S C & 10949 & 10-13 02:15 & 10-13 08:46 & S C\\
+10895 & 10-02 00:26 & 10-02 06:57 & S C & 10950 & 10-13 22:34 & 10-14 05:05 & S C\\
+10896 & 10-02 01:13 & 10-02 07:44 & S C & 10951 & 10-13 23:06 & 10-14 05:37 & S C V\\
+10897 & 10-02 02:00 & 10-02 08:30 & S C & 10952 & 10-13 23:55 & 10-14 06:26 & S C\\
+10898 & 10-02 17:36 & 10-03 00:07 & S C & 10953 & 10-14 00:44 & 10-14 07:14 & S C\\[2.5pt]
+10899 & 10-02 18:21 & 10-03 00:52 & S C & 10954 & 10-14 01:33 & 10-14 08:03 & S C\\
+10900 & 10-02 19:07 & 10-03 01:38 & S C & 10955 & 10-14 02:21 & 10-14 08:52 & S C\\
+10901 & 10-02 19:52 & 10-03 02:23 & S C & 10956 & 10-14 23:35 & 10-15 06:06 & S C\\
+10902 & 10-02 20:38 & 10-03 03:08 & S C & 10957 & 10-15 00:07 & 10-15 06:38 & S C\\
+10903 & 10-02 21:23 & 10-03 03:53 & S C & 10958 & 10-15 00:56 & 10-15 07:26 & S C\\[2.5pt]
+10904 & 10-02 22:08 & 10-03 04:39 & S C & 10959 & 10-15 01:45 & 10-15 08:15 & S C\\
+10905 & 10-02 22:40 & 10-03 05:11 & S C & 10960 & 10-15 02:33 & 10-15 09:04 & S C\\
+10906 & 10-02 23:11 & 10-03 05:42 & S C & 10961 & 10-16 00:49 & 10-16 07:19 & S C\\
+10907 & 10-03 00:00 & 10-03 06:31 & S C & 10962 & 10-16 01:38 & 10-16 08:08 & S C\\
+10908 & 10-03 00:49 & 10-03 07:20 & S C & 10963 & 10-16 02:26 & 10-16 08:57 & S C\\[2.5pt]
+10909 & 10-03 01:38 & 10-03 08:09 & S C & 10964 & 10-22 17:40 & 10-23 00:11 & S C\\
+10910 & 10-03 02:27 & 10-03 08:57 & S C & 10965 & 10-23 17:38 & 10-24 00:09 & S C\\
+10911 & 10-05 17:41 & 10-06 00:12 & S C & 10966 & 10-23 18:27 & 10-24 00:58 & S C V E\\
+10912 & 10-05 18:26 & 10-06 00:57 & S C & 10967 & 10-25 17:39 & 10-26 00:10 & S C\\
+10913 & 10-05 19:12 & 10-06 01:43 & S C & 10968 & 10-25 18:27 & 10-26 00:58 & S C\\[2.5pt]
+10914 & 10-07 01:34 & 10-07 08:05 & S C & 10969 & 10-25 19:16 & 10-26 01:47 & S C\\
+10915 & 10-09 01:02 & 10-09 07:33 & S C & 10970 & 10-25 20:05 & 10-26 02:36 & S C\\
+10916 & 10-09 01:51 & 10-09 08:22 & S C & 10971 & 10-25 20:54 & 10-26 03:25 & S C\\
+10917 & 10-09 02:40 & 10-09 09:11 & S C & 10972 & 10-26 17:40 & 10-27 00:10 & S C\\
+10918 & 10-09 18:02 & 10-10 00:33 & s C & 10973 & 10-26 18:28 & 10-27 00:59 & S C V E\\[2.5pt]
+10919 & 10-09 19:34 & 10-10 02:05 & s C & 10974 & 10-26 19:17 & 10-27 01:48 & S C\\
+10920 & 10-09 21:06 & 10-10 03:36 & s C & 10975 & 10-26 20:06 & 10-27 02:37 & S C\\
+10921 & 10-09 22:13 & 10-10 04:44 & S C & 10976 & 10-26 20:55 & 10-27 03:26 & S C\\
+10922 & 10-09 22:45 & 10-10 05:15 & S C V e & 10977 & 10-26 21:44 & 10-27 04:15 & S C\\
+10923 & 10-09 23:16 & 10-10 05:47 & S C & 10978 & 10-27 17:41 & 10-28 00:11 & S C\\[2.5pt]
+10924 & 10-09 23:48 & 10-10 06:18 & S C & 10979 & 10-27 18:29 & 10-28 01:00 & S C\\
+10925 & 10-10 00:36 & 10-10 07:07 & S C & 10980 & 10-27 19:18 & 10-28 01:49 & S C\\
+10926 & 10-10 01:25 & 10-10 07:56 & S C & 10981 & 10-27 20:07 & 10-28 02:38 & S C\\
+10927 & 10-10 02:14 & 10-10 08:45 & S C & 10982 & 10-27 20:56 & 10-28 03:27 & S C\\
+10928 & 10-11 17:32 & 10-12 00:02 & S C & 10983 & 10-27 21:45 & 10-28 04:16 & S C\\[2.5pt]
+10929 & 10-11 18:19 & 10-12 00:49 & S C & 10984 & 10-27 22:34 & 10-28 05:05 & S C\\
+10930 & 10-11 19:05 & 10-12 01:36 & S C & 10985 & 11-01 22:47 & 11-02 05:18 & S C\\
+10931 & 10-11 19:52 & 10-12 02:23 & S C & 10986 & 11-01 23:36 & 11-02 06:07 & S C\\
+10932 & 10-11 20:39 & 10-12 03:10 & S C & 10987 & 11-02 00:25 & 11-02 06:56 & S C\\
+10933 & 10-11 21:26 & 10-12 03:57 & S C & 10988 & 11-02 01:14 & 11-02 07:44 & S C\\[2.5pt]
+10934 & 10-11 22:13 & 10-12 04:44 & S C & 10989 & 11-02 02:03 & 11-02 08:33 & S C E\\
+10935 & 10-11 22:45 & 10-12 05:16 & S C & 10990 & 11-06 00:36 & 11-06 07:07 & S C\\
+10936 & 10-11 23:16 & 10-12 05:47 & S C & 10991 & 11-06 01:25 & 11-06 07:56 & S C\\
+10937 & 10-12 00:05 & 10-12 06:35 & S C & 10992 & 11-06 02:14 & 11-06 08:44 & S C\\
+10938 & 10-12 00:53 & 10-12 07:24 & S C & 10993$^{\ddagger}$ & 12-07 22:52 & 12-08 05:23 & S C\\[2.5pt]
+10939 & 10-12 01:42 & 10-12 08:13 & S C & 10994$^{\ddagger}$ & 12-07 23:41 & 12-08 06:12 & S C E\\
+10940 & 10-12 02:16 & 10-12 08:47 & S C & 10995$^{\ddagger}$ & 12-08 00:30 & 12-08 07:01 & S C\\
+10941 & 10-12 17:53 & 10-13 00:24 & s C & 10996$^{\ddagger}$ & 12-08 01:19 & 12-08 07:49 & S C\\
+10942 & 10-12 19:25 & 10-13 01:56 & s C & 10997$^{\ddagger}$ & 12-08 02:08 & 12-08 08:38 & S C\\
+10943 & 10-12 20:57 & 10-13 03:27 & s C & 10998$^{\ddagger}$ & 12-13 23:51 & 12-14 06:22 & S C\\[2.5pt]
+10944 & 10-12 22:28 & 10-13 04:59 & S C & 10999$^{\ddagger}$ & 12-14 00:40 & 12-14 07:11 & S C\\
+10945 & 10-12 23:00 & 10-13 05:31 & S C & 11000$^{\ddagger}$ & 12-14 01:29 & 12-14 08:00 & S C\\
+10946 & 10-12 23:49 & 10-13 06:19 & S C & 11001$^{\ddagger}$ & 12-15 00:52 & 12-15 07:23 & S C v E\\
+10947 & 10-13 00:38 & 10-13 07:08 & S C & 11002$^{\ddagger}$ & 12-15 01:41 & 12-15 08:12 & S C\\
+10948 & 10-13 01:26 & 10-13 07:57 & S C &  &  &  & \\
 \hline\end{tabular}
 \end{table}
 

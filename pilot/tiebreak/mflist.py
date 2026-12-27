@@ -67,11 +67,11 @@ def hm(t):
     q=datetime.fromisoformat(t)+timedelta(seconds=30); return q.strftime('%m-%d %H:%M')
 cell=[]
 for o in out: cell.append('%s%s%s & %s & %s & %s'%(o['plate'][2:],'/%d'%(int(o['exposure'])+1) if o['n_exp']>1 else '',{'x':'$^a$','d':'$^b$','c':'$^c$','':''}[o['note']],hm(o['logged_mid_ut']),hm(o['corrected_mid_ut']),' '.join(o['evidence'])))
-NR,B=73,3; F=66*B; pg=[cell[:F]]+[cell[i:i+NR*B] for i in range(F,len(cell),NR*B)]; L=[]
+NR,B=55,2; F=50*B; pg=[cell[:F]]+[cell[i:i+NR*B] for i in range(F,len(cell),NR*B)]; L=[]
 for k,c in enumerate(pg):
-    n=min(NR,-(-len(c)//B)); L.append('\\begin{table*}[p]\\centering\\scriptsize\\renewcommand{\\arraystretch}{0.93}\\setlength{\\tabcolsep}{2.6pt}'); L.append('\\caption{MF plates with corrected times (1926)\\label{tab:mf}}' if k==0 else '{\\normalsize\\textbf{Table \\ref{tab:mf}} \\emph{(continued)}}\\\\[4pt]')
-    L.append('\\begin{tabular}{lccl@{\\hskip 11pt}lccl@{\\hskip 11pt}lccl}\\hline\\hline'); L.append(' & '.join(['MF & Logged UT & Corrected UT & Evidence']*B)+'\\\\ \\hline')
-    for i in range(n): L.append(' & '.join(c[i+n*b] if i+n*b<len(c) else ' & & & ' for b in range(B))+'\\\\')
+    n=min(NR,-(-len(c)//B)); L.append('\\begin{table*}[p]\\centering\\footnotesize\\renewcommand{\\arraystretch}{0.93}\\setlength{\\tabcolsep}{6pt}'); L.append('\\caption{MF plates with corrected times (1926)\\label{tab:mf}}' if k==0 else '{\\normalsize\\textbf{Table \\ref{tab:mf}} \\emph{(continued)}}\\\\[4pt]')
+    L.append('\\begin{tabular}{lccl@{\\hskip 30pt}lccl}\\hline\\hline'); L.append(' & '.join(['MF & Logged UT & Corrected UT & Evidence']*B)+'\\\\ \\hline')
+    for i in range(n): L.append(' & '.join(c[i+n*b] if i+n*b<len(c) else ' & & & ' for b in range(B))+'\\\\'+('[2.5pt]' if i%5==4 and i<n-1 else ''))
     L.append('\\hline\\end{tabular}'); 
     if k==0: L.append('\\par\\smallskip\\begin{minipage}{0.93\\textwidth}\\footnotesize Times are month-day and hour:minute of mid-exposure. Evidence codes are defined in Appendix~\\ref{app:mf}. A number after a slash counts exposures on one plate. $^a$~The jacket notes a second exposure the next evening on the same glass; the time is for the first. $^b$~DASCH gives September 14 and the jacket September 16, so we give no corrected time.\\end{minipage}')
     L.append('\\end{table*}')

@@ -14,9 +14,8 @@ def strict(s,pd,x,y,d):
     """chance of detection, zero for an asteroid next to a detection assigned to a star; its distance is set out of reach, so it cannot count as a match either"""
     if not R.Opt.near or not len(x): return pd
     e,_=s.G8['STAR'].query(np.c_[x,y],distance_upper_bound=R.Opt.near); h=e<R.Opt.near; d[h]=99.; return np.where(h,0.,pd)
-R.chance=strict; R.freed=freed
 def main(OUT,D,p,V):
-    r=os.path.basename(D); o=dict(plate=p,modes={m:dict(null=[]) for m in SHARE})
+    R.chance=strict; R.freed=freed; r=os.path.basename(D); o=dict(plate=p,modes={m:dict(null=[]) for m in SHARE})
     for c in('','mirror','flip','rot'):
         for ms in(('base','strict'),('id1',),('id4',)):
             q=SHARE[ms[0]]; a,b=PAT[0]; assert b.count(STAR)==1; R.PAT[0]=(a,b.replace(STAR,f"if x[4] and not R8.freed(p,k,{q}):")) if q else (a,b); g=R.setup(D,p,V,c,False)

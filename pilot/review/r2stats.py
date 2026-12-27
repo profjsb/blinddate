@@ -48,7 +48,7 @@ def dif(a,b,name):
     print(f'   {name}: {pt:+.2f} yr, 95% interval {np.quantile(bt,.025):+.2f} to {np.quantile(bt,.975):+.2f} ({len(fs)} shared fields)')
 dif('MF far','MF near','MF off-centre minus centred'); dif('MF far','Other far','MF off-centre minus other telescopes')
 print('12. Corrected minus logged time, catalog and table'); R=list(csv.DictReader(open(bdpaths.RESULTS+'/mf/mf1926_corrected_times.csv'))); e=[(datetime.fromisoformat(r['corrected_mid_ut'])-datetime.fromisoformat(r['logged_mid_ut'])).total_seconds() for r in R if r['corrected_mid_ut']]; print(f'   catalog: {len(e)} times, offsets {min(e)/60:.2f} to {max(e)/60:.2f} min; without a corrected time: {[r["plate"] for r in R if not r["corrected_mid_ut"]]}')
-tex=open(bdpaths.PAPER+'/blinddate.tex').read(); c=re.findall(r'(1[01]\d{3}(?:/\d+)?)(?:\$\^\w\$)? & (\d\d-\d\d \d\d:\d\d) & (\d\d-\d\d \d\d:\d\d|---)',tex); o={}; cnt={}
+tex=open(bdpaths.PAPER+'/blinddate.tex').read(); c=re.findall(r'(1[01]\d{3}(?:/\d+)?)(?:\$\^(?:\w|\{\\\w+\})\$)? & (\d\d-\d\d \d\d:\d\d) & (\d\d-\d\d \d\d:\d\d|---)',tex); o={}; cnt={}
 for r in R: cnt[r['plate']]=cnt.get(r['plate'],0)+1
 from datetime import timedelta
 hm=lambda t:(datetime.fromisoformat(t)+timedelta(seconds=30)).strftime('%m-%d %H:%M') if t else '---'
